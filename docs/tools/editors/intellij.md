@@ -11,6 +11,8 @@ It finds the server, and registers the file types, the [initialization options](
 The plugin depends on LSP4IJ.
 It is a GitHub release of gradle/xdl, and not on JetBrains Marketplace, so you install it from its `.zip` file.
 
+![IntelliJ IDEA with the project file of the gateway of Acme Store, the sample build, in the text editor](../../assets/editors/intellij/text-editor.png){ loading=lazy }
+
 !!! info "Requirements"
 
     - IntelliJ IDEA 2026.2 or later, or Android Studio Rabbit 2026.2 or later;
@@ -79,14 +81,38 @@ In the IDE, you use the features in this way, with the default keys of macOS:
 | Inlay hints | The IDE shows them, with the initialization options of the plugin. |
 | Explain values | *Explain Value at Cursor* and *Show Effective Definition*, in the Tools \| XDL menu and in the context menu of an `.xdl` file. You can also click their code lenses. |
 
+## The Visual editor { #visual-editor }
+
+In the Visual editor, the IDE shows the definition of an `.xdl` file as a tree, with a control for each value.
+You edit the file with these controls, and the IDE writes each edit into the text of the file.
+
+![IntelliJ IDEA with the same project file in the Text and Visual Editor layout, the text on the left and the Visual editor on the right](../../assets/editors/intellij/visual-editor.png){ loading=lazy }
+
+The editor of an `.xdl` file has three layouts, *Text*, *Text and Visual Editor* and *Visual Editor*.
+The IDE opens a file in the *Text* layout.
+To show the Visual editor, choose Tools | XDL | *Open in Visual Editor* (`Option+Shift+V`), or switch the layout in the toolbar of the editor.
+The same action, now named *Hide Visual Editor*, goes back to the *Text* layout.
+
+- **Rows:** each row is a block or a property of the file, with its name and its documentation from the schema.
+- **Controls:** the control of a value fits the type of its property, such as a checkbox, a text field or a list of choices.
+  With the `+` button of a block, a list or a map, you add a property, an element or an entry.
+- **The toolbar:** the toolbar has *Undo* and *Redo*, a filter of the rows, and two switches, *Show code names* and *Show documentation*.
+  To find a row by its name, its value or its documentation, press `Cmd+F`.
+- **The text and the tree together:** in the *Text and Visual Editor* layout, the IDE selects the row of the text under the caret.
+  When you select a row, the IDE moves the caret to the text of the row.
+  From a row, *Jump to Source* (`Cmd+Down`) opens the text of the row.
+- **An edit that replaces text:** some edits replace a part of the file, such as a switch to another root, or a preset that you apply.
+  The IDE shows the change of such an edit first, and applies it only when you choose *Apply*.
+
+The IDE refreshes the Visual editor after a change to a schema, and after a run of [`xdl-gradle-sync`](../xdl-gradle-sync.md).
+
 ## The IntelliJ XDL plugin { #intellij-xdl-plugin }
 
 - **File types:** XDLS and XDL, each with its icon.
   The IDE shows a `*.gradle.xdl` file with the Gradle icon.
   When another file type, such as Text, has a `*.xdl` pattern in Settings | Editor | File Types, the IDE uses that file type instead.
-- **The Visual editor:** the IDE opens an `.xdl` file in an editor with three layouts, *Text*, *Text and Visual Editor* and *Visual Editor*.
-  In the Visual editor, the IDE shows the document as a tree, with controls to edit the file.
-  To open it, choose Tools | XDL | *Open in Visual Editor* (`Option+Shift+V`).
+- **The Visual editor:** the IDE shows an `.xdl` file as a tree, with controls to edit the file.
+  See [The Visual editor](#visual-editor).
 - **Completion of class names:** in a `ClassRef` value, the IDE completes the names of the classes of the project and of its libraries.
   An entry of the `reactions` list of a [plugin descriptor](../../gradle/plugins.md#the-descriptor) is such a value.
   This completion requires the language server of a Gradle installation, and the Java plugin of the IDE.

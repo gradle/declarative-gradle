@@ -52,7 +52,7 @@ For the other editors, see the page of each editor.
 - **Workspace symbols:** the editor finds a schema declaration by its name, in all the schemas of the workspace.
 - **Type hierarchy:** in a schema, the editor shows the traits that a declaration has, and the declarations that have a trait.
 - **The Visual editor** <span class="xdl-tag xdl-tag--ok">IntelliJ IDEA</span>: IntelliJ IDEA shows a configuration as a tree, with controls to edit the values.
-  See [The IntelliJ XDL plugin](intellij.md#intellij-xdl-plugin).
+  See [The Visual editor](intellij.md#visual-editor).
 
 ## Where values come from { #where-values-come-from }
 

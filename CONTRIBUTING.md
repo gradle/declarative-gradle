@@ -57,6 +57,7 @@ The facts of these pages, and the documented Gradle version, come from these sou
 | "Explore a sample build" | The files in `snippets/acme/`, which `./gradlew updateSnippets` copies or renders from [Acme Store](https://github.com/gradle/xdl-sample-build), the sample build. `snippets/sources.properties` names the tag of its release and the commit of the tag. |
 | "Start with a coding agent" | The files in `snippets/` that its requests include. The snippet build does not run the requests. After you change a request, run it with Claude Code on the starter build and on Acme Store. |
 | "Performance", and the numbers on the home page and on "xdl-gradle-sync" | `snippets/performance/report.json`, the copy of a report of `perf/gradle-configuration/measure.py` in gradle/xdl, which measures the test builds of [gradle/bt-performance-templates](https://github.com/gradle/bt-performance-templates). `./gradlew updateSnippets` writes the copy, and `snippets/performance/source.properties` names the commit and the path of the report. `snippets/performance.json` names the scenarios of the report that the site shows, and holds the size of the test build. |
+| The pictures on "IntelliJ IDEA" | `docs/assets/editors/intellij/text-editor.png` and `visual-editor.png`, two assets of a release of the IntelliJ XDL plugin in gradle/xdl. The release workflow of the plugin takes them on Acme Store, the sample build. `snippets/editors/intellij.properties` names the tag of the release. |
 
 This file names no Gradle version, so it does not change with the documented Gradle version.
 
@@ -96,6 +97,19 @@ With these Gradle properties, you change its sources:
 In `automation/snippets/build.gradle.xdl`, you list the files that Gradle copies, and the lines of each excerpt.
 When an excerpt changes in a review, check that it still has the right lines.
 For how the snippet build works, and when it fails, see [`build-logic/README.md`](build-logic/README.md).
+
+## Update the pictures of the IntelliJ XDL plugin
+
+The pictures on "IntelliJ IDEA" show the plugin of one release, the release that `snippets/editors/intellij.properties` names.
+Take both pictures from the same release, so that they show the same plugin.
+After a new release of the plugin, take its pictures:
+
+```sh
+gh release download intellij-plugin-v<version> --repo gradle/xdl --dir docs/assets/editors/intellij --pattern '*.png' --clobber
+```
+
+Then write the tag of the release into `snippets/editors/intellij.properties`.
+Then read "The Visual editor" on the page again, because a sentence about the old picture can be false for the new one.
 
 ## Check the external links
 
