@@ -1,0 +1,2 @@
+conflicting defaults for property 'tags' on root 'Library': root library and root library (defined at the same specificity; escape: a differentiating specificity rank)
+conflicting defaults for property 'tags' on 'library': root library and root library (defined at the same specificity; escape: a differentiating specificity rank); set it explicitly to resolve the conflict

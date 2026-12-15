@@ -1,0 +1,12 @@
+greetingApp {
+  recipient "world"
+  greeting "Hey"
+  for "the 1.0 release"
+  letterCase {
+    upper true
+  }
+  tags { append ["release"] }
+  linting {
+    strict true
+  }
+}

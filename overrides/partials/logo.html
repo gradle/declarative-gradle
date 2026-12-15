@@ -1,0 +1,11 @@
+{#- Gradle + XDL lockup, like gradle.org's "Gradle | by Develocity": the official
+    Gradle icon (unchanged, from the design system), a hairline divider, then the XDL mark.
+    The XDL mark comes in two files, switched by Material's color scheme (an <img> of
+    xdl-logo.svg would follow the OS preference, not the site toggle). The Gradle icon is
+    gradient-only and works on both header colors. -#}
+<span class="xdl-lockup">
+  <img class="xdl-lockup__gradle" src="{{ 'assets/brand/gradle-icon-colour.svg' | url }}" alt="Gradle">
+  <span class="xdl-lockup__divider" aria-hidden="true"></span>
+  <img class="xdl-logo xdl-logo--light" src="{{ 'assets/brand/xdl-logo-light.svg' | url }}" alt="XDL">
+  <img class="xdl-logo xdl-logo--dark" src="{{ 'assets/brand/xdl-logo-dark.svg' | url }}" alt="XDL">
+</span>

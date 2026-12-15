@@ -1,0 +1,1 @@
+'Auditable' is closed and cannot be an extension target

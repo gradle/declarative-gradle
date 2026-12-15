@@ -1,0 +1,8 @@
+plugin {
+  displayName "Site snippets"
+  description "Writes and checks the snippets of the site that depend on a Gradle version or on Acme Store, and checks the playground samples."
+  reactions [
+    :local.snippets.SnippetsReaction,
+    :local.snippets.PlaygroundSamplesReaction,
+  ]
+}

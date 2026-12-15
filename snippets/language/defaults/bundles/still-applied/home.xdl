@@ -1,0 +1,5 @@
+relaxedHot {
+  thermals Heating {
+    fanSpeed 1
+  }
+}

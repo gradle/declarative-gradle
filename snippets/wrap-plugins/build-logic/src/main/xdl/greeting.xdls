@@ -1,0 +1,13 @@
+package com.example.greeting
+
+/// The project-level root of the greeting plugin.
+root GreetingApp {
+  greetingApp {
+    /// The class of the program, with its `main`.
+    mainClass: String
+    /// Who to greet.
+    recipient: String
+    /// The greeting word.
+    greeting: String = "Hello"
+  }
+}

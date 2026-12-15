@@ -1,0 +1,6 @@
+climateControl (root ClimateControl)
+  presets: [String: default] (config)
+    "hot": Heating (record Heating)
+      upTo: Int = 30 (config)
+      fanSpeed: Int = 3 (config)
+  defaults: [default] (config)

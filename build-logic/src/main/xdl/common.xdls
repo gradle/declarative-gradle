@@ -1,0 +1,7 @@
+package local.common
+
+/// A block that runs a script in Node.js.
+trait NodeRuntime {
+  /// The version of Node.js, such as `26.14.0`. The node-gradle plugin downloads it from nodejs.org.
+  node: String
+}

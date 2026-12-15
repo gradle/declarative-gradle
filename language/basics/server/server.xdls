@@ -1,0 +1,10 @@
+root Server {
+  server {
+    // Required, so its value comes from the definition, a defaults rule or a preset.
+    host: String
+    // Defaulted, so a definition can leave it out.
+    port: Int = 8080
+    // Optional, so a definition can leave it out. It never has a default.
+    banner: String?
+  }
+}

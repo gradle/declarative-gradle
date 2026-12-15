@@ -1,0 +1,12 @@
+webApp {
+  javaVersion 17
+  defaults [
+    hotReload { reloadDelayMs 200 },
+  ]
+  presets [
+    /// Development-tuned hot reload: near-instant refresh.
+    fast: hotReload { reloadDelayMs 50 },
+  ]
+  // the preset's bundle projects into the effective definition
+  fast {}
+}

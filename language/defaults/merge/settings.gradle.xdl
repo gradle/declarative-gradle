@@ -1,0 +1,9 @@
+settings {
+  defaults [
+    service {
+      jvm {
+        args { append ["-Xmx4g"] }
+      }
+    },
+  ]
+}

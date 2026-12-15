@@ -1,0 +1,6 @@
+workspace {
+  defaults [
+    library { tags ["a"] },
+    library { tags ["b"] },
+  ]
+}

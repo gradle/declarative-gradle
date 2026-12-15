@@ -1,0 +1,5 @@
+plugin {
+  displayName "Library"
+  description "Builds a Java library."
+  reactions [:com.example.library.LibraryReaction]
+}

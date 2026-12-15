@@ -1,0 +1,71 @@
+{
+  "about": "How the site shows the performance numbers. The times, the number of runs and the CPU shares are not in this file. hooks/performance.py takes them from snippets/performance/report.json, the copy of a report of perf/gradle-configuration/measure.py in gradle/xdl that ./gradlew updateSnippets writes. The key `report` of a language is its name in the report. The key `report` of a scenario is the scenario of the report that gives its medians, or an object that names one scenario of the report for each language. A scenario with a `chart` key is in the chart of that name, and not in the first chart. A scenario with `chart` false is in no chart, and gives only the tokens of its id. Each value of `xdlGradleSync` is a scenario of the report, whose median for XDL is the time. The report does not hold the numbers of `build`. They are in contributing/performance-measurements.md of gradle/xdl, and a maintainer copies them from there.",
+  "benchmarks": "https://github.com/gradle/bt-performance-templates",
+  "build": {
+    "projects": 8190,
+    "includes": 6237,
+    "projectDependencies": 81496,
+    "tasks": 24570
+  },
+  "xdlGradleSync": {
+    "firstUse": "buildFileSyncFirstUse",
+    "warmDaemon": "buildFileSync"
+  },
+  "dsls": [
+    { "id": "kotlin", "name": "Kotlin DSL", "report": "Kotlin DSL" },
+    { "id": "groovy", "name": "Groovy DSL", "report": "Groovy DSL" },
+    { "id": "xdl", "name": "XDL", "report": "XDL" }
+  ],
+  "scenarios": [
+    {
+      "id": "first-use",
+      "name": "First use",
+      "detail": "A fresh Gradle user home, a cold daemon",
+      "report": "firstUse"
+    },
+    {
+      "id": "build-logic-change",
+      "name": "Build logic change",
+      "detail": "An ABI change to a class of the build logic, a cold daemon",
+      "report": "buildLogicChange"
+    },
+    {
+      "id": "build-logic-change-ip",
+      "name": "Build logic change, isolated projects",
+      "detail": "The same change, with isolated projects on",
+      "report": "buildLogicChangeIP"
+    },
+    {
+      "id": "cached-scripts",
+      "name": "Compiled scripts in the cache",
+      "detail": "A cold daemon, after an earlier run",
+      "report": "cachedScripts"
+    },
+    {
+      "id": "warm-daemon",
+      "name": "Warm daemon, isolated projects",
+      "detail": "A configuration cache miss",
+      "report": "warmDaemonIP"
+    },
+    {
+      "id": "build-file-assistance",
+      "chart": "ide-sync",
+      "name": "Fresh checkout",
+      "detail": "A fresh Gradle user home, a cold daemon",
+      "report": { "kotlin": "buildFileSyncIPFirstUse", "xdl": "buildFileSyncIPFirstUse" }
+    },
+    {
+      "id": "build-file-assistance-warm",
+      "chart": "ide-sync",
+      "name": "Warm daemon",
+      "detail": "A configuration cache miss",
+      "report": { "kotlin": "buildFileSyncIPMiss", "xdl": "buildFileSyncIPMiss" }
+    },
+    {
+      "id": "first-ide-sync",
+      "chart": false,
+      "name": "Import of the build, a fresh checkout",
+      "report": "ideSyncIPFirstUse"
+    }
+  ]
+}

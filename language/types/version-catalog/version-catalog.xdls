@@ -1,0 +1,46 @@
+root VersionCatalog {
+  versionCatalog {
+    versions: [String: VersionNotation]?
+    libraries: [String: LibraryNotation]?
+    bundles: [String: [String]]?
+    plugins: [String: PluginNotation]?
+  }
+}
+
+type PluginNotation =
+  /// "id:version"
+  String |
+  Plugin
+
+record Plugin {
+  id: String
+  version: VersionNotation?
+}
+
+type LibraryNotation =
+  /// "group:name:version"
+  String |
+  Library
+
+record Library {
+  group: String
+  name: String
+  version: VersionNotation
+}
+
+type VersionNotation =
+  /// A version number.
+  String |
+  /// A reference to a version declared in the file.
+  VersionRef |
+  /// Rich version constraints.
+  VersionConstraints
+
+record VersionRef {
+  ref: String
+}
+
+record VersionConstraints {
+  strictly: String
+  prefer: String
+}

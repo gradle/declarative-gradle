@@ -1,0 +1,7 @@
+package org.acme.jvm
+
+root AcmeJavaLibrary {
+  javaLib {
+    shading: Bool?
+  }
+}

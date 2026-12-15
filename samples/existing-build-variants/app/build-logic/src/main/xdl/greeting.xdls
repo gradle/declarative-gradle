@@ -1,0 +1,25 @@
+package com.example.greeting
+
+/// A dependency on another project of the build.
+record ProjectDependency {
+  /// The path of the project, such as `":lib"`.
+  project: String
+}
+
+/// The dependencies of the app.
+record Dependencies {
+  /// The projects that the code of the app compiles and runs against.
+  implementation: [ProjectDependency]?
+}
+
+/// The project-level root of the greeting plugin.
+root GreetingApp {
+  greetingApp {
+    /// The class of the program, with its `main`.
+    mainClass: String
+    /// Who to greet.
+    recipient: String
+    /// The dependencies of the app.
+    dependencies: Dependencies?
+  }
+}

@@ -1,0 +1,4 @@
+webApp {
+  javaVersion 17
+  dependencies 3
+}

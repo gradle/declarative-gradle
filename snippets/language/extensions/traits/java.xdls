@@ -1,0 +1,13 @@
+trait JavaComponent {
+  javaVersion: Int
+}
+
+root JavaLibrary with JavaComponent {
+  javaLib {}
+}
+
+root JavaApplication with JavaComponent {
+  javaApp {
+    mainClassName: String
+  }
+}

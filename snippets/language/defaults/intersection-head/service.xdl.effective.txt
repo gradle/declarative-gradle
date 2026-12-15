@@ -1,0 +1,6 @@
+service (root Service)
+  name: String = "web" (config)
+  resources: Resources (config)
+    cpu: Int = 2 (config)
+    memory: Int = 512 (default)
+  defaults: [default] (config)

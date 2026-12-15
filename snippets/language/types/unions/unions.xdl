@@ -1,0 +1,11 @@
+unions {
+  stringOrSymbol "definitely a string"
+  list [
+    "a string",
+    :a-symbol,
+  ]
+  map [
+    symbol: :foo,
+    string: "bar",
+  ]
+}

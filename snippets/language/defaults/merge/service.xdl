@@ -1,0 +1,7 @@
+service {
+  name "web"
+  resources { cpu 2 }
+  jvm {
+    args { append ["-Xlog:gc"] }
+  }
+}

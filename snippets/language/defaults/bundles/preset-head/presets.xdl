@@ -1,0 +1,11 @@
+climateControl {
+  presets [
+    hot: Heating {
+      upTo 30
+      fanSpeed 3
+    },
+  ]
+  defaults [
+    hot { upTo 40 },
+  ]
+}

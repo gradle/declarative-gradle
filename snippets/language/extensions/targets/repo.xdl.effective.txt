@@ -1,0 +1,6 @@
+repo (root Repository)
+  storage: String = "/var/data" (config)
+  schemaVersion: Int = 3 (config)
+  migrate (extension Migrate)
+    from: Int = 2 (config)
+    to: Int = 3 (config)

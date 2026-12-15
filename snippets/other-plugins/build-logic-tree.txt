@@ -1,0 +1,27 @@
+build-logic/
+├── docs/              # the plugin com.example.docs
+│   ├── src/main/
+│   │   ├── java/com/example/docs/
+│   │   │   ├── DocsSiteReaction.java
+│   │   │   └── MentionReaction.java
+│   │   └── xdl/
+│   │       ├── com.example.docs.xdl
+│   │       └── docs.xdls
+│   └── build.gradle.xdl
+├── greeting/          # the plugin com.example.greeting
+│   ├── src/main/
+│   │   ├── java/com/example/greeting/
+│   │   │   ├── GreetingReaction.java
+│   │   │   └── Greetings.java
+│   │   └── xdl/
+│   │       ├── com.example.greeting.xdl
+│   │       └── greeting.xdls
+│   └── build.gradle.xdl
+├── greeting-common/   # the library: the shared trait and its reaction
+│   ├── src/main/
+│   │   ├── java/com/example/greeting/common/
+│   │   │   └── DocumentedReaction.java
+│   │   └── xdl/
+│   │       └── common.xdls
+│   └── build.gradle.xdl
+└── settings.gradle.xdl

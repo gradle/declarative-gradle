@@ -1,0 +1,10 @@
+composeFeature {
+  namespace "com.acme.store.mobile.feature.catalog"
+  dependencies {
+    implementation [
+      { project ":mobile:design-system" },
+      { project ":mobile:data" },
+      { project ":mobile:network" },
+    ]
+  }
+}

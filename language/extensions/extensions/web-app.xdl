@@ -1,0 +1,7 @@
+webApp {
+  javaVersion 17
+  hotReload {
+    // wait 200ms before reloading to debounce changes
+    reloadDelayMs 200
+  }
+}

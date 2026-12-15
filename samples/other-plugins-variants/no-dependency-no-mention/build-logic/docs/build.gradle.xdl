@@ -1,0 +1,5 @@
+declarativePlugins {
+  dependencies {
+    api [{ project ":greeting-common" }]
+  }
+}

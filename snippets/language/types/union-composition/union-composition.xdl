@@ -1,0 +1,3 @@
+unionsCompose {
+  values [4, 2, 42, "four", :tetra]
+}

@@ -1,0 +1,14 @@
+trait Auditable
+
+/// The build's root manifest; its shape is fixed.
+closed root Manifest with Auditable {
+  manifest {
+    name: String
+  }
+}
+
+extension Notes for Manifest {
+  notes {
+    text: String
+  }
+}

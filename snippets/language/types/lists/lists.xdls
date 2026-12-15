@@ -1,0 +1,8 @@
+root ListTypes {
+  lists {
+    bools: [Bool]
+    ints: [Int]?
+    symbols: [Symbol]
+    listOfLists: [[Int]]
+  }
+}

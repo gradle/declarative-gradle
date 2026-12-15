@@ -1,0 +1,5 @@
+server (root Server)
+  listen: Int = 8080 (config)
+  tags: [Symbol] (config)
+    :web
+    :http

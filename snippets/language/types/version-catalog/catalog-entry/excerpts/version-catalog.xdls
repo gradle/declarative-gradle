@@ -1,0 +1,12 @@
+trait CatalogEntry
+
+record Plugin with CatalogEntry {
+  id: String
+  version: VersionNotation?
+}
+
+record Library with CatalogEntry {
+  group: String
+  name: String
+  version: VersionNotation
+}

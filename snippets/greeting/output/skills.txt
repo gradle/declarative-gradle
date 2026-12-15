@@ -1,0 +1,1 @@
+installed 3 skills into .agents/skills (3 linked in .claude/skills, 0 removed)

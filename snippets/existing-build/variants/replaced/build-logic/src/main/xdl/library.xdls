@@ -1,0 +1,13 @@
+package com.example.library
+
+/// The project-level root of the library plugin.
+root Library {
+  library {
+    /// The group of the project.
+    group: String
+    /// The Java version to compile for.
+    javaRelease: Int
+    /// More options for the Java compiler.
+    compilerArgs: [String]?
+  }
+}

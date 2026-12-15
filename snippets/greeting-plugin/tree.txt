@@ -1,0 +1,17 @@
+greeting-plugin/
+├── src/
+│   ├── main/
+│   │   ├── java/com/example/greeting/   # the reaction
+│   │   │   └── GreetingReaction.java
+│   │   └── xdl/                         # the schema and the descriptor
+│   │       ├── com.example.greeting.xdl
+│   │       └── greeting.xdls
+│   └── test/
+│       ├── builds/greeting/             # the test build
+│       │   ├── app/
+│       │   │   └── build.gradle.xdl
+│       │   └── settings.gradle.xdl
+│       └── java/com/example/greeting/   # the TestKit test
+│           └── GreetingPluginTest.java
+├── build.gradle.kts                     # builds, publishes and tests the plugin
+└── settings.gradle.xdl                  # names the root project

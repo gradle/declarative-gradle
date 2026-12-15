@@ -1,0 +1,9 @@
+settings {
+  pluginManagement {
+    repositories ["../../repo"]
+  }
+  plugins [
+    { id "com.example.greeting" version "1.0" },
+  ]
+  include ["app"]
+}

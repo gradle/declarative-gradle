@@ -1,0 +1,14 @@
+package org.gradle.jvm.dependencies.dsl
+
+// Bring the schema declarations into scope
+import org.gradle.jvm.dsl
+
+extension Dependencies for JavaComponent {
+  dependencies {
+    api: [DependencyNotation]?
+    implementation: [DependencyNotation]?
+  }
+}
+
+/// Simplified dependency notation.
+type DependencyNotation = String | Symbol

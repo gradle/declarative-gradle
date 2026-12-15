@@ -2,6 +2,12 @@
 {
     "name": "Material for MkDocs",
     "dockerFile": "Dockerfile",
+    "features": {
+      "ghcr.io/devcontainers/features/java:1": {
+        "version": "25",
+        "jdkDistro": "tem"
+      }
+    },
     "customizations": {
       "vscode": {
         // Set *default* container specific settings.json values on container create.
@@ -24,7 +30,7 @@
       8000
     ],
     // Use 'postCreateCommand' to run commands after the container is created.
-    "postCreateCommand": "pip3 install -r .devcontainer/requirements.txt"
+    "postCreateCommand": "pip3 install -r requirements.txt"
     // Uncomment to connect as a non-root user. See https://aka.ms/vscode-remote/containers/non-root.
     //"remoteUser": "vscode"
   }

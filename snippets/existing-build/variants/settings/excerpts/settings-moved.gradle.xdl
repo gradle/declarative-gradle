@@ -1,0 +1,18 @@
+settings {
+  rootProject {
+    name "existing-build"
+  }
+  pluginManagement {
+    includedBuilds [
+      "build-logic",
+    ]
+    repositories [:gradlePluginPortal]
+  }
+  dependencyResolutionManagement {
+    repositories [:mavenCentral]
+  }
+  include [
+    "app",
+    "lib",
+  ]
+}

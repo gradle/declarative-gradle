@@ -1,0 +1,6 @@
+structural (root StructuralInference)
+  what: [What] (config)
+    [0]: This
+      this: Symbol = :record (config)
+    [1]: That
+      that: String = "bakery just around the corner" (config)

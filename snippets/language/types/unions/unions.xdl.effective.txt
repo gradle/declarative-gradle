@@ -1,0 +1,9 @@
+unions (root UnionTypes)
+  stringOrSymbol: StringOrSymbol = String "definitely a string" (config)
+  withDefault: StringOrSymbol = Symbol :default (default)
+  list: [StringOrSymbol] (config)
+    [0]: String = "a string"
+    [1]: Symbol = :a-symbol
+  map: [String: StringOrSymbol] (config)
+    "symbol": Symbol = :foo
+    "string": String = "bar"

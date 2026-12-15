@@ -1,0 +1,6 @@
+root Patterns {
+  patterns {
+    semver: String
+    windowsPath: String
+  }
+}

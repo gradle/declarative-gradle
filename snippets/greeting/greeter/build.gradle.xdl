@@ -1,0 +1,3 @@
+friendlyGreeting {
+  recipient "team"
+}

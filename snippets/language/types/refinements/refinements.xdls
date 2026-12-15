@@ -1,0 +1,16 @@
+type Port = Int where it in 1..65535
+
+type NonEmpty = String where length > 0
+
+type LogLevel = Symbol where it in [:trace, :debug, :info, :warn, :error]
+
+type SemVer = String where it matches r"^\d+\.\d+\.\d+$"
+
+root Server {
+  server {
+    port: Port
+    name: NonEmpty
+    level: LogLevel = :info
+    version: SemVer
+  }
+}

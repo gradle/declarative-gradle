@@ -1,0 +1,16 @@
+closed record PluginRequest {
+  id: String
+  version: String?
+  apply: Bool = true
+}
+
+type RepositoryNotation = BuiltinRepository | String
+
+closed record PluginManagement {
+  repositories: [RepositoryNotation]?
+  includedBuilds: [String]?
+}
+
+record RootProject {
+  name: String
+}

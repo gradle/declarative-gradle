@@ -1,0 +1,8 @@
+plugin {
+  displayName "Acme Store JVM Ecosystem"
+  description "Java applications and libraries"
+  reactions [
+    :local.jvm.JavaLibraryReaction,
+    :local.jvm.CheckstyleReaction,
+  ]
+}

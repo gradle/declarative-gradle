@@ -1,0 +1,1 @@
+record 'Resources' cannot be combined in a trait intersection

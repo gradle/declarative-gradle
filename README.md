@@ -1,88 +1,72 @@
-# Declarative Gradle
+# Declarative Gradle with XDL
 
-[![a](https://img.shields.io/badge/slack-%23declarative_gradle-brightgreen?style=flat&logo=slack)](https://gradle.org/slack-invite)
-[![a](https://img.shields.io/badge/Getting-Started-blue?style=flat)](./docs/getting-started/README.md)
-[![a](https://img.shields.io/badge/Roadmap-Public-brightgreen?style=flat)](./docs/ROADMAP.md)
+This repository holds the source of [declarative.gradle.org](https://declarative.gradle.org/), the website of XDL, the eXtensible Data Language.
 
-At Gradle, part of our vision is to provide an elegant and extensible declarative build language
-that enables expressing any build in a clear and understandable way.
-We are working on _Declarative Gradle_ to realize that part of the vision.
-This is an experimental project, stay tuned for updates!
+With XDL, build authors write only data, such as versions and dependencies, in the configuration language (`.xdl` files).
+Plugin authors declare the types of this data in the schema language (`.xdls` files).
+Your editor and Gradle validate every value, as you type and when you build.
+The source of the languages and their tools is in [gradle/xdl](https://github.com/gradle/xdl).
 
-Learn more in the [Declarative Gradle Announcement](https://blog.gradle.org/declarative-gradle)
-blog post and [other publications](./docs/publications/README.md).
+The site is built with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
 
-## Status
+## Contents of this repository
 
-_Declarative Gradle_ is an **experimental** project, now in its [third Early Access Preview (EAP)](./docs/EAP3.md).
-We invite you to [try out Declarative Gradle](./docs/getting-started/README.md),
-and to [share feedback](./docs/feedback.md).
-The project includes the following experimental parts:
+| Path               | Content                                                                    |
+|--------------------|----------------------------------------------------------------------------|
+| `docs/`            | The pages, in Markdown, and their assets: CSS, brand images, playground.   |
+| `overrides/`       | The Material for MkDocs templates for the home page and the playground.    |
+| `pygments-xdl/`    | The Pygments lexers that highlight `xdl` and `xdls` code blocks.           |
+| `tools/`           | Scripts that maintain the site.                                            |
+| `mkdocs.yml`       | The site configuration and the navigation.                                 |
+| `requirements.txt` | The Python packages that you install to build the site, with their pinned versions. |
 
-- Software Types as a declarative modeling framework
-- Changes in Gradle to support DCL files
-- Changes in Android Studio and IntelliJ IDEA to support DCL files
-- A Visual Studio Code extension to support DCL files
-- An Eclipse IDE plugin to support DCL files
-- Prototype plugins demonstrating software types and higher-level models
-- A Gradle test client demonstrating features not yet implemented in the IDE
+`./gradlew updateSnippets` writes `docs/assets/playground/xdl-playground-app.js`, the bundle of the playground, from gradle/xdl.
+Do not edit it by hand.
 
-Currently, no compatibility is guaranteed, and there is no commitment to the DSL syntax
-and available features.
-Learn how you can contribute in the [Participate](./docs/CONTRIBUTING.md) section.
+## Preview the site on your computer
 
-<a class="button button--blue" href="./docs/feedback">
-   Share Your Feedback
-</a>
+You need Python 3.11 or later.
+The CI workflows use Python 3.12.
 
-## Key Principles
+1. In the root of this repository, create a virtual environment and activate it:
 
-- **Ease of use** for regular software developers.
-  Software developers should be able to define any software and build their projects
-  without the need to understand the details of how the build system works.
-- **Complete flexibility** for build engineers and advanced users.
-  Experienced Gradle users should maintain the current level of flexibility and be able
-  to automate a wide range of software build automation scenarios with custom build logic.
-- **Excellent IDE integration.**
-  Importing the software project to the IDE and interacting with it should be fast and fully reliable.
-  IDEs and other tools should be able to change the definition automatically or through UI reliably.
+    ```bash
+    python3 -m venv .venv
+    source .venv/bin/activate
+    ```
 
-We implement those principles through a _declarative DSL_ which is a tailored tiny subset of the Kotlin language.
-The [Declarative Gradle Announcement](https://blog.gradle.org/declarative-gradle)
-outlines more details about the project and the new Declarative DSL we are building.
+2. Install the packages.
+   `pip` also installs the XDL lexers from `pygments-xdl/`.
 
-<!-- TODO: Add project manifesto -->
+    ```bash
+    pip install -r requirements.txt
+    ```
 
-## A Glimpse
+3. Start the preview server:
 
-Here is a very brief example of what the Declarative Gradle syntax looks like for a Java application.
+    ```bash
+    mkdocs serve
+    ```
 
-```kotlin
-javaApplication {
-    javaVersion = 21
-    mainClass = "com.example.App"
+4. Open <http://127.0.0.1:8000/>.
+   When you save a change, the server builds the site again and reloads the page.
 
-    dependencies {
-        implementation(project(":java-util"))
-        implementation("com.google.guava:guava:32.1.3-jre")
-    }
-}
-```
+The `.devcontainer/` folder holds a development container with Python 3.12, and the Java 25 that `./gradlew` requires.
+When it creates the container, your editor runs `pip3 install -r requirements.txt` in it.
 
-Looks familiar, right?
+## Change the site
 
-As noted above, this syntax is experimental and might change during the experiment.
+To change the site, read [CONTRIBUTING.md](CONTRIBUTING.md).
+In it, you find how to make a change, and how the `cd.yml` workflow deploys the site.
+It also has the rules for the content and for the writing style.
 
-## Learn More
+## Report a problem or give feedback
 
-The _Declarative Gradle_ experiment is still in an early stage but is ready for your feedback!
+- For the two languages of XDL, the tools, and the editor support, open an issue in [gradle/xdl](https://github.com/gradle/xdl/issues).
+- For the Gradle integration, open an issue in [gradle/gradle](https://github.com/gradle/gradle/issues).
+- For this website, open an issue in this repository.
+- To talk with the team and other users, join `#declarative-gradle` on the [Gradle community Slack](https://gradle.org/slack-invite).
 
-* [Getting Started](docs/getting-started/README.md) - Learn how to try _Declarative Gradle_ yourself.
-* [Documentation](docs/reference/README.md) - Learn about the fundamentals behind _Declarative Gradle_.
-* [Participate](docs/CONTRIBUTING.md) - Learn how you can help shape the future of _Declarative Gradle_.
-* [Resources](docs/publications/README.md) - Learn more from conferences, interviews, articles, etc.
+## License
 
-## Share Feedback
-
-We invite you to [try out Declarative Gradle](./docs/getting-started/README.md),
-and to [share your feedback](./docs/feedback.md).
+This repository is licensed under the [Apache License 2.0](LICENSE).

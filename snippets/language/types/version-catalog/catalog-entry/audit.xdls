@@ -1,0 +1,7 @@
+/// SBOM metadata contributed by the audit plugin.
+extension Sbom for CatalogEntry {
+  sbom {
+    license: String?
+    sourceUrl: String?
+  }
+}

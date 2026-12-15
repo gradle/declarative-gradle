@@ -1,0 +1,24 @@
+package local.snippets
+
+import local.common
+
+root PlaygroundSamples with NodeRuntime {
+  playgroundSamples {
+    /// The path of the playground bundle, from the root of the repository.
+    bundle: String
+    /// The pairs that the playground opens with no change: its samples, and the pairs of the pages
+    /// that are not examples of the language pages.
+    pairs: [PlaygroundPair]
+  }
+}
+
+/// A schema and a configuration that the playground validates together.
+record PlaygroundPair {
+  /// The path of the schema, from the root of the repository.
+  schema: String
+  /// The path of the configuration, from the root of the repository.
+  config: String
+  /// The path of the file that `updateSnippets` writes with the effective definition of the pair, a text tree,
+  /// and that `checkPlaygroundSamples` compares, from the root of the repository.
+  effective: String?
+}

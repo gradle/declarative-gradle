@@ -1,0 +1,5 @@
+settings {
+  plugins [
+    { id "declarative-plugins" },
+  ]
+}

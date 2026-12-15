@@ -1,0 +1,16 @@
+settings {
+  rootProject {
+    name "other-plugins"
+  }
+  pluginManagement {
+    includedBuilds ["build-logic"]
+  }
+  plugins [
+    { id "com.example.greeting" },
+    { id "com.example.docs" },
+  ]
+  include [
+    "app",
+    "docs",
+  ]
+}

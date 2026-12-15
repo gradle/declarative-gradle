@@ -1,0 +1,11 @@
+root Manifest {
+  manifest {
+    type: String
+    package: String
+    for: Coordinates
+  }
+}
+
+record Coordinates {
+  with: Int
+}

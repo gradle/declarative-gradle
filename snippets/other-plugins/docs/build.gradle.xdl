@@ -1,0 +1,4 @@
+docsSite {
+  title "Greeting docs"
+  publishDocs true
+}

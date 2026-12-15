@@ -1,0 +1,8 @@
+webApp {
+  presets [
+    bigMem: Jvm { heapMb 4096 },
+    fast: hotReload { reloadDelayMs 50 },
+  ]
+  jvm bigMem {}
+  fast {}
+}

@@ -1,0 +1,14 @@
+package local.links
+
+root Links {
+  links {
+    allowed: [String]
+    unchecked: [String]?
+    untilLaunch: [PendingBase]?
+  }
+}
+
+record PendingBase {
+  base: String
+  waitsOn: String
+}

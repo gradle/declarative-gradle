@@ -1,0 +1,12 @@
+record Dep {
+  version: String = "0"
+}
+
+root Service {
+  service {
+    dep: Dep?
+    tool: Dep?
+    defaults: [default]?
+    presets: [String: default]?
+  }
+}

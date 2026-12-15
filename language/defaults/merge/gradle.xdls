@@ -1,0 +1,11 @@
+root GradlePlugin {
+  plugin {
+    defaults: [default]
+  }
+}
+
+root GradleSettings {
+  settings {
+    defaults: [default]
+  }
+}

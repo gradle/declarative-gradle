@@ -1,0 +1,17 @@
+closed trait Defaults {
+  defaults: [default]?
+}
+
+closed trait Presets {
+  presets: [String: default]?
+}
+
+root Settings with Defaults & Presets {
+  settings {
+    pluginManagement: PluginManagement?
+    plugins: [PluginRequest]?
+    dependencyResolutionManagement: DependencyResolutionManagement?
+    rootProject: RootProject?
+    include: [String]?
+  }
+}

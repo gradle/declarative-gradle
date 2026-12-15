@@ -1,0 +1,43 @@
+links {
+  allowed [
+    "https://agentskills.io",
+    "https://blog.gradle.org",
+    "https://blog.jetbrains.com",
+    "https://community.gradle.org",
+    "https://declarative.gradle.org",
+    "https://develocity.ai",
+    "https://docs.gradle.org",
+    "https://github.com/apache/groovy",
+    "https://github.com/gradle/bt-performance-templates",
+    "https://github.com/gradle/declarative-gradle",
+    "https://github.com/gradle/declarative-samples-android-app",
+    "https://github.com/gradle/declarative-samples-java-app",
+    "https://github.com/gradle/declarative-samples-kotlin-app",
+    "https://github.com/gradle/gradle",
+    "https://github.com/gradle/gradle-client",
+    "https://github.com/gradle/gradle-skills",
+    "https://github.com/gradle/nowinandroid",
+    "https://github.com/gradle/xdl",
+    "https://github.com/gradle/xdl-sample-build",
+    "https://github.com/gradle/xdl-sample-build.git",
+    "https://github.com/gradle/xdl.git",
+    "https://github.com/purcell/exec-path-from-shell",
+    "https://gradle.com",
+    "https://gradle.org",
+    "https://projects.eclipse.org/projects/tools.buildship",
+    "https://services.gradle.org",
+    "https://www.liutikas.net",
+    "https://www.youtube.com",
+    "https://youtu.be",
+  ]
+  unchecked [
+    "http://localhost:8080",
+    "https://dl.google.com/dl/android/maven2/",
+  ]
+  untilLaunch [
+    { base "https://github.com/gradle/declarative-gradle/blob/dcl-archive" waitsOn "the dcl-archive tag, which the launch creates" },
+    { base "https://github.com/gradle/declarative-gradle/tree/dcl-archive" waitsOn "the dcl-archive tag, which the launch creates" },
+    { base "https://github.com/gradle/declarative-gradle/blob/main/LICENSE" waitsOn "the merge of the site branch into main" },
+    { base "https://declarative.gradle.org/get-started/existing-build/" waitsOn "the launch of this site" },
+  ]
+}

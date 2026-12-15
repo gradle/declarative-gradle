@@ -1,0 +1,32 @@
+versionCatalog (root VersionCatalog)
+  versions: [String: VersionNotation] (config)
+    "groovy": String = "3.0.9"
+  libraries: [String: LibraryNotation] (config)
+    "acme1": String = "com.acme:lib:1.0"
+    "groovy-core": Library
+      group: String = "org.codehaus.groovy" (config)
+      name: String = "groovy" (config)
+      version: VersionNotation = VersionRef (config)
+        ref: String = "groovy" (config)
+    "groovy-json": Library
+      group: String = "org.codehaus.groovy" (config)
+      name: String = "groovy-json" (config)
+      version: VersionNotation = VersionRef (config)
+        ref: String = "groovy" (config)
+    "commons-lang3": Library
+      group: String = "org.apache.commons" (config)
+      name: String = "commons-lang3" (config)
+      version: VersionNotation = VersionConstraints (config)
+        strictly: String = "[3.8, 4.0[" (config)
+        prefer: String = "3.9" (config)
+  bundles: [String: [String]] (config)
+    "groovy": [String]
+      "groovy-core"
+      "groovy-json"
+  plugins: [String: PluginNotation] (config)
+    "simple": String = "org.example:1.0"
+    "acme": Plugin
+      id: String = "org.acme.plugin" (config)
+    "versioned": Plugin
+      id: String = "org.versioned" (config)
+      version: VersionNotation = String "1.0" (config)

@@ -1,0 +1,4 @@
+javaLib {
+  javaVersion 17
+  hotReload {}
+}

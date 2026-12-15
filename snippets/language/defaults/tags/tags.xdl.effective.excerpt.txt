@@ -1,0 +1,6 @@
+library (root Library)
+  tags: [String] (composed)
+    [0]: "base" (config.xdl, playground)
+    [1]: "core" (config.xdl, playground)
+    [2]: "audit" (config.xdl, playground)
+    [3]: "app" (config)

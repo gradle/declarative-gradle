@@ -1,0 +1,20 @@
+multiverse  3 universes · 2 builds  (multiverse-v1.manifest)
+
+● build-scripts  build=:  (root)
+  ├─ selector config-scripts  **/*.gradle.xdl
+  ├─ selector config-scripts  build.gradle.xdl
+  ├─ selector config-scripts  settings.gradle.xdl
+  ├─ R3← :build-logic schemas (library)
+  └─ member settings-bootstrap.xdls  [ro] gradle-bootstrap
+● build-scripts  build=:build-logic
+  ├─ selector config-scripts  **/*.gradle.xdl
+  ├─ selector config-scripts  build.gradle.xdl
+  ├─ selector config-scripts  settings.gradle.xdl
+  ├─ member gradle-xdl-common-ecosystem-<version>.jar!META-INF/xdl/common.xdls  [ro] org.gradle:gradle-xdl-common-ecosystem:<version>
+  ├─ member gradle-xdl-plugin-development-<version>.jar!META-INF/xdl/plugin-development.xdls  [ro] org.gradle:gradle-xdl-plugin-development:<version>
+  └─ member settings-bootstrap.xdls  [ro] gradle-bootstrap
+● plugin-sources  build=:build-logic  proj=:
+  ├─ selector plugin-sources  build/generated/xdl/resources/META-INF/xdl/**/*.xdls,**/*.xdl
+  ├─ selector plugin-sources  build/resources/main/META-INF/xdl/**/*.xdls,**/*.xdl
+  ├─ selector plugin-sources  src/main/xdl/*.xdls,*.xdl
+  └─ member settings-bootstrap.xdls  [ro] gradle-bootstrap

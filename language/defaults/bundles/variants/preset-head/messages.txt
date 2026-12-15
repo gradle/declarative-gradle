@@ -1,0 +1,1 @@
+preset 'hot' cannot head a defaults rule; a defaults rule names a root, extension, record or trait, and only another preset can refine a preset

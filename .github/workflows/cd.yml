@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   # Runs on pushes targeting the default branch
   push:
-    branches: ["main", "site-cd"]
+    branches: ["main"]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -27,8 +27,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          submodules: "true"
 
       - name: Setup Pages
         id: pages
@@ -37,13 +35,18 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.10"
+          python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install -r .devcontainer/requirements.txt
+        run: pip install -r requirements.txt
 
       - name: Build the docs site
-        run: mkdocs build
+        env:
+          # Analytics only for declarative.gradle.org, not for copies of this repository (see mkdocs.yml).
+          SITE_ANALYTICS: ${{ github.repository == 'gradle/declarative-gradle' && 'custom' || '' }}
+          # The line "Base URL:" of /llms.txt, only for declarative.gradle.org (see mkdocs.yml).
+          LLMS_BASE_URL: ${{ github.repository == 'gradle/declarative-gradle' && 'https://declarative.gradle.org/' || '' }}
+        run: mkdocs build --strict
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

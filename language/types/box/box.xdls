@@ -1,0 +1,18 @@
+root Box {
+  box {
+    one: One?
+    two: Two?
+  }
+}
+
+type One = Int | Alpha
+
+type Two = Alpha | Beta
+
+record Alpha {
+  a: Int?
+}
+
+record Beta {
+  b: Int?
+}

@@ -1,0 +1,8 @@
+xdl-sample-build/
+├── build-logic/          # the three plugins of the build, as an included build
+├── config/               # the shared Checkstyle rules
+├── mobile/               # the Android app
+├── server/               # the backend services
+├── shared/               # libraries for the server and the clients
+├── tools/                # internal tools
+└── settings.gradle.xdl   # the settings file: plugins, projects, defaults, presets

@@ -1,0 +1,7 @@
+service {
+  defaults [
+    Jvmable & Resources { cpu 2 },
+  ]
+  name "web"
+  resources { cpu 2 }
+}

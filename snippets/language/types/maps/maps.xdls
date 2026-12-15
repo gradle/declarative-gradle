@@ -1,0 +1,7 @@
+root MapTypes {
+  maps {
+    stringToString: [String: String]
+    intToSymbol: [Int: Symbol]
+    stringToListOfInts: [String: [Int]]?
+  }
+}

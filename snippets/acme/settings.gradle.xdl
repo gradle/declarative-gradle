@@ -1,0 +1,68 @@
+settings {
+  pluginManagement {
+    includedBuilds ["build-logic"]
+    repositories [:gradlePluginPortal, :mavenCentral, "https://dl.google.com/dl/android/maven2/"]
+  }
+  plugins [
+    { id "local.jvm-ecosystem" },
+    { id "local.kmp-ecosystem" },
+    { id "local.android-ecosystem" },
+  ]
+  dependencyResolutionManagement {
+    repositories [:mavenCentral, "https://dl.google.com/dl/android/maven2/"]
+  }
+  rootProject { name "acme-store" }
+  include [
+    ":shared:model",
+    ":shared:money",
+    ":shared:api-contract",
+    ":shared:util",
+    ":shared:logging",
+    ":server:platform:persistence",
+    ":server:platform:messaging",
+    ":server:platform:security",
+    ":server:catalog-service",
+    ":server:order-service",
+    ":server:payment-service",
+    ":server:inventory-service",
+    ":server:gateway",
+    ":server:search",
+    ":mobile:app",
+    ":mobile:design-system",
+    ":mobile:feature:catalog",
+    ":mobile:feature:checkout",
+    ":mobile:data",
+    ":mobile:network",
+    ":mobile:app-test",
+    ":tools:admin-cli",
+    ":tools:load-generator",
+  ]
+  defaults [
+    HasJavaTarget { javaVersion 17 },
+    HasGroupAndVersion {
+      group "com.acme.store"
+      version "1.0.0"
+    },
+    AndroidSoftware {
+      jdkVersion 17
+      compileSdk 36
+      minSdk 24
+      testing { failOnNoDiscoveredTests false }
+    },
+    Checkstyle { checkstyleVersion "10.21.1" },
+  ]
+  presets [
+    composeFeature: androidLibrary {
+      compose {}
+      dependencies {
+        implementation [
+          "androidx.compose.ui:ui",
+          "androidx.compose.material3:material3",
+        ]
+      }
+    },
+    jupiterSuite: JvmTestSuite {
+      junitJupiterVersion "5.11.4"
+    },
+  ]
+}

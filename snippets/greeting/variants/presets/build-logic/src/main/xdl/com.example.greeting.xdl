@@ -1,0 +1,7 @@
+plugin {
+  presets [
+    friendlyGreeting: greetingApp { greeting "Hello there" },
+    shouting: case { upper true },
+    strictLinting: linting { strict true },
+  ]
+}

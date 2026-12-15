@@ -1,0 +1,17 @@
+greeting-demo/
+├── app/
+│   └── build.gradle.xdl                   # configures greetingApp
+├── build-logic/                           # the com.example.greeting plugin, as an included build
+│   ├── src/main/
+│   │   ├── java/com/example/greeting/
+│   │   │   └── GreetingReaction.java      # the reaction
+│   │   └── xdl/
+│   │       ├── com.example.greeting.xdl   # the plugin descriptor
+│   │       └── demo-plugin.xdls           # the schema of the plugin
+│   ├── build.gradle.xdl
+│   └── settings.gradle.xdl
+├── gradle/wrapper/
+├── gradle.properties
+├── gradlew
+├── gradlew.bat
+└── settings.gradle.xdl                    # applies the plugin, includes the project

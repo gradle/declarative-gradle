@@ -1,0 +1,16 @@
+lists (root ListTypes)
+  bools: [Bool] (config)
+    true
+    false
+  symbols: [Symbol] (config)
+    :a-very-long-symbol
+    :a-shorter-one
+  listOfLists: [[Int]] (config)
+    [0]: [Int]
+      1
+      2
+      3
+    [1]: [Int]
+      4
+      5
+      6

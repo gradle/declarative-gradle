@@ -1,0 +1,19 @@
+root ClimateControl {
+  climateControl {
+    thermals: Thermals?
+    presets: [String: default]?
+    defaults: [default]?
+  }
+}
+
+type Thermals = Heating | Cooling
+
+record Heating {
+  upTo: Int
+  fanSpeed: Int?
+  overshoot: Int?
+}
+
+record Cooling {
+  downTo: Int
+}

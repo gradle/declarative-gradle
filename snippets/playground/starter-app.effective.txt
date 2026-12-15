@@ -1,0 +1,3 @@
+greetingApp (root GreetingApp)
+  recipient: String = "world" (config)
+  greeting: String = "Hello" (default)

@@ -1,0 +1,1 @@
+extension 'dependencies' must be activated with a '{ ... }' block

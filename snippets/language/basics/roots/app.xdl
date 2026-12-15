@@ -1,0 +1,3 @@
+javaApp {
+  mainClassName "my.App"
+}

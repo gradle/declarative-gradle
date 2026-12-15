@@ -1,0 +1,6 @@
+root Library {
+  library {
+    tags: [String]?
+    defaults: [default]?
+  }
+}

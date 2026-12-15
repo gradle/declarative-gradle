@@ -3,6 +3,9 @@ name: Continuous Integration
 on:
   pull_request:
     branches: [ "main" ]
+  # setup-gradle saves its cache only on the default branch, so the runs on main fill it for the pull requests.
+  push:
+    branches: [ "main" ]
   workflow_dispatch:
 
 jobs:
@@ -24,19 +27,24 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          submodules: "true"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      # The snippets, the language examples, the playground samples, the performance report and the external links.
+      - name: Check the sources of the site
+        run: ./gradlew check
 
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.10"
+          python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install -r .devcontainer/requirements.txt
+        run: pip install -r requirements.txt
 
       - name: Build the docs
-        run: mkdocs build
+        run: mkdocs build --strict
 
       - name: Deploy to PR preview
         uses: peaceiris/actions-gh-pages@v4

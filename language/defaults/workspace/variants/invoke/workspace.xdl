@@ -1,0 +1,8 @@
+workspace {
+  presets [
+    java17Lib: library {
+      javaVersion 17
+      publishJavadoc true
+    },
+  ]
+}

@@ -1,0 +1,5 @@
+plugin {
+  displayName "Site links"
+  description "Checks that each external link of the site is allowed, and works."
+  reactions [:local.links.LinksReaction]
+}

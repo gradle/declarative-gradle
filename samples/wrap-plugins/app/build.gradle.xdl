@@ -1,0 +1,4 @@
+greetingApp {
+  mainClass "com.example.app.Main"
+  recipient "world"
+}

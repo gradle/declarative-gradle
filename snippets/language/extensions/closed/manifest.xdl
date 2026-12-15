@@ -1,0 +1,6 @@
+manifest {
+  name "app"
+  notes {
+    text "Draft"
+  }
+}

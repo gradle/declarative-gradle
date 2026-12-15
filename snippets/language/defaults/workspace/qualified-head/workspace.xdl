@@ -1,0 +1,5 @@
+workspace {
+  defaults [
+    tools.library { javaVersion 17 },
+  ]
+}

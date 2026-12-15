@@ -1,0 +1,10 @@
+records (root TypedRecordDefinitions)
+  what: [What] (config)
+    [0]: This
+      this: Symbol = :room (config)
+    [1]: That
+      that: String = "jazz club on 52nd street" (config)
+    [2]: This
+      id: Symbol = :day (config)
+    [3]: That
+      id: Symbol = :night (config)

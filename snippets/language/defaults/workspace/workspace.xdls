@@ -1,0 +1,18 @@
+trait Publishable {
+  publishJavadoc: Bool?
+}
+
+root Library with Publishable {
+  library {
+    name: String
+    javaVersion: Int = 8
+    tags: [String]?
+  }
+}
+
+root Workspace {
+  workspace {
+    defaults: [default]?
+    presets: [String: default]?
+  }
+}

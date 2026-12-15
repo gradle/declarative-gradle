@@ -1,0 +1,6 @@
+greetingApp {
+  recipient "team"
+  tags ["Team"]
+  letterCase shouting {}
+  strictLinting {}
+}

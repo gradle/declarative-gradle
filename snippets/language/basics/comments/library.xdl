@@ -1,0 +1,5 @@
+javaLib {
+  /// Bump only together with the CI toolchain image.
+  version 17
+  // an LTS release
+}

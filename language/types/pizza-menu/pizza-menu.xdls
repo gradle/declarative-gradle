@@ -1,0 +1,11 @@
+record Pizza {
+  name: String
+  tags: [Symbol]?
+}
+
+root PizzaMenu {
+  menu {
+    dailySpecial: Pizza
+    regulars: [Pizza]
+  }
+}

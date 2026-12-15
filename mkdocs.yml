@@ -1,0 +1,232 @@
+site_name: Declarative Gradle with XDL
+site_description: Understandable builds for people and coding agents, with XDL, the eXtensible Data Language.
+site_url: https://declarative.gradle.org/
+repo_url: https://github.com/gradle/xdl
+repo_name: gradle/xdl
+strict: true
+validation:
+  anchors: warn
+  # A link that starts with / goes from docs/, so that snippets/starter-story.md, which the home
+  # page and How XDL works in Gradle both include, has links that work from both pages.
+  absolute_links: relative_to_docs
+
+docs_dir: docs
+site_dir: _site
+
+theme:
+  name: material
+  custom_dir: overrides
+  favicon: assets/brand/favicon.svg
+  font:
+    text: Lato
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.expand
+    - navigation.indexes
+    - navigation.footer
+    - navigation.top
+    - navigation.path
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+extra_css:
+  - assets/css/xdl.css
+
+extra_javascript:
+  - assets/js/tab-links.js
+
+hooks:
+  # Reads the Gradle version of snippets/gradle/ for the pill above the page titles, and for the
+  # token {{ gradle_version }} in the pages.
+  - hooks/gradle_version.py
+  # Fails the strict build when a code block has no title.
+  - hooks/code_titles.py
+  # Draws the charts of the performance page and fills in the performance numbers, from the report in
+  # snippets/performance/ and the scenarios of snippets/performance.json.
+  - hooks/performance.py
+  # Adds an "Open in playground" link under each pair with the class xdl-playground.
+  - hooks/playground_links.py
+  # Builds the zip of each sample, with the Gradle wrapper of snippets/gradle/wrapper/.
+  - hooks/sample_zips.py
+  # Writes the Markdown copy of each page, /llms.txt and /llms-full.txt, for coding agents.
+  - hooks/markdown_copies.py
+
+extra:
+  # Gradle's Google Tag Manager script and cookie consent banner:
+  # overrides/partials/integrations/analytics/custom.html and overrides/main.html.
+  # Only the build that deploys declarative.gradle.org turns them on (SITE_ANALYTICS=custom,
+  # set by cd.yml in gradle/declarative-gradle). The banner saves the visitor's choice in a
+  # cookie for the gradle.org domain, which browsers refuse on any other host, so elsewhere
+  # (previews, localhost) it would show again on every page.
+  analytics:
+    provider: !ENV [SITE_ANALYTICS, null]
+  # The summary of /llms.txt, the pages of its section "Optional", and its line "Base URL:"
+  # (hooks/markdown_copies.py). Only the build that deploys declarative.gradle.org sets
+  # LLMS_BASE_URL (cd.yml), so that the relative links of a preview resolve against the preview.
+  llms:
+    summary: >-
+      XDL is experimental.
+      The pages are for Gradle {{ gradle_version }}, which includes XDL.
+      The pages of all the sections but "Optional" are also in one file, [llms-full.txt](llms-full.txt).
+    optional:
+      - resources/roadmap.md
+      - resources/feedback.md
+      - resources/contributing.md
+      - resources/governance.md
+      - resources/dcl-prototype.md
+    base_url: !ENV [LLMS_BASE_URL, null]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: [snippets]
+      check_paths: true
+  - pymdownx.tabbed:
+      alternate_style: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+plugins:
+  - search
+  - redirects:
+      # Every page of the DCL site, which ended at the dcl-archive tag, goes to the history page,
+      # except the early access preview pages, which go to their blog posts, and the code of conduct,
+      # contributing and feedback pages, which go to the pages of this site with the same purpose.
+      redirect_maps:
+        'docs/CODE_OF_CONDUCT.md': resources/governance.md
+        'docs/CONTRIBUTING.md': resources/contributing.md
+        'docs/EAP.md': https://blog.gradle.org/declarative-gradle-first-eap
+        'docs/EAP2.md': https://blog.gradle.org/declarative-gradle-november-2024-update
+        'docs/EAP3.md': https://blog.gradle.org/declarative-gradle-april-2025-update
+        'docs/README.md': resources/dcl-prototype.md
+        'docs/ROADMAP.md': resources/dcl-prototype.md
+        'docs/android/README.md': resources/dcl-prototype.md
+        'docs/feedback.md': resources/feedback.md
+        'docs/getting-started/README.md': resources/dcl-prototype.md
+        'docs/getting-started/features.md': resources/dcl-prototype.md
+        'docs/getting-started/samples.md': resources/dcl-prototype.md
+        'docs/getting-started/setup.md': resources/dcl-prototype.md
+        'docs/java/README.md': resources/dcl-prototype.md
+        'docs/kotlin/README.md': resources/dcl-prototype.md
+        'docs/publications/2024-05-kotlinconf.md': resources/dcl-prototype.md
+        'docs/publications/2024-09-droidcon-nyc.md': resources/dcl-prototype.md
+        'docs/publications/README.md': resources/dcl-prototype.md
+        'docs/reference/README.md': resources/dcl-prototype.md
+        'docs/reference/build-init.md': resources/dcl-prototype.md
+        'docs/reference/migration-case-study.md': resources/dcl-prototype.md
+        'docs/reference/migration-guide.md': resources/dcl-prototype.md
+        'docs/reference/project-features.md': resources/dcl-prototype.md
+        'docs/swift/README.md': resources/dcl-prototype.md
+        'early-prototypes/README.md': resources/dcl-prototype.md
+        'early-prototypes/android/README.md': resources/dcl-prototype.md
+        'early-prototypes/kotlin-multiplatform/README.md': resources/dcl-prototype.md
+        'early-prototypes/single-target/README.md': resources/dcl-prototype.md
+        'early-prototypes/workspace-settings/README.md': resources/dcl-prototype.md
+        'publications/README.md': resources/dcl-prototype.md
+        'unified-prototype/README.md': resources/dcl-prototype.md
+        'unified-prototype/android-util/README.md': resources/dcl-prototype.md
+        'unified-prototype/gradle/README.md': resources/dcl-prototype.md
+        'unified-prototype/java-util/README.md': resources/dcl-prototype.md
+        'unified-prototype/kotlin-js-store/README.md': resources/dcl-prototype.md
+        'unified-prototype/kotlin-jvm-util/README.md': resources/dcl-prototype.md
+        'unified-prototype/kotlin-util/README.md': resources/dcl-prototype.md
+        'unified-prototype/swift-util/README.md': resources/dcl-prototype.md
+        'unified-prototype/testbed-android-application/README.md': resources/dcl-prototype.md
+        'unified-prototype/testbed-android-library/README.md': resources/dcl-prototype.md
+        'unified-prototype/testbed-java-application/README.md': resources/dcl-prototype.md
+        'unified-prototype/testbed-java-library/README.md': resources/dcl-prototype.md
+        'unified-prototype/testbed-jvm-application/README.md': resources/dcl-prototype.md
+        'unified-prototype/testbed-jvm-library/README.md': resources/dcl-prototype.md
+        'unified-prototype/testbed-kotlin-application/README.md': resources/dcl-prototype.md
+        'unified-prototype/testbed-kotlin-jvm-application/README.md': resources/dcl-prototype.md
+        'unified-prototype/testbed-kotlin-jvm-library/README.md': resources/dcl-prototype.md
+        'unified-prototype/testbed-kotlin-library/README.md': resources/dcl-prototype.md
+        'unified-prototype/testbed-swift-application/README.md': resources/dcl-prototype.md
+        'unified-prototype/testbed-swift-library/README.md': resources/dcl-prototype.md
+        'unified-prototype/unified-plugin/README.md': resources/dcl-prototype.md
+        'unified-prototype/unified-plugin/plugin-android-init/src/main/resources/templates/android-application-agp-preview/README.md': resources/dcl-prototype.md
+        'unified-prototype/unified-plugin/plugin-android-init/src/main/resources/templates/android-application/README.md': resources/dcl-prototype.md
+        'unified-prototype/unified-plugin/plugin-jvm/src/main/resources/templates/java-application/README.md': resources/dcl-prototype.md
+        'unified-prototype/unified-plugin/plugin-kmp/src/main/resources/templates/kotlin-application/README.md': resources/dcl-prototype.md
+
+nav:
+  - Home: index.md
+  - Get started:
+      - Create new builds: get-started/new-builds.md
+      - Explore a sample build: get-started/sample-build.md
+      - Migrate an existing build: get-started/existing-build.md
+      - Start with a coding agent: get-started/coding-agent.md
+  - Tools:
+      - Tools in the distribution: tools/distribution.md
+      - Editors:
+          - Features: tools/editors/features.md
+          - IntelliJ IDEA: tools/editors/intellij.md
+          - VS Code: tools/editors/vscode.md
+          - Neovim: tools/editors/neovim.md
+          - Emacs: tools/editors/emacs.md
+      - Agents:
+          - Agent skills: tools/agents/skills.md
+      - Programs:
+          - xdl-fmt: tools/xdl-fmt.md
+          - xdl-gradle-sync: tools/xdl-gradle-sync.md
+          - xdl-lsp: tools/xdl-lsp.md
+          - xdl-lsp-client: tools/xdl-lsp-client.md
+  - Documentation:
+      - Gradle:
+          - How XDL works in Gradle: gradle/integration.md
+          - Configure a Gradle build: gradle/builds.md
+          - Write declarative plugins: gradle/plugins.md
+          - Patterns for plugins: gradle/patterns.md
+          - Work with other plugins: gradle/other-plugins.md
+          - Performance: gradle/performance.md
+      - Language:
+          - Basics: language/basics.md
+          - Types and values: language/types.md
+          - Traits and extensions: language/extensions.md
+          - Packages and doc references: language/packages.md
+          - Defaults and presets: language/defaults.md
+          - Effective definition and diagnostics: language/evaluation.md
+      - Glossary: glossary.md
+  - Playground: playground.md
+  - Resources:
+      - Project status: resources/status.md
+      - Roadmap: resources/roadmap.md
+      - FAQ: resources/faq.md
+      - Feedback: resources/feedback.md
+      - Contributing: resources/contributing.md
+      - Governance: resources/governance.md
+      - The DCL prototype: resources/dcl-prototype.md

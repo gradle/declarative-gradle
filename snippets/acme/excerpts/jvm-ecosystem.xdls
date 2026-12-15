@@ -1,0 +1,19 @@
+package local.jvm
+
+root JavaLibrary with JvmComponent &
+  JvmLibraryComponent &
+  HasJavaTarget &
+  HasLibraryDependencies &
+  HasGroupAndVersion &
+  HasTesting &
+  Defaults {
+  javaLibrary {}
+}
+
+extension Checkstyle for JvmComponent {
+  checkstyle {
+    checkstyleVersion: String?
+    configDirectory: String?
+    configFile: String?
+  }
+}

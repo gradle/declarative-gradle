@@ -1,0 +1,11 @@
+[acme-commit]: https://github.com/gradle/xdl-sample-build/tree/v0.5.0
+[acme-zip]: https://github.com/gradle/xdl-sample-build/archive/refs/tags/v0.5.0.zip
+[acme-settings]: https://github.com/gradle/xdl-sample-build/blob/6d54bdd1a5a56ded29236039707f04053af324b3/settings.gradle.xdl
+[acme-util]: https://github.com/gradle/xdl-sample-build/blob/6d54bdd1a5a56ded29236039707f04053af324b3/shared/util/build.gradle.xdl
+[acme-jvm-schema]: https://github.com/gradle/xdl-sample-build/blob/6d54bdd1a5a56ded29236039707f04053af324b3/build-logic/jvm-ecosystem/src/main/xdl/jvm-ecosystem.xdls#L1-L115
+[acme-jvm-descriptor]: https://github.com/gradle/xdl-sample-build/blob/6d54bdd1a5a56ded29236039707f04053af324b3/build-logic/jvm-ecosystem/src/main/xdl/local.jvm-ecosystem.xdl#L1-L17
+[acme-jvm-reaction]: https://github.com/gradle/xdl-sample-build/blob/6d54bdd1a5a56ded29236039707f04053af324b3/build-logic/jvm-ecosystem/src/main/java/local/jvm/JavaLibraryReaction.java#L12-L19
+[acme-jvm-checkstyle-reaction]: https://github.com/gradle/xdl-sample-build/blob/6d54bdd1a5a56ded29236039707f04053af324b3/build-logic/jvm-ecosystem/src/main/java/local/jvm/CheckstyleReaction.java#L14-L31
+[acme-settings-excerpt]: https://github.com/gradle/xdl-sample-build/blob/6d54bdd1a5a56ded29236039707f04053af324b3/settings.gradle.xdl#L1-L68
+[acme-settings-presets]: https://github.com/gradle/xdl-sample-build/blob/6d54bdd1a5a56ded29236039707f04053af324b3/settings.gradle.xdl#L1-L68
+[acme-catalog]: https://github.com/gradle/xdl-sample-build/blob/6d54bdd1a5a56ded29236039707f04053af324b3/mobile/feature/catalog/build.gradle.xdl

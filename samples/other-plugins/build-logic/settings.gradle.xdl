@@ -1,0 +1,10 @@
+settings {
+  plugins [
+    { id "declarative-plugins" },
+  ]
+  include [
+    "greeting-common",
+    "greeting",
+    "docs",
+  ]
+}

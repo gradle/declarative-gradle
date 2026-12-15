@@ -1,0 +1,5 @@
+climateControl (root ClimateControl)
+  thermals: Thermals = Heating (config)
+    upTo: Int = 30 (settings preset 'hot' for record Heating)
+    fanSpeed: Int = 1 (config)
+    overshoot: Int = 2 (settings preset 'relaxedHot' for root climateControl)

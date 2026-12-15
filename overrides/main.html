@@ -1,0 +1,38 @@
+{#- Every page extends this template, home.html and playground.html included. It adds:
+    - the "Experimental" ribbon in the top right corner, styled in docs/assets/css/xdl.css.
+      It follows the search toggle in the body, so that the CSS can hide it while the
+      search is open;
+    - the holder of Gradle's cookie consent banner, which the analytics script in
+      partials/integrations/analytics/custom.html fills, when analytics are on (mkdocs.yml);
+    - the pill of the Gradle version, above the title of each page (partials/gradle-version.html).
+      home.html and playground.html replace the container block, so this block does not reach
+      them: playground.html includes the pill itself, and the home page has none;
+    - the links of the head to the Markdown copy of the page and to /llms.txt, for coding
+      agents (hooks/markdown_copies.py). -#}
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.meta and page.meta.markdown_copy %}
+    <link rel="alternate" type="text/markdown" href="index.md">
+  {% endif %}
+  <link rel="describedby" href="{{ 'llms.txt' | url }}">
+{% endblock %}
+
+{% block header %}
+  {{ super() }}
+  <div class="xdl-ribbon"><span>Experimental</span></div>
+{% endblock %}
+
+{% block content %}
+  {% include "partials/gradle-version.html" %}
+  {{ super() }}
+{% endblock %}
+
+{% block footer %}
+  {% if config.extra.analytics and config.extra.analytics.provider %}
+    <!-- Cookie Consent Holder -->
+    <div id="analytics-consent-div"></div>
+  {% endif %}
+  {{ super() }}
+{% endblock %}

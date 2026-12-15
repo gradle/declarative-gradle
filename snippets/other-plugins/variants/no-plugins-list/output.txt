@@ -1,0 +1,2 @@
+A problem occurred configuring project ':app'.
+> Extension of type 'Greetings' does not exist. Currently registered extension types: [ExtraPropertiesExtension, VersionCatalogsExtension]

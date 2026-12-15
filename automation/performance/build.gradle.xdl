@@ -1,0 +1,6 @@
+performanceReport {
+  repository "https://github.com/gradle/xdl"
+  ref "7f769e3058f899d603b719e156d73c979d96e44a"
+  results "perf/gradle-configuration/results"
+  output "snippets/performance"
+}

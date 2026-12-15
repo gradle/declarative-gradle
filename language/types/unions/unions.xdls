@@ -1,0 +1,11 @@
+type StringOrSymbol = String | Symbol
+
+root UnionTypes {
+  unions {
+    stringOrSymbol: StringOrSymbol
+    withDefault: StringOrSymbol = :default
+    optional: StringOrSymbol?
+    list: [StringOrSymbol]
+    map: [String: StringOrSymbol]
+  }
+}

@@ -1,0 +1,1 @@
+wrote ./.gradle/xdl/lsp/multiverse-v1.manifest (3 universes across 2 builds, 1 schema projects)

@@ -1,0 +1,3 @@
+greeting {
+  message "Hello, world!"
+}

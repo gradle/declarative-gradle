@@ -1,0 +1,7 @@
+service (root Service)
+  jvm (extension jvm)
+    args: [String] (composed)
+      [0]: "-server" (com.acme.jvm, plugin)
+      [1]: "-Xmx4g" (settings.gradle.xdl, settings)
+      [2]: "-Xlog:gc" (config)
+    toolchain: Int = 21 (plugin default for root service)

@@ -1,0 +1,39 @@
+trait JavaComponent {
+  javaVersion: Int
+}
+
+trait HotReloadable
+
+root JavaLibrary with JavaComponent {
+  javaLib {}
+}
+
+root JavaApplication with JavaComponent {
+  javaApp {
+    mainClassName: String
+  }
+}
+
+root WebApp with JavaComponent & HotReloadable {
+  webApp {
+    port: Int = 8080
+  }
+}
+
+extension Dependencies for JavaComponent {
+  dependencies {
+    api: [DependencyNotation]?
+    implementation: [DependencyNotation]?
+  }
+}
+
+extension HotReloadExtension for JavaComponent & HotReloadable {
+  hotReload {
+    /// How long to wait after a change has been detected
+    /// before the component is hot-reloaded?
+    reloadDelayMs: Int = 0
+  }
+}
+
+/// Simplified dependency notation.
+type DependencyNotation = String | Symbol

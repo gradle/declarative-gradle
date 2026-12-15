@@ -1,0 +1,4 @@
+library (root Library)
+  name: String = "app" (config)
+  javaVersion: Int = 17 (settings preset 'java17Lib' for root library)
+  publishJavadoc: Bool = true (settings preset 'java17Lib' for root library)

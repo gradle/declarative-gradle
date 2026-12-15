@@ -1,0 +1,4 @@
+patterns {
+  semver r"^\d+\.\d+\.\d+$"
+  windowsPath r"C:\Users\Alice\.config"
+}

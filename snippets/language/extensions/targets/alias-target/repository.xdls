@@ -1,0 +1,28 @@
+trait Persistent
+
+trait Versioned
+
+root Repository with Persistent & Versioned {
+  repo {
+    storage: String
+    schemaVersion: Int
+  }
+}
+
+extension Migrate for Persistent & Versioned {
+  migrate {
+    from: Int
+    to: Int
+  }
+}
+
+record Point {
+  x: Int
+  y: Int
+}
+
+type MyAlias = Point
+
+extension E for MyAlias {
+  e {}
+}

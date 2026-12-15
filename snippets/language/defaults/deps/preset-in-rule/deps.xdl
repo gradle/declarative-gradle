@@ -1,0 +1,10 @@
+service {
+  defaults [
+    service { dep quiet {} },
+  ]
+  presets [
+    quiet: Dep { version "0" },
+  ]
+  dep {}
+  tool {}
+}

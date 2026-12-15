@@ -1,0 +1,13 @@
+lists {
+  bools [true, false]
+  symbols [
+    :a-very-long-symbol,
+    // The trailing comma is optional.
+    // The formatter then puts one item per line.
+    :a-shorter-one,
+  ]
+  listOfLists [
+    [1, 2, 3],
+    [4, 5, 6],
+  ]
+}

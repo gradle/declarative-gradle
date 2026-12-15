@@ -1,0 +1,9 @@
+type StringOrSymbol = String | Symbol
+
+type StringOrSymbolOrInt = StringOrSymbol | Int
+
+root UnionComposition {
+  unionsCompose {
+    values: [StringOrSymbolOrInt]
+  }
+}

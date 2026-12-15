@@ -1,0 +1,17 @@
+root TypedRecordDefinitions {
+  records {
+    what: [What]
+  }
+}
+
+type What = This | That
+
+record This {
+  id: Symbol?
+  this: Symbol?
+}
+
+record That {
+  id: Symbol?
+  that: String?
+}

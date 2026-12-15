@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pygments-xdl"
+version = "0.0.1"
+description = "Pygments lexers for XDL (.xdl) and XDLS (.xdls)"
+requires-python = ">=3.9"
+dependencies = ["Pygments>=2.15"]
+
+[project.entry-points."pygments.lexers"]
+xdl = "pygments_xdl:XdlLexer"
+xdls = "pygments_xdl:XdlsLexer"

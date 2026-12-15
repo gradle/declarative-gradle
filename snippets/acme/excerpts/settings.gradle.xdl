@@ -1,0 +1,16 @@
+settings {
+  pluginManagement {
+    includedBuilds ["build-logic"]
+  }
+  plugins [
+    { id "local.jvm-ecosystem" },
+  ]
+  defaults [
+    HasJavaTarget { javaVersion 17 },
+    HasGroupAndVersion {
+      group "com.acme.store"
+      version "1.0.0"
+    },
+    Checkstyle { checkstyleVersion "10.21.1" },
+  ]
+}

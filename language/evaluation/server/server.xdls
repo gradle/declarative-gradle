@@ -1,0 +1,7 @@
+root Server {
+  server {
+    host: String
+    port: Int = 8080
+    banner: String?
+  }
+}

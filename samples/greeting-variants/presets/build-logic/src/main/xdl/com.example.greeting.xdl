@@ -1,0 +1,15 @@
+plugin {
+  displayName "Greeting"
+  description "Adds a greeting to your build."
+  reactions [:com.example.greeting.GreetingReaction, :com.example.greeting.LintingReaction]
+  defaults [
+    greetingApp { greeting "Hi" },
+    Documented { publishDocs true },
+    linting { strict true },
+  ]
+  presets [
+    friendlyGreeting: greetingApp { greeting "Hello there" },
+    shouting: case { upper true },
+    strictLinting: linting { strict true },
+  ]
+}

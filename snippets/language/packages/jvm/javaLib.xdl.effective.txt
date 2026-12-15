@@ -1,0 +1,6 @@
+javaLib (root JavaLibrary)
+  javaVersion: Int = 9 (config)
+  dependencies (extension Dependencies)
+    implementation: [DependencyNotation] (config)
+      [0]: String = "com.acme:core:1.0"
+      [1]: Symbol = :projects.core

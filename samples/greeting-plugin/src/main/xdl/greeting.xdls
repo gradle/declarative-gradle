@@ -1,0 +1,9 @@
+package com.example.greeting
+
+/// The greeting of a project.
+root Greeting {
+  greeting {
+    /// The message that the `greet` task prints.
+    message: String
+  }
+}

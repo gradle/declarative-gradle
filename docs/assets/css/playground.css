@@ -1,0 +1,575 @@
+/* The starter kit's playground CSS (buttons, panes, tokens, playground section),
+   copied as-is except: rem -> calc(n * --xdl-rem), monospace stack -> Material's code font.
+   Its color tokens are mapped onto Material's two schemes below. */
+
+/* Page-level tokens (hint bar, diagnostics, completion popup), per scheme.
+   Gradle mapping: schema side = teal, config side = blue (was pine / clay).
+   --xdl-rem, --surface, --heading, --border-strong and --muted are in xdl.css, with the
+   buttons that use them. */
+[data-md-color-scheme="default"] {
+  --bg: var(--md-default-bg-color);
+  --bg-soft: #f1f3f3;  --bg-wash: #efefef;
+  --border: #e5e5e5;  --text: #383838;
+  --clay: #167a9b; --clay-ink: #167a9b; --clay-soft: #dceffb; --on-clay: #ffffff;
+  --pine: #13766f; --pine-soft: #dff5f3;
+  --code-bg: var(--md-code-bg-color); --code-border: var(--xdl-code-border); --code-text: var(--md-code-fg-color);
+  --diag-error: #cc0000; --diag-warn: #8a5800; --popup-active: #eef6f9;
+  --radius-lg: 16px; --radius-md: 10px; --radius-sm: 6px;
+}
+[data-md-color-scheme="slate"] {
+  --bg: var(--md-default-bg-color);
+  --bg-soft: #23262a; --bg-wash: #2e3135;
+  --border: rgba(255,255,255,0.14); --text: #d6d9dc;
+  --clay: #77def0; --clay-ink: #77def0; --clay-soft: rgba(119,222,240,0.14); --on-clay: #0b0d0f;
+  --pine: #4dc9c0; --pine-soft: rgba(77,201,192,0.16);
+  --code-bg: var(--md-code-bg-color); --code-border: var(--xdl-code-border); --code-text: var(--md-code-fg-color);
+  --diag-error: #ff8a80; --diag-warn: #ffbb33; --popup-active: #3a3e44;
+  --radius-lg: 16px; --radius-md: 10px; --radius-sm: 6px;
+}
+/* Editor syntax colors: the palette of the site's code blocks in each scheme (xdl.css). */
+[data-md-color-scheme] {
+  --tok-kw: var(--md-code-hl-keyword-color); --tok-type: var(--md-code-hl-function-color);
+  --tok-prop: var(--md-code-hl-variable-color); --tok-key: var(--xdl-code-ref-color);
+  --tok-num: var(--md-code-hl-number-color); --tok-str: var(--md-code-hl-string-color);
+  --tok-sym: var(--md-code-hl-special-color); --tok-comment: var(--md-code-hl-comment-color);
+  --tok-doc: var(--xdl-code-doc-color); --tok-op: var(--md-code-hl-operator-color);
+  --tok-punct: var(--md-code-hl-punctuation-color);
+  --hl-bg: var(--md-code-hl-color);
+}
+/* Panes follow the scheme, as the site's code blocks (xdl.css): the body of the IDE scheme's
+   editor under a head in its panel color. In the light scheme they read the page's values; in the
+   dark one, everything inside a pane (editor, effective view, chips) reads Darcula's. */
+.xdl-playground .pane { box-shadow: 0 1px 3px rgba(2,48,58,0.08), 0 1px 2px rgba(2,48,58,0.04); }
+[data-md-color-scheme="default"] .xdl-playground .pane { --surface: var(--md-code-bg-color); }
+[data-md-color-scheme="slate"] .xdl-playground .pane {
+  --surface: #2b2b2b; --border: rgba(255,255,255,0.14); --border-strong: rgba(255,255,255,0.28);
+  --text: #a9b7c6; --muted: #a9b1b8; --heading: #ffffff; --bg-soft: rgba(255,255,255,0.08);
+  --clay: #77def0; --clay-ink: #77def0; --clay-soft: rgba(119,222,240,0.14);
+  --pine: #4dc9c0; --pine-soft: rgba(77,201,192,0.16);
+}
+/* In the dark scheme, the completion popup opens over the Darcula editors, in the same values.
+   It is a child of <body>, outside .xdl-playground, so it gets its own copy of them. In the light
+   scheme it reads the page's values. */
+[data-md-color-scheme="slate"] .pg-popup {
+  --surface: #1b1d20; --border: rgba(255,255,255,0.14); --border-strong: rgba(255,255,255,0.24);
+  --text: #d6d9dc; --muted: #a9b1b8; --heading: #ffffff;
+  --bg-soft: rgba(255,255,255,0.08); --bg-wash: rgba(255,255,255,0.08);
+  --popup-active: rgba(77,201,192,0.18);
+  --clay: #77def0; --clay-ink: #77def0; --clay-soft: rgba(119,222,240,0.14);
+  --pine: #4dc9c0; --pine-soft: rgba(77,201,192,0.16);
+}
+.xdl-playground .pane-schema, .xdl-playground .pane-config { border-top-width: 1px; border-top-color: var(--border); }
+.xdl-playground .pane-head { background: var(--xdl-code-bar); border-bottom: 0; }
+/* The file icon of the site's code blocks (xdl.css), before the name of each pane's file. */
+.xdl-playground .pane-file { display: inline-flex; align-items: center; gap: 0.5em; }
+.xdl-playground .pane-file::before {
+  content: "";
+  flex: none;
+  width: 1.05em; height: 1.05em;
+  background-color: var(--xdl-code-icon);
+  -webkit-mask: var(--xdl-icon-file) center / contain no-repeat;
+  mask: var(--xdl-icon-file) center / contain no-repeat;
+}
+.xdl-playground .btn-primary { background: linear-gradient(120deg, #209bc4 0%, #4dc9c0 100%); color: #fff; }
+
+/* Outside .md-typeset nothing resets UA margins (figure has 40px), so do it here, at zero
+   specificity so every starter-kit rule still wins. */
+:where(.xdl-playground, .pg-popup, .pg-mirror) :where(*, *::before, *::after) { margin: 0; padding: 0; box-sizing: border-box; }
+:where(.xdl-playground, .pg-popup) [hidden], .pg-popup[hidden] { display: none !important; }
+.xdl-playground, .pg-popup {
+  font-size: calc(1.0625 * var(--xdl-rem));
+  line-height: 1.65;
+  color: var(--text);
+}
+.xdl-playground { margin: 0 0.8rem 1.2rem; }
+@media screen and (min-width: 76.25em) { .xdl-playground { margin-inline: 1.2rem; } }
+.xdl-playground a { color: var(--md-typeset-a-color); }
+
+/* ---------- Buttons ----------
+   .btn, .btn-ghost and .btn-sm, with the tokens they use, are in xdl.css, which every page
+   loads: the "Open in playground" link under a pair has the look of these buttons. */
+.btn-primary { background: var(--clay); color: var(--on-clay); }
+.btn-primary:hover { background: color-mix(in srgb, var(--clay) 88%, var(--heading)); }
+
+/* ---------- Code panes ---------- */
+.pane {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pane-schema { border-top: 3px solid var(--pine); }
+.pane-config { border-top: 3px solid var(--clay); }
+
+.pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(0.75 * var(--xdl-rem));
+  padding: calc(0.6 * var(--xdl-rem)) calc(1.1 * var(--xdl-rem));
+  border-bottom: 1px solid var(--border);
+}
+.pane-file {
+  font-family: var(--md-code-font-family);
+  font-size: calc(0.85 * var(--xdl-rem));
+  color: var(--heading);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.pane-role {
+  flex-shrink: 0;
+  font-size: calc(0.72 * var(--xdl-rem));
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: calc(0.14 * var(--xdl-rem)) calc(0.6 * var(--xdl-rem));
+  border-radius: 999px;
+}
+.pane-schema .pane-role { background: var(--pine-soft); color: var(--pine); }
+.pane-config .pane-role { background: var(--clay-soft); color: var(--clay-ink); }
+
+.pane pre {
+  flex: 1;
+  margin: 0;
+  padding: calc(1.05 * var(--xdl-rem)) 0 calc(1.15 * var(--xdl-rem));
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-size: calc(0.95 * var(--xdl-rem));
+  line-height: 1.7;
+  overflow-x: auto;
+  tab-size: 2;
+}
+/* block-code padding lives in one contract shared by every variant —
+   see the "one padding contract" rule in the documentation section */
+
+/* line-level apparatus: wrap lines in .line spans (or let highlight.js
+   do it via the data-hl attribute); .hl marks the referenced line */
+.line { display: block; white-space: pre; margin-inline: calc(-1 * var(--code-pad, calc(1.25 * var(--xdl-rem)))); padding-inline: var(--code-pad, calc(1.25 * var(--xdl-rem))); }
+.line:empty::before { content: "\00a0"; }  /* keep empty lines one line-box tall */
+.line.hl { background: var(--hl-bg); box-shadow: inset 3px 0 0 var(--clay); }
+.pane-schema .line.hl { box-shadow: inset 3px 0 0 var(--pine); }
+
+/* syntax tokens (emitted by js/highlight.js or hand-authored) */
+/* The font types of the site's code blocks (xdl.css), Darcula's: italic doc comments and
+   symbols, no bold. */
+.tok-kw      { color: var(--tok-kw); }
+.tok-type    { color: var(--tok-type); }
+.tok-prop    { color: var(--tok-prop); }
+.tok-key     { color: var(--tok-key); }
+.tok-num     { color: var(--tok-num); }
+.tok-str     { color: var(--tok-str); }
+.tok-sym     { color: var(--tok-sym); font-style: italic; }
+.tok-comment { color: var(--tok-comment); }
+.tok-doc     { color: var(--tok-doc); font-style: italic; }
+.tok-op      { color: var(--tok-op); }
+.tok-punct   { color: var(--tok-punct); }
+
+/* Every code block outside a pane gets the standalone box… */
+.doc pre, .codeblock {
+  margin-block: calc(1.1 * var(--xdl-rem));
+  padding: calc(1.05 * var(--xdl-rem)) 0 calc(1.15 * var(--xdl-rem));
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius-md);
+  color: var(--code-text);
+  font-size: calc(0.95 * var(--xdl-rem));
+  line-height: 1.7;
+  overflow-x: auto;
+  tab-size: 2;
+}
+/* …while inside a pane the pane supplies the chrome. */
+.doc .pane pre {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+/* One padding contract for every code block — pane or standalone, any
+   language. Placed after (and outranking) the inline-code reset above,
+   which would otherwise strip block padding. */
+.doc pre > code, .doc .pane pre > code, .pane pre > code, .codeblock > code {
+  --code-pad: calc(1.25 * var(--xdl-rem));
+  display: block;
+  min-width: max-content;  /* line backgrounds span the full scroll width */
+  padding-inline: var(--code-pad);
+}
+
+/* code figure with a filename/label header */
+.codefig { margin-block: calc(1.3 * var(--xdl-rem)); }
+
+/* side-by-side pair inside a doc page */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(0.9 * var(--xdl-rem));
+  margin-block: calc(1.3 * var(--xdl-rem));
+}
+@media (max-width: 1000px) {
+  .pair { grid-template-columns: 1fr; }
+}
+
+/* ---------- Playground ----------
+   Live two-pane editor (playground.html): a transparent-text <textarea> over a
+   highlighted <pre> twin. The two MUST stay metric-identical (font, size, line
+   height, padding, border) or the caret drifts off the glyphs — that is also why
+   tok-* style variations are neutralized inside the editor overlay only. */
+
+.pg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(1.4 * var(--xdl-rem));
+  margin-block: calc(1.6 * var(--xdl-rem)) 0;
+}
+@media (max-width: 880px) { .pg-grid { grid-template-columns: 1fr; } }
+
+/* The box of a pane's code and its copy button (overrides/playground.html). The button is
+   positioned in this box and not in the <pre>, because the <pre> of the effective view
+   scrolls, and the editor replaces its <pre>. It sits left of the vertical scroll bar of the
+   code (--pg-scrollbar, from playground-copy.js), and above the textarea of an editor. */
+.pg-code {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.xdl-playground .pg-code > .md-code__nav {
+  right: calc(0.25em + var(--pg-scrollbar, 0px));
+  z-index: 2;
+  font-size: 0.8rem;  /* the font size of .md-typeset, which sizes the buttons of the other code blocks */
+}
+/* Material's display: flex outranks the `hidden` attribute, which initSite() removes. */
+.xdl-playground .pg-code > .md-code__nav[hidden] { display: none; }
+
+.pg-editor { position: relative; }
+.pg-editor pre.pg-hl,
+.pg-editor textarea {
+  font-family: var(--md-code-font-family);
+  font-size: calc(0.95 * var(--xdl-rem));
+  line-height: 1.7;
+  tab-size: 2;
+  white-space: pre;
+  padding: calc(1.05 * var(--xdl-rem)) calc(1.25 * var(--xdl-rem)) calc(1.15 * var(--xdl-rem));
+  border: 0;
+  margin: 0;
+}
+.pg-editor pre.pg-hl {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--code-bg);
+  color: var(--code-text);
+}
+.pg-editor textarea {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: calc(24 * var(--xdl-rem));
+  resize: vertical;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--text);
+  overflow: auto;
+}
+.pg-editor textarea:focus-visible { outline-offset: -2px; border-radius: 0; }
+.pg-editor textarea::selection {
+  background: color-mix(in srgb, var(--clay) 24%, transparent);
+  color: transparent;
+}
+/* Metric safety: the overlay keeps the docs' token hues and weights, but not their style.
+   The bold face of JetBrains Mono has the advance width of its regular face. */
+.pg-hl [class*="tok-"] { font-style: normal; }
+/* Metric safety: the block-code padding contract (`.pane pre > code` adds the inline
+   padding) must NOT apply inside the overlay — here the <pre> itself carries the same
+   calc(1.25 * var(--xdl-rem)) the textarea has, so the code child stays a plain inline container. */
+.pg-editor pre.pg-hl > code {
+  display: inline;
+  min-width: 0;
+  padding-inline: 0;
+}
+
+.pg-sq-error, .pg-sq-warn {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.2em;
+}
+.pg-sq-error { text-decoration-color: var(--diag-error); }
+.pg-sq-warn { text-decoration-color: var(--diag-warn); }
+
+.pg-diags {
+  list-style: none;
+  margin: calc(0.55 * var(--xdl-rem)) 0 0;
+  padding: 0 calc(0.2 * var(--xdl-rem));
+  font-size: calc(0.85 * var(--xdl-rem));
+  min-height: calc(1.5 * var(--xdl-rem));
+}
+.pg-diags li { padding: calc(0.12 * var(--xdl-rem)) 0; cursor: pointer; }
+.pg-diags li:hover { text-decoration: underline; }
+.pg-diags li.pg-error { color: var(--diag-error); }
+.pg-diags li.pg-warning { color: var(--diag-warn); }
+.pg-diags li.pg-clean { color: var(--pine); cursor: default; }
+.pg-diags li.pg-clean:hover { text-decoration: none; }
+
+.pg-popup {
+  position: absolute;
+  z-index: 40;
+  display: none;
+  min-width: calc(21 * var(--xdl-rem));
+  max-width: calc(34 * var(--xdl-rem));
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+  overflow: hidden;
+  font-size: calc(0.85 * var(--xdl-rem));
+}
+.pg-popup ul {
+  list-style: none;
+  margin: 0;
+  padding: calc(0.25 * var(--xdl-rem)) 0;
+  max-height: calc(15 * var(--xdl-rem));
+  overflow-y: auto;
+  font-family: var(--md-code-font-family);
+}
+.pg-popup li {
+  display: flex;
+  gap: 0.5em;
+  align-items: baseline;
+  padding: calc(0.16 * var(--xdl-rem)) calc(0.65 * var(--xdl-rem));
+  cursor: pointer;
+  white-space: nowrap;
+}
+/* aria-selected is the one carrier of popup selection state — no parallel class. */
+.pg-popup li[aria-selected="true"] { background: var(--popup-active); }
+.pg-kind {
+  flex: none;
+  width: 1.35em;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 0.78em;
+  font-weight: 700;
+  align-self: center;
+  background: var(--bg-wash);
+  color: var(--muted);
+}
+.pg-kind-Class, .pg-kind-Struct, .pg-kind-Interface { background: var(--pine-soft); color: var(--pine); }
+.pg-kind-Module, .pg-kind-Snippet { background: var(--clay-soft); color: var(--clay-ink); }
+.pg-kind-Property, .pg-kind-Enum { color: var(--tok-prop); }
+.pg-kind-Value { color: var(--tok-num); }
+.pg-ldetail { color: var(--muted); }
+.pg-ldesc { color: var(--muted); margin-left: auto; padding-left: 1em; font-size: 0.85em; }
+.pg-docs {
+  border-top: 1px solid var(--border);
+  padding: calc(0.45 * var(--xdl-rem)) calc(0.65 * var(--xdl-rem));
+  color: var(--muted);
+  font-size: calc(0.83 * var(--xdl-rem));
+  line-height: 1.5;
+  max-height: calc(6 * var(--xdl-rem));
+  overflow-y: auto;
+}
+/* Docs arrive as rendered markdown (p / ul / pre>code / code / strong / em),
+   element-built by the bundle — no pre-wrap container, per-element spacing instead. */
+.pg-docs p, .pg-docs ul, .pg-docs pre { margin: 0 0 0.35em; }
+.pg-docs > :last-child { margin-bottom: 0; }
+.pg-docs ul { padding-left: 1.1em; }
+.pg-docs pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.25em 0.45em;
+  overflow-x: auto;
+  font-size: 0.95em;
+}
+.pg-docs code { font-size: 0.95em; }
+.pg-docs:empty { display: none; }
+
+/* The effective pane needs no padding override: its <code> child rides the ordinary
+   block-code padding contract (`.pane pre > code` supplies the inline padding). */
+
+/* ---- effective view: the rendered .xdl, plus a right-hand provenance column ----
+   The pane's <code> becomes a two-column grid (code | chips) with one row per rendered
+   line, so every chip sits on a single reading axis at the pane's right edge instead of
+   inline where an editor's inlay has to live. Only `display` departs from the padding
+   contract above; its inline padding and max-content floor still apply — and the selector
+   carries `.pane` for the sole purpose of OUTRANKING that contract's own
+   `.doc .pane pre > code`, which is the same collision `.pg-editor pre.pg-hl > code`
+   resolves above (it ties and wins on source order; this one wins outright). Without it
+   the contract's `display: block` stands, every chip strip becomes its own block box, and
+   the column collapses into a row under each value. */
+.pane pre.pg-effective > code.pg-eff-doc {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: calc(2.5 * var(--xdl-rem));
+}
+.pg-eff-code { white-space: pre; }
+.pg-eff-chips {
+  justify-self: end;
+  /* inline-flex, not flex: as a grid item this blockifies to `flex` and behaves
+     identically, but if the grid above ever stops applying the strip stays inline
+     instead of becoming a block box that drops under its own line. */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  white-space: nowrap;
+  /* the provenance column annotates the document; it is never part of what you copy */
+  user-select: none;
+}
+.pg-chip {
+  font: inherit;
+  font-size: 0.8em;
+  line-height: 1.55;
+  padding: 0 0.65em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--muted);          /* 6.2:1 light / 6.8:1 dark on --bg-soft */
+}
+button.pg-chip { cursor: pointer; }
+/* Colored by destination, like the two languages: clay points into the configuration,
+   pine into the schema. 5.2:1 light / 6.0:1 dark on each pill's own ground. */
+.pg-chip-config { background: var(--clay-soft); color: var(--clay-ink); }
+.pg-chip-schema { background: var(--pine-soft); color: var(--pine); }
+button.pg-chip:hover, button.pg-chip:focus-visible { border-color: currentColor; }
+
+/* A name that resolves to a schema declaration stays plain code until pointed at, so the
+   view reads as a document rather than as a page of links. `display: inline` keeps the
+   button metric-identical to the text run it replaced. */
+button.pg-eff-name {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+button.pg-eff-name:hover, button.pg-eff-name:focus-visible {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+.pg-meta { color: var(--muted); font-size: calc(0.8 * var(--xdl-rem)); margin-top: calc(0.6 * var(--xdl-rem)); }
+.pg-hint { color: var(--muted); font-size: calc(0.85 * var(--xdl-rem)); }
+.pg-hint kbd {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 4px;
+  padding: 0 0.35em;
+  font-size: 0.85em;
+}
+
+/* Absolutely positioned, invisible twin used to measure the caret's pixel position. */
+.pg-mirror {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  white-space: pre;
+  overflow: hidden;
+}
+
+/* ---- the playground bar: the hint plus the full-viewport toggle ---- */
+.pg-bar {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: calc(0.5 * var(--xdl-rem)) calc(1.2 * var(--xdl-rem));
+  margin-block: calc(1.1 * var(--xdl-rem)) 0;
+}
+.pg-actions { display: flex; gap: calc(0.5 * var(--xdl-rem)); margin-left: auto; }
+/* Below the grid's own single-column breakpoint the mode has nothing to give:
+   one editor per row either way. */
+@media (max-width: 880px) { .pg-full-toggle { display: none; } }
+
+/* Only on screen when a link brought a snippet, so it says whose text this is before a
+   reader mistakes a stranger's document for the page's own sample. */
+.pg-shared-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(0.45 * var(--xdl-rem)) calc(0.9 * var(--xdl-rem));
+  margin-block: calc(0.9 * var(--xdl-rem)) 0;
+  padding: calc(0.55 * var(--xdl-rem)) calc(0.9 * var(--xdl-rem));
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--clay);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: calc(0.88 * var(--xdl-rem));
+}
+.pg-shared-note span { flex: 1 1 calc(18 * var(--xdl-rem)); }
+
+/* ---- full-viewport mode ----
+   The stage promotes to a fixed grid filling the viewport; js/playground-view.js makes
+   the page around it inert. Two constraints shape everything below.
+
+   z-index 30 is the ONLY slot that works. The completion popup is a body-level child
+   (the shared UI appends it there, outside this container) at z-index 40, so anything
+   higher hides it behind the editors; the sticky header at 20 sets the floor.
+
+   Nothing here may touch the editors' TYPE metrics — only their box. The overlay and its
+   textarea have to stay glyph-aligned, so font-size, line-height, padding and white-space
+   read exactly as they do outside the mode, and only heights move. */
+html.pg-locked, html.pg-locked body { overflow: hidden; }
+/* Material's "Copied to clipboard" toast is at z-index 4, behind the stage. Between the
+   stage and the completion popup, it shows over the stage. */
+html.pg-locked .md-dialog { z-index: 35; }
+
+.pg-stage.is-full {
+  position: fixed;
+  /* `inset: 0` against the viewport already sizes this box, so the mode needs no
+     viewport unit and inherits none of vh's mobile-URL-bar trouble. */
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  gap: calc(0.9 * var(--xdl-rem));
+  padding: calc(0.9 * var(--xdl-rem)) clamp(calc(0.9 * var(--xdl-rem)), 2.5vw, calc(1.8 * var(--xdl-rem)));
+  background: var(--bg);
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto minmax(0, 1.35fr) minmax(0, 1fr) auto;
+  /* The effective view spans the pair rather than standing as a third column beside it:
+     its `max-content` code plus the provenance column wants around 800px, so a third of
+     even a wide screen scrolls every chip out of sight — and the chips are the pane. */
+  grid-template-areas:
+    "bar    bar"
+    "schema config"
+    "eff    eff"
+    "meta   meta";
+}
+.pg-stage.is-full .pg-head { grid-area: bar; }
+.pg-stage.is-full .pg-bar { margin-block: 0; }
+.pg-stage.is-full .pg-shared-note { margin-block: calc(0.5 * var(--xdl-rem)) 0; }
+.pg-stage.is-full .pg-meta { grid-area: meta; margin-top: 0; }
+.pg-stage.is-full .pg-effective-pane { grid-area: eff; }
+/* `contents` promotes the two editor columns to grid items of the stage itself, so the
+   areas above can place them without restructuring the markup the non-full page needs. */
+.pg-stage.is-full .pg-grid { display: contents; }
+.pg-stage.is-full .pg-col-schema { grid-area: schema; }
+.pg-stage.is-full .pg-col-config { grid-area: config; }
+
+.pg-stage.is-full .pg-col {
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.35 * var(--xdl-rem));
+  min-height: 0;
+}
+.pg-stage.is-full .pane { min-height: 0; }
+.pg-stage.is-full .pg-col .pane { flex: 1; }
+.pg-stage.is-full .pg-editor { flex: 1; min-height: 0; }
+/* The base height is calc(24 * var(--xdl-rem)), but `resize: vertical` writes an INLINE height that would
+   outrank this rule; playground-view.js stashes and clears it on entry and puts it back
+   on exit, so a hand-resized editor survives a round trip through the mode. */
+.pg-stage.is-full .pg-editor textarea { height: 100%; resize: none; }
+.pg-stage.is-full .pane pre.pg-effective { min-height: 0; overflow: auto; }
+/* The column's own gap already separates the list from its pane, and every pixel the
+   margin would take is a pixel off the editor. */
+.pg-stage.is-full .pg-diags { flex: none; margin-top: 0; max-height: calc(7 * var(--xdl-rem)); overflow-y: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .guide-card, .page-next, .skip-link { transition: none; }
+}

@@ -1,0 +1,3 @@
+box (root Box)
+  one: One = Alpha (config)
+    (empty)

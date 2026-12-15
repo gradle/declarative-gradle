@@ -1,0 +1,220 @@
+package local.snippets
+
+root Snippets {
+  snippets {
+    /// The Gradle version of the snippets of `snippets/gradle/`, `snippets/init/` and the samples.
+    gradle: GradleSource
+    /// The files of Acme Store that the build copies into `snippets/acme/`, and the links to them.
+    acme: AcmeSource
+    /// The snippets of `snippets/init/`, from the builds that `gradle init` writes. The starter build has the type
+    /// `basic`, and the plugin builds the types `java-gradle-plugin` and `kotlin-gradle-plugin`.
+    init: InitSource
+    /// The samples in `samples/`, and the snippets that the build takes from them and from their runs.
+    samples: [SampleSource]
+    /// The bundle of the playground, which the build takes from gradle/xdl and minifies for the site.
+    playground: PlaygroundSource
+  }
+}
+
+record PlaygroundSource {
+  /// The Maven coordinates of the Closure Compiler that minifies the bundle, such as
+  /// `com.google.javascript:closure-compiler:v20261201`.
+  closure: String
+  /// The path of the minified bundle, from the root of the repository.
+  output: String
+}
+
+record GradleSource {
+  /// The stream of the newest version that `updateSnippets` takes: `release`, `release-candidate`, `milestone`,
+  /// `release-nightly` or `nightly`. A stream also accepts the versions of the streams before it in this list.
+  stream: String
+  /// The lowest version that `updateSnippets` takes, such as `9.10.0`, compared by its major, minor and patch numbers
+  /// only.
+  floor: String
+}
+
+record SourceFile {
+  /// The path of the file from the root of its build. The build writes the copy at the same path, under the folder
+  /// that its list names, unless `output` is set.
+  path: String
+  /// The line ranges of the excerpt, separated by commas, such as `12:16,18:` for the lines 12 to 16 and from 18 to the
+  /// end. Without them, the build copies the whole file.
+  lines: String?
+  /// The name of the link to the file on GitHub, for a file of Acme Store only. The link to an excerpt spans its lines,
+  /// from the first to the last.
+  link: String?
+  /// The path of the copy, when it differs from `path`.
+  output: String?
+}
+
+record SourceLink {
+  /// The name of the link, as a Markdown reference in `snippets/acme/links.md`.
+  name: String
+  /// The path of the file or the folder, from the root of Acme Store.
+  path: String
+}
+
+record AcmeSource {
+  /// The URL of Acme Store on GitHub, which the build clones and which starts every link.
+  repository: String
+  /// The branch, the tag or the commit of Acme Store that `updateSnippets` takes, unless `-PacmeRef` is set.
+  ref: String
+  /// The name of the link to the tag of the release on GitHub, or to the commit when it has no tag, in
+  /// `snippets/acme/links.md`.
+  commitLink: String
+  /// The name of the link to the zip archive of the tag, or of the commit, on GitHub, in `snippets/acme/links.md`.
+  archiveLink: String
+  /// The files to copy into `snippets/acme/`.
+  files: [SourceFile]
+  /// The links to more files and folders of Acme Store, in `snippets/acme/links.md`.
+  links: [SourceLink]?
+  /// The file tree of Acme Store at the commit of the snippets, under `snippets/acme/`. Its top line is the folder that
+  /// `snippets/acme/clone.sh` creates.
+  tree: FileTreeSource?
+}
+
+record TreeNote {
+  /// The path of the file or the folder, from the root of the tree. A line that joins a chain of folders,
+  /// such as `src/main/`, has the path of its last folder.
+  path: String
+  /// The text that the tree shows after `#`.
+  note: String
+}
+
+record InitSource {
+  /// The files of the starter build to copy into `snippets/init/starter/`.
+  files: [SourceFile]
+  /// The notes of the file tree of the starter build, `snippets/init/starter-tree.txt`.
+  treeNotes: [TreeNote]?
+  /// The folders whose content the file tree leaves out, by their path from the root of the starter build.
+  treeCollapsed: [String]?
+  /// The duration that `snippets/init/output/plugin-build.txt` shows in place of the measured one, such as `4s`.
+  buildDuration: String
+  /// The files of the `kotlin-gradle-plugin` build to copy into `snippets/init/kotlin-plugin/`.
+  kotlinPluginFiles: [SourceFile]?
+  /// A line that "Create new builds" adds to a file of the starter build, before it runs `:app:greet` again. The task
+  /// writes the changed file, with the lines of its entry in `files`, into `snippets/init/starter-changed/`, and the
+  /// output of the run into `snippets/init/output/greet-changed.txt`.
+  change: StarterChange?
+}
+
+record StarterChange {
+  /// The path of the file to change, from the root of the starter build, such as `app/build.gradle.xdl`.
+  file: String
+  /// The start of the line after which the task adds the new line, without its indentation.
+  after: String
+  /// The line to add, without its indentation. It takes the indentation of the line before it.
+  line: String
+}
+
+record FileTreeSource {
+  /// The path of the file to write, under the folder of the sample in `snippets/`.
+  output: String
+  /// The folder that the tree starts at, from the root of the sample. Without it, the tree starts at the root.
+  root: String?
+  /// The notes that the tree shows after `#`.
+  notes: [TreeNote]?
+  /// The folders whose content the tree leaves out, from the root of the tree.
+  collapsed: [String]?
+  /// The files and the folders that the tree leaves out, from the root of the tree, such as `gradlew`.
+  hidden: [String]?
+}
+
+record EffectiveSource {
+  /// The path of the file to write, under the folder of the sample in `snippets/`.
+  output: String
+  /// The file of the sample to run `xdl-lsp-client effective` on, such as `app/build.gradle.xdl`.
+  file: String
+  /// The name of the property whose JSON object the build takes from the output of `xdl-lsp-client effective`.
+  property: String
+}
+
+record OutputSegment {
+  /// The start of the first line of the segment, without its indentation. The segment loses the indentation that its
+  /// lines share.
+  from: String
+  /// The start of the line that ends the segment, without its indentation, which the segment does not hold. Without
+  /// it, the segment is one line.
+  until: String?
+}
+
+record SampleOutput {
+  /// The path of the file to write, under `snippets/<name>/`.
+  path: String
+  /// The parts of the output to keep. Without them, the file holds the whole output.
+  segments: [OutputSegment]?
+  /// The duration that a `BUILD SUCCESSFUL` line shows in place of the measured one, such as `4s`, so that the line
+  /// does not change at each run.
+  buildDuration: String?
+}
+
+record VariantSource {
+  /// The name of the variant, the folder of its files in `samples/<sample>-variants/`.
+  name: String
+  /// The variant that this variant starts from. The build applies that variant first, and the one that it starts
+  /// from before it. Without it, the variant starts from the sample.
+  base: String?
+  /// The tasks and options that the variant runs with `gradle`.
+  command: [String]
+  /// Whether the run fails, as the snippet shows.
+  fails: Bool
+  /// The parts of the output to keep in `variants/<name>/output.txt`.
+  output: [OutputSegment]
+  /// The files of the variant to copy into `variants/<name>/`.
+  files: [SourceFile]?
+  /// The files and folders that the variant deletes, relative to the sample. The build deletes them from the build
+  /// that the variant starts from, before it copies the files of the variant over it, and fails when that build has no
+  /// such path.
+  removes: [String]?
+  /// Whether the site offers the variant as a zip: the build that the variant starts from, with the files of the
+  /// variant over it. The build lists these variants in `snippets/<sample>/variant-zips.txt`, and writes the steps of
+  /// each in `variants/<name>/zip.txt`, which `hooks/sample_zips.py` reads.
+  zip: Bool?
+}
+
+record ToolRun {
+  /// The tool and its arguments, as the page shows them, such as `["xdl-gradle-sync", "sync", "."]`. The build runs
+  /// the tool from `tools/bin/` of the Gradle installation, at the root of the copy of the sample. It writes the
+  /// absolute path of the copy in place of `$PWD`.
+  command: [String]
+  /// The text that the build gives the tool on its standard input. Without it, the standard input is empty.
+  stdin: String?
+  /// The exit code of the run. Without it, `0`.
+  exit: Int?
+  /// The path of the file to write, under `snippets/<name>/`, with the output of the run. The build writes `<version>`
+  /// in place of the version of the documented Gradle.
+  output: String?
+  /// The stream that `output` holds, `stdout` or `stderr`. Without it, `stdout`.
+  stream: String?
+  /// The parts of the stream to keep in `output`. Without them, the file holds the whole stream.
+  segments: [OutputSegment]?
+}
+
+record SampleSource {
+  /// The name of the sample: its build is in `samples/<name>/`, its variants in `samples/<name>-variants/`, and its
+  /// snippets in `snippets/<name>/`.
+  name: String
+  /// The name of the folder of the build, which its file trees show at their top, such as `greeting-demo`. Without it,
+  /// the name of the sample.
+  folder: String?
+  /// The tasks and options that the build runs with `gradle` in the sample, as the page shows them, before it copies
+  /// the files of `generated`.
+  command: [String]
+  /// The output of the run of `command` to write into `snippets/<name>/`.
+  output: SampleOutput?
+  /// The files of the sample to copy into `snippets/<name>/`.
+  files: [SourceFile]
+  /// The files that the run of `tasks` generates, to copy into `snippets/<name>/`.
+  generated: [SourceFile]?
+  /// The file trees of the sample.
+  trees: [FileTreeSource]?
+  /// The outputs of `xdl-lsp-client effective`, after a sync of the sample.
+  effective: [EffectiveSource]?
+  /// The files that a sync of the sample writes, such as `.gradle/xdl/bootstrap/settings-bootstrap.xdls`, to copy into
+  /// `snippets/<name>/`.
+  synced: [SourceFile]?
+  /// The variants of the sample, other states that the snippets show.
+  variants: [VariantSource]?
+  /// The runs of the tools of the Gradle installation, in this order, in a copy of the sample of their own.
+  toolRuns: [ToolRun]?
+}

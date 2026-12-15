@@ -1,0 +1,9 @@
+settings {
+  defaults [
+    greetingApp {
+      greeting "Hi"
+      tags ["demo"]
+    },
+    Documented { publishDocs true },
+  ]
+}

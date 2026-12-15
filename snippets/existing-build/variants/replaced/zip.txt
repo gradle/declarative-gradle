@@ -1,0 +1,10 @@
+remove settings.gradle.kts
+add settings
+remove app/build.gradle.kts
+add app
+remove lib/build.gradle.kts
+add wrapped
+remove build-logic/settings.gradle.kts
+remove build-logic/build.gradle.kts
+remove build-logic/src/main/kotlin
+add replaced

@@ -1,0 +1,11 @@
+versionCatalog (root VersionCatalog)
+  libraries: [String: LibraryNotation] (config)
+    "acme1": String = "com.acme:lib:1.0"
+    "groovy-core": Library
+      group: String = "org.codehaus.groovy" (config)
+      name: String = "groovy" (config)
+      version: VersionNotation = VersionRef (config)
+        ref: String = "groovy" (config)
+      sbom (extension Sbom)
+        license: String = "Apache-2.0" (config)
+        sourceUrl: String = "https://github.com/apache/groovy" (config)

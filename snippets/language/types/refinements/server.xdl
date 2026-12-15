@@ -1,0 +1,6 @@
+server {
+  port 8080
+  name "api"
+  level :debug
+  version "1.2.3"
+}

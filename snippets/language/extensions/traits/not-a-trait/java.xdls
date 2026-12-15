@@ -1,0 +1,7 @@
+record NotATrait {
+  x: Int
+}
+
+root T with NotATrait {
+  t {}
+}

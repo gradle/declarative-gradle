@@ -1,0 +1,5 @@
+workspace {
+  presets [
+    java17Lib: Publishable { publishJavadoc true },
+  ]
+}

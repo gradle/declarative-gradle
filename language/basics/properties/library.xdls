@@ -1,0 +1,5 @@
+root JavaLibrary {
+  javaLib {
+    version: Int
+  }
+}

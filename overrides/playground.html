@@ -1,0 +1,110 @@
+{#- The playground page. The Markdown page (playground.md) holds the prose;
+    a <!-- playground --> marker in it says where the live stage goes. The stage sits
+    OUTSIDE .md-typeset so Material's code styles never reach the editors (the overlay
+    and its textarea must stay metric-identical). Samples are included from
+    overrides/playground/ and HTML-escaped by Jinja: no hook, no pre-build step. -#}
+{% extends "main.html" %}
+{% block container %}
+  {% set parts = page.content.split("<!-- playground -->") %}
+  <div class="md-content" data-md-component="content">
+    <article class="md-content__inner md-typeset">
+      {% include "partials/gradle-version.html" %}
+      {{ parts[0] }}
+    </article>
+    {#- `no-copy` keeps Material from adding its copy buttons to the panes: it would put them
+        in the editors' hidden overlay, under the textarea, and at the stage's corner for the
+        effective view. Each pane has its own button instead, in a .pg-code box, and
+        js/playground-copy.js gives it the current text. -#}
+    <div class="xdl-playground doc no-copy">
+    <div class="pg-stage" id="pg-stage">
+      <!-- One box for the stage's header row, so the full-viewport grid places the bar
+           and the shared-link notice together however many of them are on screen. -->
+      <div class="pg-head">
+        <div class="pg-bar" data-pg-live hidden>
+          <p class="pg-hint">
+            <kbd>Ctrl</kbd>+<kbd>Space</kbd> complete &nbsp;·&nbsp; <kbd>Tab</kbd>/<kbd>Shift</kbd>+<kbd>Tab</kbd> snippet placeholders &nbsp;·&nbsp; <kbd>↑</kbd>/<kbd>↓</kbd> cycle placeholder choices &nbsp;·&nbsp; <kbd>Esc</kbd> dismiss &nbsp;·&nbsp; <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> format
+          </p>
+          <div class="pg-actions">
+            <button class="btn btn-ghost btn-sm pg-share" type="button">Share</button>
+            <button class="btn btn-ghost btn-sm pg-full-toggle" type="button" aria-pressed="false">Full viewport</button>
+          </div>
+        </div>
+
+        <!-- Plain `hidden`, deliberately not data-pg-live: that pair is revealed whenever
+             live editors exist, and this belongs on screen only when a link actually
+             carried a snippet. js/playground-share.js unhides it. -->
+        <p class="pg-shared-note" hidden>
+          <span class="pg-shared-plain">You are reading a snippet from a shared link, not this page&rsquo;s own samples.</span>
+          <!-- For a link from a pair of the documentation, js/playground-share.js shows this
+               one instead, with the title and the URL of the page. -->
+          <span class="pg-shared-from" hidden>This pair comes from <a class="pg-shared-back" href=""></a>.</span>
+          <button class="btn btn-ghost btn-sm pg-reset-sample" type="button">Reset to the sample</button>
+        </p>
+      </div>
+
+      <div class="pg-grid">
+        <div class="pg-col pg-col-schema">
+          <figure class="pane pane-schema" id="pg-schema-pane">
+            <div class="pane-head">
+              <span class="pane-file">schema.xdls</span>
+              <span class="pane-role">Schema</span>
+            </div>
+            <div class="pg-code">
+              <pre><code class="language-xdls">{% filter e %}{% include "playground/schema.xdls" %}{% endfilter %}</code></pre>
+              <nav class="md-code__nav" data-pg-live hidden><button class="md-code__button" type="button" title="Copy to clipboard" data-md-type="copy" data-clipboard-text=""></button></nav>
+            </div>
+          </figure>
+          <ul class="pg-diags" id="pg-schema-diags" data-pg-live hidden></ul>
+        </div>
+        <div class="pg-col pg-col-config">
+          <figure class="pane pane-config" id="pg-config-pane">
+            <div class="pane-head">
+              <span class="pane-file">config.xdl</span>
+              <span class="pane-role">Config</span>
+            </div>
+            <div class="pg-code">
+              <pre><code class="language-xdl">{% filter e %}{% include "playground/config.xdl" %}{% endfilter %}</code></pre>
+              <nav class="md-code__nav" data-pg-live hidden><button class="md-code__button" type="button" title="Copy to clipboard" data-md-type="copy" data-clipboard-text=""></button></nav>
+            </div>
+          </figure>
+          <ul class="pg-diags" id="pg-config-diags" data-pg-live hidden></ul>
+        </div>
+      </div>
+
+      <figure class="pane pane-config pg-effective-pane" data-pg-live hidden>
+        <div class="pane-head">
+          <span class="pane-file">config.effective.xdl</span>
+          <span class="pane-role">Effective view</span>
+        </div>
+        <div class="pg-code">
+          <pre class="pg-effective"><code id="pg-effective"></code></pre>
+          <nav class="md-code__nav" data-pg-live hidden><button class="md-code__button" type="button" title="Copy to clipboard" data-md-type="copy" data-clipboard-text=""></button></nav>
+        </div>
+      </figure>
+      <!-- The measured half is written by the app into the span; the closing phrase is
+           page copy and lives here, not in the shared UI. -->
+      <p class="pg-meta" data-pg-live hidden><span id="pg-meta"></span> · everything runs in your browser</p>
+    </div>
+
+    </div>
+    {% if parts | length > 1 %}
+    <article class="md-content__inner md-typeset">
+      {{ parts[1] }}
+    </article>
+    {% endif %}
+  </div>
+{% endblock %}
+{% block extrahead %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'assets/css/playground.css' | url }}">
+{% endblock %}
+{% block scripts %}
+  {{ super() }}
+  {#- Same order as the starter kit: the bundle, then the share hook (sets
+      window.xdlPlaygroundSeed), then the loader, then the full-viewport chrome. -#}
+  <script src="{{ 'assets/playground/xdl-playground-app.js' | url }}" defer></script>
+  <script src="{{ 'assets/playground/playground-share.js' | url }}" defer></script>
+  <script src="{{ 'assets/playground/playground.js' | url }}" defer></script>
+  <script src="{{ 'assets/playground/playground-view.js' | url }}" defer></script>
+  <script src="{{ 'assets/playground/playground-copy.js' | url }}" defer></script>
+{% endblock %}

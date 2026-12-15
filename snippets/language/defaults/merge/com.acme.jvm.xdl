@@ -1,0 +1,11 @@
+plugin {
+  defaults [
+    service {
+      resources { memory 1024 }
+      jvm {
+        toolchain 21
+        args { append ["-server"] }
+      }
+    },
+  ]
+}

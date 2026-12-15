@@ -1,0 +1,9 @@
+record Pizza {
+  name: String
+}
+
+root Menu {
+  menu {
+    pizza: Pizza
+  }
+}

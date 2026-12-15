@@ -1,0 +1,9 @@
+package org.gradle.jvm.dsl
+
+root JavaLibrary with JavaComponent {
+  javaLib {}
+}
+
+trait JavaComponent {
+  javaVersion: Int
+}

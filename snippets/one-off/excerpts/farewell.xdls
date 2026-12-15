@@ -1,0 +1,3 @@
+extension Farewell for GreetingApp {
+  farewell {}
+}

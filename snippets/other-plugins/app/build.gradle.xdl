@@ -1,0 +1,6 @@
+greetingApp {
+  recipient "world"
+  mention {
+    page "index"
+  }
+}

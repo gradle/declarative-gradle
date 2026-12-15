@@ -1,0 +1,32 @@
+/// Defines a root for foos.
+/// Example:
+/// ```
+/// foo {
+///   bar {
+///     baz 42
+///   }
+/// }
+/// ```
+root FooRoot {
+  foo {
+    /// Defines the bar for this foo.
+    bar: Bar
+  }
+}
+
+/// Part of a [FooRoot], the value of its [bar][FooRoot.bar] property.
+record Bar {
+  /// Now that's a mysterious thing.
+  /// Carefully choose your kind of [baz][BazNotation].
+  baz: BazNotation
+}
+
+/// Choose between an external baz, a builtin baz
+/// or a baz of a given power. Written into [Bar.baz].
+type BazNotation =
+  /// A reference to a baz in the format "baz-kind:baz-version".
+  String |
+  /// A symbol that names a builtin baz, unlike [BazNotation.String].
+  Symbol |
+  /// Pick any baz with the given power or more.
+  Int

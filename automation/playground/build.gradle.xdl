@@ -1,0 +1,11 @@
+playgroundSamples {
+  bundle "docs/assets/playground/xdl-playground-app.js"
+  pairs [
+    { schema "overrides/playground/schema.xdls" config "overrides/playground/config.xdl" },
+    {
+      schema "snippets/init/starter/build-logic/src/main/xdl/demo-plugin.xdls"
+      config "snippets/init/starter/app/build.gradle.xdl"
+      effective "snippets/playground/starter-app.effective.txt"
+    },
+  ]
+}

@@ -1,0 +1,8 @@
+workspace {
+  defaults [
+    // the `library` root's block name
+    library { javaVersion 17 },
+    // every definition carrying the `Publishable` trait
+    Publishable { publishJavadoc true },
+  ]
+}

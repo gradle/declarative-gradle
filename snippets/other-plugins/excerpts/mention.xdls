@@ -1,0 +1,10 @@
+package com.example.docs
+
+import com.example.greeting
+
+/// A mention of the greeting of a [GreetingApp] in the documentation.
+extension Mention for GreetingApp {
+  mention {
+    page: String
+  }
+}

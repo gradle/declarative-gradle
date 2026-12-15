@@ -1,0 +1,10 @@
+build-logic/
+├── src/main/
+│   ├── java/com/example/greeting/
+│   │   ├── GreetingReaction.java      # a reaction, stateless JVM code
+│   │   └── LintingReaction.java       # the reaction of an extension, which registers lint
+│   └── xdl/
+│       ├── com.example.greeting.xdl   # the descriptor, named after the plugin id
+│       └── demo-plugin.xdls           # the schema: roots, traits, extensions
+├── build.gradle.xdl                   # declarativePlugins { }, the whole build setup
+└── settings.gradle.xdl                # applies the built-in declarative-plugins plugin

@@ -1,0 +1,8 @@
+plugin {
+  displayName "Greeting"
+  description "Adds a greeting to your build."
+  reactions [
+    :com.example.greeting.GreetingReaction,
+    :com.example.greeting.common.DocumentedReaction,
+  ]
+}

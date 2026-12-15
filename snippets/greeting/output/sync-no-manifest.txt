@@ -1,0 +1,1 @@
+xdl-gradle-sync: no multiverse manifest under ./.gradle/xdl/lsp; run `xdl-gradle-sync sync .` first

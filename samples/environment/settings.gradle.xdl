@@ -1,0 +1,12 @@
+settings {
+  rootProject {
+    name "environment"
+  }
+  pluginManagement {
+    includedBuilds ["build-logic"]
+  }
+  plugins [
+    { id "com.example.greeting" },
+  ]
+  include ["app", "greeter"]
+}

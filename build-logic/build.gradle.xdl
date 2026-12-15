@@ -1,0 +1,9 @@
+declarativePlugins {
+  dependencies {
+    implementation [
+      "com.github.node-gradle:gradle-node-plugin:7.1.0",
+      "com.google.code.gson:gson:2.15.0",
+      "org.gradle:gradle-tooling-api:9.9.3",
+    ]
+  }
+}

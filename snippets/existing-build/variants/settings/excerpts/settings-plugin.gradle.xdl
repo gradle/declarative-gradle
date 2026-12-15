@@ -1,0 +1,11 @@
+settings {
+  pluginManagement {
+    includedBuilds [
+      "build-logic",
+      "settings-plugin",
+    ]
+  }
+  plugins [
+    { id "com.example.settings" },
+  ]
+}

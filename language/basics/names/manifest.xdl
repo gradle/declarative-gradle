@@ -1,0 +1,7 @@
+manifest {
+  type "java"
+  package "org.example"
+  for {
+    with 1
+  }
+}

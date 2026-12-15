@@ -1,0 +1,5 @@
+plugin {
+  displayName "Greeting"
+  description "Adds a greet task to the project."
+  reactions [:com.example.greeting.GreetingReaction]
+}

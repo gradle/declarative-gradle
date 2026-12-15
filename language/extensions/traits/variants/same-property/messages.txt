@@ -1,0 +1,1 @@
+property 'name' declared in both root 'T' and trait 'X'

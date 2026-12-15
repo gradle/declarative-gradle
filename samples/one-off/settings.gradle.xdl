@@ -1,0 +1,12 @@
+settings {
+  rootProject {
+    name "one-off"
+  }
+  pluginManagement {
+    includedBuilds ["build-logic"]
+  }
+  plugins [
+    { id "com.example.greeting" },
+  ]
+  include ["app"]
+}

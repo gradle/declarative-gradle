@@ -1,0 +1,469 @@
+snippets {
+  gradle {
+    stream "milestone"
+    floor "9.10.0"
+  }
+  acme {
+    repository "https://github.com/gradle/xdl-sample-build"
+    ref "v0.5.0"
+    commitLink "acme-commit"
+    archiveLink "acme-zip"
+    files [
+      { path "settings.gradle.xdl" link "acme-settings" },
+      { path "shared/util/build.gradle.xdl" link "acme-util" },
+      {
+        path "build-logic/jvm-ecosystem/src/main/xdl/jvm-ecosystem.xdls"
+        lines "1:2,50:59,100:101,104:104,109:109,113:115"
+        link "acme-jvm-schema"
+        output "excerpts/jvm-ecosystem.xdls"
+      },
+      {
+        path "build-logic/jvm-ecosystem/src/main/xdl/local.jvm-ecosystem.xdl"
+        lines "1:5,15:17"
+        link "acme-jvm-descriptor"
+        output "excerpts/local.jvm-ecosystem.xdl"
+      },
+      {
+        path "build-logic/jvm-ecosystem/src/main/java/local/jvm/JavaLibraryReaction.java"
+        lines "12:19"
+        link "acme-jvm-reaction"
+        output "excerpts/JavaLibraryReaction.java"
+      },
+      {
+        path "build-logic/jvm-ecosystem/src/main/java/local/jvm/CheckstyleReaction.java"
+        lines "14:18,20:22,30:31"
+        link "acme-jvm-checkstyle-reaction"
+        output "excerpts/CheckstyleReaction.java"
+      },
+      {
+        path "settings.gradle.xdl"
+        lines "1:3,5:7,10:10,40:45,52:53,68:68"
+        link "acme-settings-excerpt"
+        output "excerpts/settings.gradle.xdl"
+      },
+      {
+        path "settings.gradle.xdl"
+        lines "1:1,54:63,67:68"
+        link "acme-settings-presets"
+        output "excerpts/settings-presets.gradle.xdl"
+      },
+      { path "mobile/feature/catalog/build.gradle.xdl" link "acme-catalog" },
+    ]
+    tree {
+      output "tree.txt"
+      notes [
+        { path "settings.gradle.xdl" note "the settings file: plugins, projects, defaults, presets" },
+        { path "shared" note "libraries for the server and the clients" },
+        { path "server" note "the backend services" },
+        { path "mobile" note "the Android app" },
+        { path "tools" note "internal tools" },
+        { path "build-logic" note "the three plugins of the build, as an included build" },
+        { path "config" note "the shared Checkstyle rules" },
+      ]
+      collapsed ["build-logic", "config", "mobile", "server", "shared", "tools"]
+      hidden [
+        "gradle",
+        "gradlew",
+        "gradlew.bat",
+        "gradle.properties",
+        "README.md",
+        "LICENSE",
+        "settings.gradle",
+      ]
+    }
+  }
+  init {
+    files [
+      { path "build-logic/src/main/xdl/demo-plugin.xdls" lines "8:" },
+      { path "build-logic/src/main/xdl/com.example.greeting.xdl" lines "6:" },
+      { path "build-logic/src/main/java/com/example/greeting/GreetingReaction.java" lines "13:" },
+      { path "settings.gradle.xdl" lines "6:" },
+      { path "app/build.gradle.xdl" lines "7:" },
+    ]
+    treeNotes [
+      { path "settings.gradle.xdl" note "applies the plugin, includes the project" },
+      { path "app/build.gradle.xdl" note "configures greetingApp" },
+      { path "build-logic" note "the com.example.greeting plugin, as an included build" },
+      { path "build-logic/src/main/xdl/demo-plugin.xdls" note "the schema of the plugin" },
+      { path "build-logic/src/main/xdl/com.example.greeting.xdl" note "the plugin descriptor" },
+      { path "build-logic/src/main/java/com/example/greeting/GreetingReaction.java" note "the reaction" },
+    ]
+    treeCollapsed ["gradle/wrapper"]
+    buildDuration "2s"
+    kotlinPluginFiles [
+      { path "settings.gradle.xdl" lines "8:8,12:" },
+      { path "settings.gradle.xdl" lines "8:8,12:15,19:19" output "excerpts/settings-plugins.gradle.xdl" },
+      { path "settings.gradle.xdl" lines "8:8,16:19" output "excerpts/settings-repositories.gradle.xdl" },
+      { path "build.gradle.xdl" lines "7:" },
+    ]
+    change {
+      file "app/build.gradle.xdl"
+      after "recipient"
+      line "greeting \"Hi\""
+    }
+  }
+  samples [
+    {
+      name "greeting"
+      folder "greeting-demo"
+      command [":app:greet", ":greeter:greet"]
+      files [
+        { path "settings.gradle.xdl" },
+        { path "settings.gradle.xdl" lines "1:10,18:" output "excerpts/settings-without-defaults.gradle.xdl" },
+        { path "settings.gradle.xdl" lines "1:1,11:17,19:19" output "excerpts/settings-defaults.gradle.xdl" },
+        { path "settings.gradle.xdl" lines "1:1,11:15,17:17,19:19" output "excerpts/settings-seed.gradle.xdl" },
+        { path "app/build.gradle.xdl" },
+        { path "app/build.gradle.xdl" lines "1:2,8:8,12:12" output "excerpts/app-append.gradle.xdl" },
+        { path "greeter/build.gradle.xdl" },
+        { path "build-logic/settings.gradle.xdl" },
+        { path "build-logic/build.gradle.xdl" },
+        { path "build-logic/src/main/xdl/demo-plugin.xdls" },
+        { path "build-logic/src/main/xdl/com.example.greeting.xdl" },
+        { path "build-logic/src/main/xdl/com.example.greeting.xdl" lines "1:1,10:11" output "excerpts/descriptor-presets.xdl" },
+        { path "build-logic/src/main/java/com/example/greeting/GreetingReaction.java" lines "10:" },
+        { path "build-logic/src/main/java/com/example/greeting/LintingReaction.java" lines "10:" },
+      ]
+      generated [
+        { path "build-logic/build/generated/xdl/java/com/example/greeting/GreetingApp.java" },
+      ]
+      trees [
+        {
+          output "tree.txt"
+          notes [
+            { path "settings.gradle.xdl" note "one settings script for the whole build" },
+            { path "build-logic" note "included build that provides com.example.greeting" },
+            { path "app/build.gradle.xdl" note "configures greetingApp directly" },
+            { path "greeter/build.gradle.xdl" note "invokes the friendlyGreeting preset" },
+          ]
+          collapsed ["build-logic"]
+        },
+        {
+          output "build-logic-tree.txt"
+          root "build-logic"
+          notes [
+            { path "settings.gradle.xdl" note "applies the built-in declarative-plugins plugin" },
+            { path "build.gradle.xdl" note "declarativePlugins { }, the whole build setup" },
+            { path "src/main/xdl/demo-plugin.xdls" note "the schema: roots, traits, extensions" },
+            { path "src/main/xdl/com.example.greeting.xdl" note "the descriptor, named after the plugin id" },
+            { path "src/main/java/com/example/greeting/GreetingReaction.java" note "a reaction, stateless JVM code" },
+            { path "src/main/java/com/example/greeting/LintingReaction.java" note "the reaction of an extension, which registers lint" },
+          ]
+        },
+      ]
+      effective [
+        { output "output/effective-tags.json" file "app/build.gradle.xdl" property "tags" },
+      ]
+      synced [
+        {
+          path ".gradle/xdl/bootstrap/settings-bootstrap.xdls"
+          lines "58:58,60:62,74:74,76:78,138:139,141:141,143:143,145:145,147:147,150:152"
+          output "excerpts/bootstrap-settings.xdls"
+        },
+        {
+          path ".gradle/xdl/bootstrap/settings-bootstrap.xdls"
+          lines "5:5,7:7,9:9,11:13,15:15,18:18,21:21,24:24,27:29,41:41,44:45"
+          output "excerpts/bootstrap-records.xdls"
+        },
+      ]
+      variants [
+        {
+          name "poisoned-cell"
+          command [":app:greet"]
+          fails true
+          output [
+            { from "XDL evaluation error" until "* Try:" },
+          ]
+          files [
+            { path "settings.gradle.xdl" lines "1:1,11:14,16:16" },
+          ]
+        },
+        {
+          name "strict-lint"
+          command [":app:lint"]
+          fails true
+          output [
+            { from "> Tags must be lowercase" until "* Try:" },
+          ]
+          files [
+            { path "app/build.gradle.xdl" lines "1:1,8:12" },
+          ]
+        },
+        {
+          name "presets"
+          command [":shouter:greet", ":shouter:lint"]
+          fails true
+          output [
+            { from "HI, team!" },
+            { from "> Tags must be lowercase" until "* Try:" },
+          ]
+          files [
+            { path "build-logic/src/main/xdl/com.example.greeting.xdl" lines "1:1,10:15" },
+            { path "settings.gradle.xdl" lines "1:1,18:19" },
+            { path "shouter/build.gradle.xdl" },
+          ]
+          zip true
+        },
+      ]
+      toolRuns [
+        { command ["xdl-gradle-sync", "show", "."] exit 1 output "output/sync-no-manifest.txt" stream "stderr" },
+        { command ["xdl-gradle-sync", "sync", "."] output "output/sync.txt" },
+        { command ["xdl-gradle-sync", "show", "."] output "output/sync-show.txt" },
+        { command ["xdl-gradle-sync", "sync", "."] },
+        { command ["xdl-gradle-sync", "sync", "."] },
+        { command ["xdl-gradle-sync", "gc", ".", "--keep", "2", "--dry-run"] output "output/sync-gc.txt" },
+        {
+          command [
+            "xdl-lsp-client",
+            "model",
+            "--root",
+            "$PWD",
+            "--dump",
+            "greeter/build.gradle.xdl",
+          ]
+          output "output/model-dump.txt"
+          segments [{ from "greeting:" }]
+        },
+        { command ["xdl-fmt", "--lang", "xdl"] stdin "javaLib {version 17  }\n" output "output/fmt-stdin.txt" },
+        { command ["xdl-gradle-sync", "skills", "."] output "output/skills.txt" },
+      ]
+    },
+    {
+      name "other-plugins"
+      command ["-q", ":app:greet", ":app:mention", ":app:docs", ":docs:docs", ":docs:site"]
+      output {
+        path "output/tasks.txt"
+      }
+      files [
+        { path "settings.gradle.xdl" },
+        { path "app/build.gradle.xdl" },
+        { path "docs/build.gradle.xdl" },
+        { path "build-logic/settings.gradle.xdl" },
+        { path "build-logic/greeting-common/build.gradle.xdl" },
+        { path "build-logic/greeting-common/src/main/xdl/common.xdls" },
+        { path "build-logic/greeting-common/src/main/java/com/example/greeting/common/DocumentedReaction.java" lines "8:" },
+        { path "build-logic/greeting/build.gradle.xdl" },
+        { path "build-logic/greeting/src/main/xdl/greeting.xdls" },
+        { path "build-logic/greeting/src/main/xdl/com.example.greeting.xdl" },
+        { path "build-logic/greeting/src/main/java/com/example/greeting/GreetingReaction.java" lines "8:" },
+        { path "build-logic/greeting/src/main/java/com/example/greeting/Greetings.java" lines "5:" },
+        { path "build-logic/docs/build.gradle.xdl" },
+        { path "build-logic/docs/src/main/xdl/docs.xdls" },
+        { path "build-logic/docs/src/main/xdl/docs.xdls" lines "1:2,4:11" output "excerpts/docs-site.xdls" },
+        { path "build-logic/docs/src/main/xdl/docs.xdls" lines "1:3,12:" output "excerpts/mention.xdls" },
+        { path "build-logic/docs/src/main/xdl/com.example.docs.xdl" },
+        { path "build-logic/docs/src/main/java/com/example/docs/DocsSiteReaction.java" },
+        { path "build-logic/docs/src/main/java/com/example/docs/MentionReaction.java" lines "10:" },
+      ]
+      trees [
+        {
+          output "build-logic-tree.txt"
+          root "build-logic"
+          notes [
+            { path "greeting-common" note "the library: the shared trait and its reaction" },
+            { path "greeting" note "the plugin com.example.greeting" },
+            { path "docs" note "the plugin com.example.docs" },
+          ]
+        },
+      ]
+      variants [
+        {
+          name "no-dependency"
+          command [":app:mention"]
+          fails true
+          output [
+            { from "Execution failed for task" until "* Try:" },
+          ]
+        },
+        {
+          name "no-dependency-no-mention"
+          command [":docs:site"]
+          fails true
+          output [
+            { from "Execution failed for task" until "* Try:" },
+          ]
+        },
+        {
+          name "no-plugins-list"
+          command [":app:mention"]
+          fails true
+          output [
+            { from "A problem occurred configuring project" until "* Try:" },
+          ]
+        },
+      ]
+    },
+    {
+      name "greeting-plugin"
+      command ["test"]
+      output {
+        path "output/test.txt"
+        segments [{ from "BUILD SUCCESSFUL" }]
+        buildDuration "3s"
+      }
+      files [
+        { path "build.gradle.kts" lines "1:5,8:" output "excerpts/build-for-tests.gradle.kts" },
+        { path "build.gradle.kts" lines "1:15" output "excerpts/build-for-publishing.gradle.kts" },
+        { path "src/test/builds/greeting/settings.gradle.xdl" },
+        { path "src/test/builds/greeting/settings.gradle.xdl" lines "1:1,5:7,9:9" output "excerpts/test-build-plugins.gradle.xdl" },
+        { path "src/test/builds/greeting/app/build.gradle.xdl" },
+        { path "src/test/java/com/example/greeting/GreetingPluginTest.java" lines "10:" },
+      ]
+      trees [
+        {
+          output "tree.txt"
+          notes [
+            { path "settings.gradle.xdl" note "names the root project" },
+            { path "build.gradle.kts" note "builds, publishes and tests the plugin" },
+            { path "src/main/xdl" note "the schema and the descriptor" },
+            { path "src/main/java/com/example/greeting" note "the reaction" },
+            { path "src/test/builds/greeting" note "the test build" },
+            { path "src/test/java/com/example/greeting" note "the TestKit test" },
+          ]
+        },
+      ]
+    },
+    {
+      name "one-off"
+      command ["-q", ":app:greet", ":app:farewell"]
+      output {
+        path "output/run.txt"
+      }
+      files [
+        { path "build-logic/src/main/xdl/greeting.xdls" lines "1:11" output "excerpts/base.xdls" },
+        { path "app/build.gradle.xdl" lines "1:2,4:" output "excerpts/base-app.gradle.xdl" },
+        { path "build-logic/src/main/xdl/greeting.xdls" lines "13:15" output "excerpts/farewell.xdls" },
+        { path "build-logic/src/main/xdl/com.example.greeting.xdl" },
+        { path "build-logic/src/main/java/com/example/greeting/FarewellReaction.java" lines "7:" },
+        { path "app/build.gradle.xdl" },
+      ]
+    },
+    {
+      name "named-elements"
+      command ["-q", ":app:greetEnglish", ":app:greetFrench"]
+      output {
+        path "output/run.txt"
+      }
+      files [
+        { path "build-logic/src/main/xdl/greeting.xdls" },
+        { path "build-logic/src/main/java/com/example/greeting/GreetingReaction.java" lines "8:" },
+        { path "app/build.gradle.xdl" },
+      ]
+    },
+    {
+      name "environment"
+      command ["-q", "-Pgreeting.word=Hi", ":app:greet", ":greeter:greet"]
+      output {
+        path "output/run.txt"
+      }
+      files [
+        { path "build-logic/src/main/xdl/greeting.xdls" },
+        { path "build-logic/src/main/java/com/example/greeting/GreetingReaction.java" lines "9:" },
+        { path "app/build.gradle.xdl" },
+        { path "greeter/build.gradle.xdl" },
+      ]
+    },
+    {
+      name "wrap-plugins"
+      command ["-q", ":app:run"]
+      output {
+        path "output/run.txt"
+      }
+      files [
+        { path "build-logic/src/main/xdl/greeting.xdls" },
+        { path "app/build.gradle.xdl" },
+        { path "build-logic/src/main/java/com/example/greeting/GreetingReaction.java" lines "11:" },
+        { path "app/src/main/java/com/example/app/Main.java" lines "3:" },
+      ]
+    },
+    {
+      name "existing-build"
+      command ["-q", ":app:run"]
+      output {
+        path "output/run.txt"
+      }
+      files [
+        { path "settings.gradle.kts" },
+        { path "app/build.gradle.kts" },
+        { path "lib/build.gradle.kts" },
+        { path "build-logic/src/main/kotlin/java-conventions.gradle.kts" },
+        { path "build-logic/src/main/kotlin/strict-java-conventions.gradle.kts" },
+      ]
+      variants [
+        {
+          name "settings"
+          command ["-q", ":app:run"]
+          fails false
+          output [
+            { from "Hello, world!" },
+          ]
+          files [
+            { path "settings.gradle.xdl" lines "1:7,9:11,15:22" output "excerpts/settings-moved.gradle.xdl" },
+            { path "settings.gradle.xdl" lines "1:1,5:9,11:14,22:22" output "excerpts/settings-plugin.gradle.xdl" },
+            { path "settings-plugin/src/main/java/com/example/settings/SettingsPlugin.java" lines "7:" },
+            { path "settings-plugin/build.gradle.kts" },
+          ]
+          removes ["settings.gradle.kts"]
+          zip true
+        },
+        {
+          name "app"
+          base "settings"
+          command ["-q", ":app:run"]
+          fails false
+          output [
+            { from "Hello, world!" },
+          ]
+          files [
+            { path "settings.gradle.xdl" lines "1:1,5:7,9:9,11:12,14:15,23:23" output "excerpts/greeting-plugin.gradle.xdl" },
+            { path "build-logic/build.gradle.kts" },
+            { path "build-logic/src/main/xdl/greeting.xdls" },
+            { path "build-logic/src/main/java/com/example/greeting/GreetingReaction.java" },
+            { path "app/build.gradle.xdl" },
+          ]
+          removes ["app/build.gradle.kts"]
+          zip true
+        },
+        {
+          name "wrapped"
+          base "app"
+          command ["-q", ":app:run"]
+          fails false
+          output [
+            { from "Hello, world!" },
+          ]
+          files [
+            { path "build-logic/src/main/java/com/example/library/LibraryReaction.java" },
+            { path "lib/build.gradle.xdl" },
+          ]
+          removes ["lib/build.gradle.kts"]
+          zip true
+        },
+        {
+          name "replaced"
+          base "wrapped"
+          command ["-q", ":app:run"]
+          fails false
+          output [
+            { from "Hello, world!" },
+          ]
+          files [
+            { path "settings.gradle.xdl" lines "1:1,24:33" output "excerpts/settings-defaults.gradle.xdl" },
+            { path "build-logic/src/main/xdl/library.xdls" },
+            { path "build-logic/src/main/java/com/example/library/LibraryReaction.java" },
+            { path "lib/build.gradle.xdl" },
+          ]
+          removes [
+            "build-logic/settings.gradle.kts",
+            "build-logic/build.gradle.kts",
+            "build-logic/src/main/kotlin",
+          ]
+          zip true
+        },
+      ]
+    },
+  ]
+  playground {
+    closure "com.google.javascript:closure-compiler:v20261201"
+    output "docs/assets/playground/xdl-playground-app.js"
+  }
+}

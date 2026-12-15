@@ -1,0 +1,10 @@
+plugin {
+  displayName "Greeting docs"
+  description "Documents the greetings of your build."
+  plugins ["com.example.greeting"]
+  reactions [
+    :com.example.docs.DocsSiteReaction,
+    :com.example.docs.MentionReaction,
+    :com.example.greeting.common.DocumentedReaction,
+  ]
+}

@@ -1,0 +1,7 @@
+greetingApp {
+  recipient "world"
+  greetings [
+    english: { word "Hello" },
+    french: { word "Bonjour" },
+  ]
+}

@@ -1,0 +1,16 @@
+menu {
+  dailySpecial {
+    name "The Meathead Manifesto"
+    tags [:meat_lover, :heavy, :hearty]
+  }
+  regulars [
+    { name "Tiki Terror" tags [:tropical, :pineapple, :sweet] },
+    { name "Midnight Truffle Hunt" tags [:earthy, :gourmet, :mushroom] },
+    { name "Breakfast Club" tags [:breakfast, :egg, :savory] },
+    // also valid format
+    {
+      name "The Cheesy Cosmos"
+      tags [:cheese_lover, :comfort, :classic]
+    },
+  ]
+}

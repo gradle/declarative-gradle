@@ -1,0 +1,23 @@
+settings {
+  rootProject {
+    name "existing-build"
+  }
+  pluginManagement {
+    includedBuilds [
+      "build-logic",
+      "settings-plugin",
+    ]
+    repositories [:gradlePluginPortal]
+  }
+  plugins [
+    { id "com.example.settings" },
+    { id "com.example.greeting" },
+  ]
+  dependencyResolutionManagement {
+    repositories [:mavenCentral]
+  }
+  include [
+    "app",
+    "lib",
+  ]
+}

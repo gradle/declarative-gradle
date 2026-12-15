@@ -1,0 +1,1 @@
+ambiguous reference 'Foo'; defined in 'a', 'b'

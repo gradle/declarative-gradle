@@ -1,0 +1,5 @@
+service (root Service)
+  dep: Dep (config)
+    version: String = "1" (playground default for root service)
+  tool: Dep (config)
+    version: String = "2" (playground default for record Dep)

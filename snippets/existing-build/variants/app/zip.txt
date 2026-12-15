@@ -1,0 +1,4 @@
+remove settings.gradle.kts
+add settings
+remove app/build.gradle.kts
+add app

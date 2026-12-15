@@ -1,0 +1,37 @@
+versionCatalog {
+  versions [
+    groovy: "3.0.9",
+  ]
+
+  libraries [
+    acme1: "com.acme:lib:1.0",
+    groovy-core: {
+      group "org.codehaus.groovy"
+      name "groovy"
+      version { ref "groovy" }
+    },
+    groovy-json: {
+      group "org.codehaus.groovy"
+      name "groovy-json"
+      version { ref "groovy" }
+    },
+    commons-lang3: {
+      group "org.apache.commons"
+      name "commons-lang3"
+      version {
+        strictly "[3.8, 4.0["
+        prefer "3.9"
+      }
+    },
+  ]
+
+  plugins [
+    simple: "org.example:1.0",
+    acme: { id "org.acme.plugin" },
+    versioned: { id "org.versioned" version "1.0" },
+  ]
+
+  bundles [
+    groovy: ["groovy-core", "groovy-json"],
+  ]
+}

@@ -1,0 +1,3 @@
+patterns (root Patterns)
+  semver: String = "^\\d+\\.\\d+\\.\\d+$" (config)
+  windowsPath: String = "C:\\Users\\Alice\\.config" (config)

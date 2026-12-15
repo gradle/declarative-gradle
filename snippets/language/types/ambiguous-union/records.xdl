@@ -1,0 +1,8 @@
+records {
+  what [
+    { this :room },
+    { that "jazz club on 52nd street" },
+    This { id :day },
+    That { id :night },
+  ]
+}

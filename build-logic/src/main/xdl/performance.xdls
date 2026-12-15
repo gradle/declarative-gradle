@@ -1,0 +1,18 @@
+package local.performance
+
+root PerformanceReport {
+  performanceReport {
+    /// The URL of the repository that holds the reports of `perf/gradle-configuration/measure.py`, which the build
+    /// clones.
+    repository: String
+    /// The branch, the tag or the commit of that repository that `updateSnippets` takes, unless `-PperformanceRef` is
+    /// set.
+    ref: String
+    /// The folder of the reports, from the root of that repository. It holds a folder for each measurement, named
+    /// after its date, such as `2026-12-07`, with a `report.json`. `updateSnippets` takes the report of the last date.
+    results: String
+    /// The folder that `updateSnippets` writes, from the root of this repository: `report.json`, the copy of the
+    /// report, and `source.properties`, with the commit and the path of the report.
+    output: String
+  }
+}

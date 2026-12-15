@@ -1,0 +1,5 @@
+package b
+
+record Foo {
+  y: Int
+}

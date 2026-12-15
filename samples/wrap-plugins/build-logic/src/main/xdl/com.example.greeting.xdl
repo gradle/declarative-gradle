@@ -1,0 +1,5 @@
+plugin {
+  displayName "Greeting"
+  description "Builds and runs a greeting program."
+  reactions [:com.example.greeting.GreetingReaction]
+}

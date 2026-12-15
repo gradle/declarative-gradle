@@ -1,0 +1,8 @@
+records {
+  what [
+    // matches both This and That
+    { id :dusk },
+    // Other is not a branch of What
+    Other { id :dawn },
+  ]
+}

@@ -1,0 +1,19 @@
+trait HotReloadable
+
+record Jvm {
+  heapMb: Int = 512
+}
+
+root WebApp with HotReloadable {
+  webApp {
+    port: Int = 8080
+    jvm: Jvm?
+    presets: [String: default]?
+  }
+}
+
+extension HotReloadExtension for HotReloadable {
+  hotReload {
+    reloadDelayMs: Int = 0
+  }
+}

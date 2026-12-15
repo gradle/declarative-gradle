@@ -1,0 +1,201 @@
+---
+description: "Answers to common questions about XDL: why XDL, XDL in your build, declarative plugins, and the direction of Gradle."
+---
+
+# Frequently asked questions
+
+This page has answers to common questions about XDL.
+If your question is not here, ask it in the [`#declarative-gradle`](https://gradle.org/slack-invite) channel of the Gradle community Slack.
+See [Talk with the Gradle team](feedback.md#slack).
+
+## Why XDL { #why }
+
+### What do I gain over my Kotlin DSL scripts? { #gain }
+
+- **Data, not code.** A build file holds only data, and Gradle validates each of its values against the schemas of the plugins.
+  You write the values that projects share in [defaults rules](../glossary.md#defaults-rule) and [presets](../glossary.md#preset), not in [convention plugins](../glossary.md#convention-plugin).
+  See [Configure a Gradle build](../gradle/builds.md).
+- **The concepts of your domain.** You write an application and its dependencies, not Gradle configurations and tasks.
+  A plugin of your build declares these concepts in a schema.
+  See [Write declarative plugins](../gradle/plugins.md).
+- **Changes that tools can make.** Your editor completes and validates a build file as you type.
+  When your coding agent changes a build file through the [language server](../glossary.md#language-server), the server refuses a change with a new error.
+  See [Editor features](../tools/editors/features.md) and [Start with a coding agent](../get-started/coding-agent.md).
+- **Provenance.** In the [effective definition](../glossary.md#effective-definition), each value has its [provenance](../glossary.md#provenance).
+  Your editor shows where a value comes from.
+  See [Where values come from](../tools/editors/features.md#where-values-come-from).
+- **Faster configuration.** Gradle compiles no script for an XDL file, so it configures the build faster on first use and after an [ABI change](../glossary.md#abi-change) to [build logic](../glossary.md#build-logic).
+  See [Performance](../gradle/performance.md).
+
+### Why not an existing format, such as TOML or YAML? { #toml-yaml }
+
+A build requires extension points between plugins, and [layers](../language/defaults.md#layers) of defaults with provenance.
+TOML and YAML, with JSON Schema, have neither.
+
+Like a TOML or YAML file, a [configuration file](../language/basics.md#two-languages) holds only data, with no expressions, no functions and no imports.
+A TOML or YAML file can have a schema, written in JSON Schema.
+Editors use this schema to complete and validate the file.
+XDL differs in three ways:
+
+- **Extension points.** A plugin can [extend the model of another plugin](../gradle/other-plugins.md#extend), with [traits and extensions](../language/extensions.md).
+  An extension names its target, such as the trait `Documented` in `extension Linting for Documented`.
+  The [schema](../language/basics.md#two-languages) that declares the target does not change.
+  JSON Schema requires a reference to the addition, in the extended schema or in a schema that combines both.
+  To use JSON Schema, the Gradle team would have to extend it with a way to describe extension points.
+  Gradle would also have to generate one combined schema for each build.
+- **Layers of defaults.** In a build, defaults come from the schema, the plugins, the settings file and the project.
+  Gradle orders them in layers.
+  The evaluator records the provenance of each value in the effective definition.
+  TOML, YAML and JSON Schema have no layers and no provenance, so the Gradle team would have to invent them too.
+- **A syntax for the model.** A [defaults rule](../glossary.md#defaults-rule) names its target in its head, such as `Documented { … }`.
+  A list composes with operations, such as `append`.
+  A [symbol](../glossary.md#symbol), such as `:mavenCentral`, is a value of its own type, not a string.
+  In TOML or YAML, each of these would be a convention, which their parsers do not check.
+
+In XDL, one evaluator implements traits, extensions and layers.
+Gradle, the [language server](../glossary.md#language-server) and the [playground](../playground.md) run this evaluator, so they apply the same rules to a file.
+
+XDL is one more syntax to learn.
+The tools for TOML or YAML do not read it.
+To offset this, the [language server and the formatter](../tools/distribution.md) ship in the Gradle distribution.
+There are editor packages for IntelliJ IDEA, VS Code, Neovim and Emacs.
+
+### Is XDL only for Gradle? { #other-hosts }
+
+No.
+XDL does not depend on Gradle.
+The evaluator, the language server and the [formatter](../tools/xdl-fmt.md) of XDL are in [gradle/xdl](https://github.com/gradle/xdl), not in gradle/gradle.
+
+A [host program](../language/basics.md#two-languages) runs the evaluator on its configuration files, and defines their layers of defaults.
+Gradle is one host program, and the playground is another.
+The playground runs the language server and the formatter in your browser, with no Gradle.
+
+If you want to host XDL in a tool other than Gradle, [talk with the Gradle team](feedback.md#slack).
+
+## XDL in your build { #your-build }
+
+### Can I use XDL in my builds today? { #use-today }
+
+Yes, if you are ready to update your build at each Gradle release.
+XDL is [experimental](status.md){ .xdl-experimental }, so it can change in any release, without a deprecation period.
+See [Experimental, in practice](status.md#experimental).
+On the [Roadmap](roadmap.md#stable), the foundations become stable in 2027, and Gradle then changes them only after a deprecation.
+
+### Can I use XDL for my Java, Kotlin or Android project? { #java-kotlin-android }
+
+Yes, with [declarative plugins](../glossary.md#declarative-plugin) that you write in your build.
+Your plugins wrap the existing plugins of your projects.
+See [Wrap existing plugins](../gradle/other-plugins.md#wrap).
+For a build whose plugins wrap the plugins for Java, Kotlin and Android projects, see [Explore a sample build](../get-started/sample-build.md).
+
+There are no published declarative plugins for Java, Kotlin or Android projects yet ([Roadmap](roadmap.md#2027)).
+For what works and what does not, see [Project status](status.md#works).
+
+### Can I edit XDL files in Android Studio? { #android-studio }
+
+Yes, with the IntelliJ XDL plugin, in Android Studio Rabbit 2026.2 or later.
+See [IntelliJ IDEA](../tools/editors/intellij.md).
+
+### Can I edit XDL files in Eclipse? { #eclipse }
+
+Not yet.
+On the [Roadmap](roadmap.md#2027), the Gradle team supports more editors in 2027, such as Eclipse with [Buildship](https://projects.eclipse.org/projects/tools.buildship), the Eclipse plugins for Gradle.
+
+### Can I migrate an existing build step by step? { #existing-build }
+
+Yes.
+The steps are in [Migrate an existing build](../get-started/existing-build.md):
+
+1. [Update the Gradle wrapper](../get-started/existing-build.md#wrapper) to a Gradle version that includes XDL.
+2. [Migrate the settings file to XDL](../get-started/existing-build.md#settings), because a `build.gradle.xdl` file requires a `settings.gradle.xdl` file.
+   If your settings script holds code, move this code to a settings plugin first.
+   See [When the settings script holds more](../get-started/existing-build.md#settings-plugin).
+3. [Migrate the projects to XDL](../get-started/existing-build.md#projects) one at a time.
+   A project file holds the block of a [root](../glossary.md#root), which a declarative plugin contributes.
+   First, write a declarative plugin that wraps the plugins of the project.
+   For the [convention plugins](../glossary.md#convention-plugin) of your build, see [When projects use convention plugins](../get-started/existing-build.md#convention-plugins).
+   You can [keep the build scripts](../get-started/existing-build.md#mixed) of the other projects in Kotlin or Groovy.
+
+### Is there a converter from my Kotlin or Groovy scripts? { #converter }
+
+No.
+The steps of the migration are in [Migrate an existing build](../get-started/existing-build.md).
+A coding agent with the agent skills of the distribution can help you write the settings file, the schemas and the project files.
+To start, give it the [request to migrate a build](../get-started/coding-agent.md#migrate).
+
+### Can I apply a plugin, or configure other projects, in a project file? { #project-files }
+
+No.
+You declare plugins only in `settings.gradle.xdl`, and a `build.gradle.xdl` file has no `plugins` block.
+A project file holds only the values of its project, not of other projects.
+For values that several projects share, use the [defaults](../gradle/builds.md#defaults-and-their-layers) of the settings file or of a plugin.
+For a rule that you invoke by its name in a project file, use a [preset](../language/defaults.md#presets).
+
+### How do I make a value depend on the operating system, on CI, or on an environment variable? { #environment }
+
+Put this logic in a [reaction](../gradle/plugins.md#reactions) of a declarative plugin, not in a project file, because a project file has no expressions.
+Model the choice in the schema of the plugin, with a [union type](../language/types.md#unions) of a string and the symbol `:env`.
+See [Values from the environment](../gradle/patterns.md#environment).
+
+On the [Roadmap](roadmap.md#2027), Gradle adds the init layer of defaults in 2027, for the defaults of the machine owner.
+
+### Can I use my version catalog? { #version-catalogs }
+
+Yes.
+Gradle generates the `libs` accessors for the Kotlin and Groovy scripts of your build, because it reads `gradle/libs.versions.toml` whatever the language of the settings file.
+A [settings plugin](../get-started/existing-build.md#settings-plugin) can add more catalogs, as in any Gradle build.
+
+In XDL files, you declare dependencies with properties from the schemas of your declarative plugins, because Gradle ships no shared schema for dependencies.
+Such a schema can accept a symbol, such as `:libs.groovy.api`, as a dependency.
+The reaction of the plugin then resolves the symbol with the version catalog API of Gradle.
+
+On the [Roadmap](roadmap.md#incubating), base schemas for dependencies, and support for version catalogs in XDL files, are among the foundations of Gradle 10.0.
+
+### Where does a one-off piece of build logic go? { #one-off }
+
+In a reaction of a declarative plugin of your build, like any other build logic.
+Declare an [extension](../glossary.md#extension) for it in the schema of the plugin, and write its reaction.
+Then activate the extension with one line in each project file where you need it.
+See [One-off build logic](../gradle/patterns.md#one-off).
+
+## Declarative plugins { #plugins }
+
+### Can I configure a declarative plugin in a Kotlin or Groovy build script? { #build-scripts }
+
+No.
+You configure declarative plugins only in XDL files.
+See [Keep your build scripts](../get-started/existing-build.md#mixed).
+
+### How do I model named elements, such as source sets? { #named-elements }
+
+With a [map](../language/types.md#maps) keyed by the name, and [records](../language/types.md#records) as values.
+Bind a reaction to the root or the record that holds the map.
+The reaction reads each name with its value, and can register a task for each.
+See [Named elements](../gradle/patterns.md#named-elements).
+
+### Can I publish a declarative plugin? { #publish }
+
+Yes, with a caveat.
+A declarative plugin is a Gradle plugin, so you publish it as any other Gradle plugin, from a build script in Kotlin or Groovy.
+See [Publish the plugin](../gradle/plugins.md#publish).
+
+But XDL can change in any release, so a build that uses your plugin can break after an upgrade of Gradle.
+On the [Roadmap](roadmap.md#incubating), [plugin authors](../glossary.md#plugin-author) can start to publish with Gradle 10.0, when the foundations become incubating.
+
+## Gradle's direction { #direction }
+
+### Does XDL replace the Kotlin DSL and the Groovy DSL? { #kotlin-groovy }
+
+No.
+XDL is an additional option.
+See the [Roadmap](roadmap.md#not-planned).
+You can migrate a build to XDL one project at a time, and keep its other build scripts.
+See [the steps for an existing build](#existing-build).
+
+### What happened to DCL? { #dcl }
+
+XDL replaces the Declarative Configuration Language (DCL), the language of the earlier prototype of Declarative Gradle.
+XDL is a new language, not a new version of DCL.
+DCL works in Gradle 9.
+On the [Roadmap](roadmap.md#incubating), Gradle 10.0 removes it.
+For what the Gradle team learned from it, and how XDL differs, see [The DCL prototype](dcl-prototype.md).

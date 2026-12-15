@@ -1,0 +1,40 @@
+{
+  "name": "tags",
+  "type": "[String]",
+  "provenance": {
+    "kind": "composed",
+    "label": "composed"
+  },
+  "value": {
+    "kind": "composedList",
+    "elements": [
+      {
+        "op": "SEED",
+        "origin": {
+          "kind": "contribution",
+          "document": "file://<build-dir>/settings.gradle.xdl",
+          "layer": "settings",
+          "rank": 0,
+          "scope": "root greetingApp"
+        },
+        "value": {
+          "kind": "primitive",
+          "primitiveKind": "String",
+          "value": "demo"
+        }
+      },
+      {
+        "op": "APPEND",
+        "origin": {
+          "kind": "config"
+        },
+        "value": {
+          "kind": "primitive",
+          "primitiveKind": "String",
+          "value": "release"
+        }
+      }
+    ],
+    "removed": []
+  }
+}

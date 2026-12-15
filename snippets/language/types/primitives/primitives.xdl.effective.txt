@@ -1,0 +1,6 @@
+primitives (root PrimitiveTypes)
+  bool: Bool = true (config)
+  int: Int = 42 (config)
+  float: Float = 1.0 (config)
+  string: String = "a single line string" (config)
+  symbol: Symbol = :libs.groovy.api (config)

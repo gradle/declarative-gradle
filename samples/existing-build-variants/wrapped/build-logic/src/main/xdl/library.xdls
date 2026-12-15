@@ -1,0 +1,6 @@
+package com.example.library
+
+/// The project-level root of the library plugin.
+root Library {
+  library {}
+}

@@ -1,0 +1,1 @@
+'Foo' is a trait and cannot be used as a property type

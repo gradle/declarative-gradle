@@ -1,0 +1,25 @@
+climateControl {
+  presets [
+    hot: Heating {
+      upTo 30
+      fanSpeed 3
+    },
+    // refines hot
+    veryHot: hot {
+      upTo 45
+    },
+    mild: Heating {
+      upTo 20
+    },
+    warm: Heating {
+      upTo 25
+    },
+    relaxedHot: climateControl {
+      thermals hot { overshoot 2 }
+    },
+    // relaxedHot, with warm instead of hot
+    relaxedWarm: relaxedHot {
+      thermals warm {}
+    },
+  ]
+}

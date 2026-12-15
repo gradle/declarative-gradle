@@ -1,0 +1,9 @@
+javaLib {
+  javaVersion 17
+  dependencies {
+    implementation [:projects.core]
+    snapshots {
+      repo "libs-snapshot"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{#- The pill at the right of the title of a page that names the Gradle version that the site
+    documents. hooks/gradle_version.py reads it from snippets/gradle/version.txt.
+    main.html and playground.html include this partial; the home page does not. -#}
+{% if config.extra.gradle_version %}
+  <p class="xdl-gradle-version">Gradle {{ config.extra.gradle_version | e }}</p>
+{% endif %}

@@ -1,0 +1,1218 @@
+/* The Gradle Build Tool Design System on Material for MkDocs.
+   Source: the org's "Gradle Build Tool Design System" artifact (tokens.css, components,
+   landing-pages.md). Values are copied from its tokens; anything marked DERIVED is not in
+   the design system (it has no dark theme and no docs-site rules) and needs a design review. */
+
+/* ---------- Design-system tokens (verbatim) ---------- */
+:root {
+  --gradle-blue: #209bc4;
+  --gradle-teal: #4dc9c0;
+  --gradle-dark: #2e3135;
+  --gradle-dark-2: #0b0d0f;
+  --gradle-gradient: linear-gradient(120deg, #209bc4 0%, #4dc9c0 100%);
+  --core-blue: #3099e3;
+  --light-blue: #77def0;
+  --neutral-0: #ffffff;
+  --neutral-50: #f8f8f8;
+  --neutral-100: #efefef;
+  --neutral-200: #e5e5e5;
+  --neutral-300: #b2b2b2;
+  --neutral-400: #808080;
+  --neutral-500: #666666;
+  --neutral-600: #4d4d4d;
+  --neutral-700: #383838;
+  --neutral-900: #222222;
+  --blue-100: #dceffb;
+  --amber-100: #fff1d6;
+  --amber-700: #ff8800;
+  --red-100: #ffe0e0;
+  --red-700: #cc0000;
+  --accent-hover: #1b87ab;
+  --text-heading: #02303a;          /* landing-pages.md: headings */
+  --border-on-dark: rgba(255, 255, 255, 0.14);
+  --shadow-sm: 0 1px 3px rgba(2, 48, 58, 0.08), 0 1px 2px rgba(2, 48, 58, 0.04);
+  --shadow-md: 0 4px 12px rgba(2, 48, 58, 0.08), 0 2px 4px rgba(2, 48, 58, 0.05);
+  --shadow-lg: 0 12px 28px rgba(2, 48, 58, 0.12), 0 4px 10px rgba(2, 48, 58, 0.06);
+  --shadow-focus: 0 0 0 3px rgba(32, 155, 196, 0.35);
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-base: 200ms;
+  --radius-sm: 6px;
+  --radius-button: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  /* DERIVED: body-text link color. Gradle Blue is 3.2:1 on white and the design system's
+     link-hover #1b87ab is 4.1:1, both under WCAG AA for text; #167a9b is 4.9:1. */
+  --xdl-link: #167a9b;
+}
+
+/* ---------- Material scheme mapping: light ---------- */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: var(--neutral-0);
+  --md-typeset-color: var(--neutral-700);
+  --md-default-fg-color: rgba(34, 34, 34, 0.87);
+  --md-default-fg-color--light: var(--neutral-500);
+  --md-default-fg-color--lighter: var(--neutral-300);
+  --md-default-fg-color--lightest: var(--neutral-200);
+  --md-primary-fg-color: var(--neutral-0);          /* header: white, like gradle.org */
+  --md-primary-fg-color--light: var(--neutral-50);
+  --md-primary-fg-color--dark: var(--neutral-100);
+  --md-primary-bg-color: var(--neutral-900);        /* header text and icons */
+  --md-primary-bg-color--light: var(--neutral-500);
+  --md-accent-fg-color: var(--accent-hover);
+  --md-accent-fg-color--transparent: rgba(32, 155, 196, 0.1);
+  --md-typeset-a-color: var(--xdl-link);
+  --md-footer-bg-color: var(--gradle-dark);
+  --md-footer-bg-color--dark: var(--gradle-dark-2);
+  --xdl-heading: var(--text-heading);
+  --xdl-lead: var(--neutral-600);
+  --xdl-border: var(--neutral-200);
+  --xdl-border-hover: var(--neutral-300);
+  --xdl-card: var(--neutral-0);
+  --xdl-band-subtle: #f1f3f3;                        /* landing-pages.md: surface grey */
+  --xdl-inline-code-bg: var(--neutral-100);
+  --xdl-inline-code-fg: var(--text-heading);
+}
+
+/* ---------- Material scheme mapping: dark (DERIVED, the design system has none) ---------- */
+[data-md-color-scheme="slate"] {
+  --md-hue: 210;
+  --md-default-bg-color: #1b1d20;
+  --md-typeset-color: #d6d9dc;
+  --md-default-fg-color: rgba(255, 255, 255, 0.87);
+  --md-default-fg-color--light: #a9b1b8;
+  --md-default-fg-color--lighter: #6b7279;
+  --md-default-fg-color--lightest: #3a3e44;
+  --md-primary-fg-color: var(--gradle-dark-2);
+  --md-primary-fg-color--light: #16181b;
+  --md-primary-fg-color--dark: var(--gradle-dark-2);
+  --md-primary-bg-color: var(--neutral-0);
+  --md-primary-bg-color--light: #a9b1b8;
+  --md-accent-fg-color: var(--gradle-teal);
+  --md-accent-fg-color--transparent: rgba(77, 201, 192, 0.12);
+  --md-typeset-a-color: var(--gradle-teal);
+  --md-footer-bg-color: var(--gradle-dark);
+  --md-footer-bg-color--dark: var(--gradle-dark-2);
+  --xdl-heading: #ffffff;
+  --xdl-lead: #c9ced3;
+  --xdl-border: var(--border-on-dark);
+  --xdl-border-hover: rgba(255, 255, 255, 0.32);
+  --xdl-card: var(--gradle-dark);
+  --xdl-band-subtle: #23262a;
+  --xdl-inline-code-bg: rgba(255, 255, 255, 0.08);
+  --xdl-inline-code-fg: #e6e8ea;
+}
+
+/* ---------- Code: colors of the code blocks and of the playground, per scheme ----------
+   On the scheme selectors, not :root: Material declares its code colors on <body>.
+   Each scheme takes the IntelliJ scheme of its tone (DefaultColorSchemesManager.xml of
+   JetBrains/intellij-community), as the IntelliJ XDL plugin shows XDL: LSP4IJ gives each token
+   type of the language server a color key of the scheme. Neither scheme gives class names a
+   color, so types are plain text. The playground (playground.css) reads the same variables.
+   --xdl-code-bar* are the title bar of a block, the head of a playground pane, and what sits on
+   them: the file icon, the tabs of requests, and the copy button. */
+[data-md-color-scheme="slate"] {
+  /* Darcula: the #2b2b2b body of its editor under a title bar in its panel color, #3c3f41. */
+  --md-code-bg-color: #2b2b2b;
+  --md-code-fg-color: #a9b7c6;
+  --md-code-hl-keyword-color: #cc7832;
+  --md-code-hl-function-color: #a9b7c6;             /* types (Pygments .nc): Darcula's class name is plain text */
+  --md-code-hl-constant-color: #9876aa;
+  --md-code-hl-variable-color: #9876aa;             /* properties and map keys: instance field */
+  --md-code-hl-string-color: #6a8759;
+  --md-code-hl-number-color: #6897bb;
+  --md-code-hl-special-color: #9876aa;             /* symbols: static field, italic */
+  --md-code-hl-comment-color: #808080;
+  --xdl-code-doc-color: #629755;                    /* /// doc comments (Pygments .sd) */
+  --xdl-code-ref-color: #769aa5;                    /* namespaces and doc references: class reference */
+  --md-code-hl-generic-color: #808080;
+  --md-code-hl-operator-color: #a9b7c6;
+  --md-code-hl-punctuation-color: #a9b7c6;
+  --md-code-hl-name-color: #a9b7c6;
+  --md-code-hl-color: rgba(77, 201, 192, 0.16);
+  --md-code-hl-color--light: rgba(77, 201, 192, 0.08);
+  --xdl-code-border: rgba(255, 255, 255, 0.14);
+  --xdl-code-bar: #3c3f41;
+  --xdl-code-bar-fg: rgba(255, 255, 255, 0.8);
+  --xdl-code-bar-fg--muted: rgba(255, 255, 255, 0.55);
+  --xdl-code-bar-fg--active: #ffffff;
+  --xdl-code-icon: #5fb0d6;
+  --xdl-code-button: rgba(255, 255, 255, 0.45);
+  --xdl-code-button-hover-bg: rgba(255, 255, 255, 0.14);
+  --xdl-code-tag-schema: var(--gradle-teal);
+  --xdl-code-tag-schema-bg: rgba(77, 201, 192, 0.16);
+  --xdl-code-tag-config: var(--light-blue);
+  --xdl-code-tag-config-bg: rgba(119, 222, 240, 0.14);
+  --xdl-code-tag-reaction: #c3a6ff;
+  --xdl-code-tag-reaction-bg: rgba(195, 166, 255, 0.16);
+  --xdl-code-tag-facade: #c4c7ca;
+  --xdl-code-tag-facade-bg: rgba(255, 255, 255, 0.12);
+}
+[data-md-color-scheme="default"] {
+  /* IntelliJ Light. Its editor is white; DERIVED: the body is the #f7f8fa of its new UI's panels,
+     so that a block stands out of the white page, under a title bar in its panel color, #ebecf0. */
+  --md-code-bg-color: #f7f8fa;
+  --md-code-fg-color: #080808;
+  --md-code-hl-keyword-color: #0033b3;
+  --md-code-hl-function-color: #080808;             /* types (Pygments .nc): plain text */
+  --md-code-hl-constant-color: #871094;
+  --md-code-hl-variable-color: #871094;             /* properties and map keys: instance field */
+  --md-code-hl-string-color: #067d17;
+  --md-code-hl-number-color: #1750eb;
+  --md-code-hl-special-color: #871094;             /* symbols: static field, italic */
+  --md-code-hl-comment-color: #8c8c8c;
+  --xdl-code-doc-color: #8c8c8c;                    /* /// doc comments (Pygments .sd), italic */
+  --xdl-code-ref-color: #2f6f7e;                    /* DERIVED: the hue of Darcula's class reference, 4.5:1 or more */
+  --md-code-hl-generic-color: #8c8c8c;
+  --md-code-hl-operator-color: #080808;
+  --md-code-hl-punctuation-color: #080808;
+  --md-code-hl-name-color: #080808;
+  --md-code-hl-color: rgba(32, 155, 196, 0.12);
+  --md-code-hl-color--light: rgba(32, 155, 196, 0.06);
+  --xdl-code-border: var(--neutral-200);
+  --xdl-code-bar: #ebecf0;
+  --xdl-code-bar-fg: rgba(8, 8, 8, 0.75);
+  --xdl-code-bar-fg--muted: rgba(8, 8, 8, 0.6);
+  --xdl-code-bar-fg--active: #080808;
+  --xdl-code-icon: var(--accent-hover);
+  --xdl-code-button: rgba(8, 8, 8, 0.45);
+  --xdl-code-button-hover-bg: rgba(8, 8, 8, 0.08);
+  /* DERIVED: the tags in the darker shades of their hues, for text of 4.5:1 or more on the bar. */
+  --xdl-code-tag-schema: #0f6b65;
+  --xdl-code-tag-schema-bg: rgba(77, 201, 192, 0.2);
+  --xdl-code-tag-config: #106a85;
+  --xdl-code-tag-config-bg: rgba(32, 155, 196, 0.14);
+  --xdl-code-tag-reaction: #6a3fc0;
+  --xdl-code-tag-reaction-bg: rgba(106, 63, 192, 0.12);
+  --xdl-code-tag-facade: var(--neutral-600);
+  --xdl-code-tag-facade-bg: rgba(8, 8, 8, 0.07);
+}
+
+/* ---------- Typography ---------- */
+.md-typeset { color: var(--md-typeset-color); }
+/* The "Copied to clipboard" toast is also .md-typeset; the rule above would give its text the
+   body color, the same tone as the toast. Keep Material's inverted colors. */
+.md-dialog__inner.md-typeset { color: var(--md-default-bg-color); }
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4 {
+  color: var(--xdl-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.md-typeset h1 { font-size: 2.2em; line-height: 1.1; margin-bottom: 0.8em; }
+.md-typeset h2 { line-height: 1.15; }
+.md-typeset a { text-underline-offset: 0.2em; }
+.md-typeset a:hover { color: var(--md-accent-fg-color); }
+.md-typeset :not(pre) > code {
+  background: var(--xdl-inline-code-bg);
+  color: var(--xdl-inline-code-fg);
+  border-radius: 4px;
+}
+.md-typeset kbd { font-family: var(--md-code-font-family); }
+/* Definition lists (the glossary): the term is a label, so it is bold. */
+.md-typeset dt { font-weight: 700; }
+
+/* ---------- Header and tabs: white bar, hairline, gradient underline on the active tab ---------- */
+.md-header, .md-tabs { color: var(--md-primary-bg-color); }
+.md-header { box-shadow: none; border-bottom: 1px solid var(--xdl-border); }
+.md-header--shadow { box-shadow: var(--shadow-sm); }
+.md-header__topic:first-child { font-weight: 900; letter-spacing: -0.02em; }
+/* Gradle + XDL lockup: both marks unchanged, same height, a hairline between them. */
+.xdl-lockup { display: flex; align-items: center; gap: 0.5rem; }
+.md-logo .xdl-lockup img { display: block; height: 1.3rem; width: auto; }
+.md-logo .xdl-lockup img.xdl-logo { width: 1.3rem; }
+.xdl-lockup__divider { width: 1px; height: 1.3rem; background: var(--md-default-fg-color--lighter); }
+/* The phone menu (drawer) reuses the logo partial with Material's own, taller image rule. */
+.md-nav__title .md-nav__button.md-logo .xdl-lockup img { height: 1.8rem; width: auto; }
+.md-nav__title .md-nav__button.md-logo .xdl-lockup img.xdl-logo { width: 1.8rem; }
+.md-nav__title .md-nav__button.md-logo .xdl-lockup__divider { height: 1.8rem; }
+[data-md-color-scheme="slate"] .xdl-lockup__divider { background: rgba(255, 255, 255, 0.28); }
+[data-md-color-scheme="default"] .md-logo img.xdl-logo--dark,
+[data-md-color-scheme="slate"] .md-logo img.xdl-logo--light { display: none; }
+/* The pill of the Gradle version, at the right of the title of each page
+   (partials/gradle-version.html). It floats, so that it takes no line of its own; the top
+   margin centres it on the first line of the title. Teal like the "Schema" badges; its text
+   keeps a contrast of 4.5:1 or more in each scheme. */
+.md-typeset .xdl-gradle-version {
+  float: right;
+  margin: 0.45rem 0 0.4rem 1rem;
+  padding: 0.1rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.6;
+  background: rgba(77, 201, 192, 0.18);
+  color: var(--text-heading);
+}
+[data-md-color-scheme="slate"] .md-typeset .xdl-gradle-version { color: var(--gradle-teal); }
+/* Up to a tablet in portrait, a long version beside the title would squeeze the title until its
+   words break, so the pill takes a short line of its own above the title. */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .xdl-gradle-version { float: none; display: inline-block; margin: 0 0 0.6rem; }
+}
+.md-tabs { border-bottom: 1px solid var(--xdl-border); }
+.md-tabs__link { font-weight: 700; font-size: 0.7rem; opacity: 1; color: var(--md-primary-bg-color--light); }
+.md-tabs__item--active .md-tabs__link, .md-tabs__link:hover { color: var(--md-primary-bg-color); }
+.md-tabs__item { position: relative; }
+.md-tabs__item--active::after {
+  content: "";
+  position: absolute;
+  left: 0.6rem; right: 0.6rem; bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gradle-gradient);
+}
+[data-md-color-scheme="default"] .md-search__form { background: var(--neutral-100); }
+[data-md-color-scheme="default"] .md-search__form:hover { background: var(--neutral-200); }
+
+/* ---------- Sidebar nav ---------- */
+.md-nav__link--active, .md-nav__link--active:hover { color: var(--xdl-heading); font-weight: 700; }
+.md-nav__item--section > .md-nav__link {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+}
+
+/* ---------- Code blocks: the terminal window of gradle.org, in the colors of the IDE scheme ----------
+   A title bar in the panel color of the scheme, with no divider over the body of its editor
+   (the variables --xdl-code-* above). gradle.org's corners are 16px, for a larger font; 10px fits
+   the size of ours. */
+.md-typeset .highlight { border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+.md-typeset pre > code { border-radius: var(--radius-md); }
+.md-typeset .highlight span.filename + pre > code { border-top-left-radius: 0; border-top-right-radius: 0; }
+/* A title stays on one line. When it is longer than its box, the bar grows to the left, past the
+   box, which clips it, so the bar shows the end of the title. While you point at the block, or a
+   key focuses it, the bar narrows to the box, and the title slides to its start. The icon and the
+   role tag stay in place, on the color of the bar, and the title passes under them. */
+.md-typeset .highlight:has(> span.filename) {
+  --xdl-title-height: calc(0.62rem * 1.6 + 0.9rem);
+  position: relative;
+  isolation: isolate;
+  overflow: clip; /* not hidden, which would keep the bottom margin of the pre inside the box */
+  padding-top: var(--xdl-title-height);
+  interpolate-size: allow-keywords;
+}
+/* Under the icon, the color of the bar up to the end of the icon, then a fade up to the title. */
+.md-typeset .highlight:has(> span.filename)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 2.1rem;
+  height: var(--xdl-title-height);
+  background: linear-gradient(to right, var(--xdl-code-bar) 1.6rem, transparent);
+}
+/* Right of the tag, the color of the bar, so that the sliding title does not show there. */
+.md-typeset .highlight:has(> span.filename)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  width: 0.8rem;
+  height: var(--xdl-title-height);
+  background: var(--xdl-code-bar);
+}
+.md-typeset .highlight span.filename {
+  position: absolute;
+  top: 0;
+  right: 0;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  white-space: nowrap;
+  line-height: 1.6;
+  transition: width 1.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  border: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--xdl-code-bar);
+  color: var(--xdl-code-bar-fg);
+  font-family: var(--md-code-font-family);
+  font-size: 0.62rem;
+  font-weight: 400;
+}
+.md-typeset .highlight:is(:hover, :has(:focus-visible)) > span.filename { width: 100%; transition-delay: 0.3s; }
+/* The icon of the title bar, in the blue of gradle.org's terminal icon: a file, or a terminal for
+   a shell session, for the output of a command, ``` { .text .xdl-output title="Output" } ```, for a
+   file tree, ``` { .text .xdl-file-tree title="File tree" } ```, and for commands typed in a tool,
+   such as ``` { .text .xdl-command title="Claude Code" } ```; or an alert circle for a diagnostic
+   or a notification, ``` { .text .xdl-message title="Diagnostics" } ```; or layers for an
+   effective definition, the defaults of each layer composed with the file,
+   ``` { .text .xdl-effective title="Effective definition of server.xdl" } ```. The file and terminal
+   glyphs are the ones of the documentation cards of the home page, and the alert circle and the
+   layers are drawn like them. */
+:root {
+  --xdl-icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5'/%3E%3Cpath d='M9 13h6M9 17h4'/%3E%3C/svg%3E");
+  --xdl-icon-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5'/%3E%3Cpath d='M12 16.5h.01'/%3E%3C/svg%3E");
+  --xdl-icon-layers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 2 7 12 12 22 7 12 2'/%3E%3Cpolyline points='2 17 12 22 22 17'/%3E%3Cpolyline points='2 12 12 17 22 12'/%3E%3C/svg%3E");
+  --xdl-icon-download: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3Cpath d='M12 15V3'/%3E%3C/svg%3E");
+  --xdl-icon-terminal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M7 10l3 2-3 2'/%3E%3Cpath d='M12 15h5'/%3E%3C/svg%3E");
+}
+.md-typeset .highlight span.filename::before {
+  content: "";
+  position: sticky;
+  left: 0.8rem;
+  z-index: 2;
+  flex: none;
+  width: 0.8rem; height: 0.8rem;
+  background-color: var(--xdl-code-icon);
+  -webkit-mask: var(--xdl-icon-file) center / contain no-repeat;
+  mask: var(--xdl-icon-file) center / contain no-repeat;
+}
+.md-typeset .highlight:is(.language-console, .language-bash, .language-shell, .language-sh, .language-zsh, .xdl-output, .xdl-file-tree, .xdl-command) span.filename::before {
+  -webkit-mask-image: var(--xdl-icon-terminal);
+  mask-image: var(--xdl-icon-terminal);
+}
+.md-typeset .highlight.xdl-message span.filename::before {
+  -webkit-mask-image: var(--xdl-icon-alert);
+  mask-image: var(--xdl-icon-alert);
+}
+.md-typeset .highlight.xdl-effective span.filename::before {
+  -webkit-mask-image: var(--xdl-icon-layers);
+  mask-image: var(--xdl-icon-layers);
+}
+/* A request to a coding agent is prose: it wraps, where a command scrolls. */
+.md-typeset .highlight.xdl-request code { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Tabs of requests are the title bar of their block: the terminal icon, then the tabs, with the
+   gradient under the active one. */
+.md-typeset .tabbed-set:has(.xdl-request) { border-radius: var(--radius-md); overflow: hidden; }
+.md-typeset .tabbed-set:has(.xdl-request) > .tabbed-labels { padding: 0 0.8rem 0 1.5rem; background: var(--xdl-code-bar); box-shadow: none; }
+.md-typeset .tabbed-set:has(.xdl-request) > .tabbed-labels::before { background: var(--gradle-gradient); }
+.md-typeset .tabbed-set:has(.xdl-request) > .tabbed-labels::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0.8rem;
+  width: 0.8rem; height: 0.8rem;
+  margin: auto 0;
+  background-color: var(--xdl-code-icon);
+  -webkit-mask: var(--xdl-icon-terminal) center / contain no-repeat;
+  mask: var(--xdl-icon-terminal) center / contain no-repeat;
+}
+.md-typeset .tabbed-set:has(.xdl-request) > .tabbed-labels > label > [href] { padding: 0.45rem 0.6rem; }
+.md-typeset .tabbed-set:has(.xdl-request) > .tabbed-labels > label {
+  padding: 0;
+  border: 0;
+  color: var(--xdl-code-bar-fg--muted);
+  font-family: var(--md-code-font-family);
+  font-size: 0.62rem;
+  font-weight: 400;
+}
+.md-typeset .tabbed-set:has(.xdl-request) > .tabbed-labels > label:hover,
+.md-typeset .tabbed-set:has(.xdl-request) > input:nth-child(1):checked ~ .tabbed-labels > :nth-child(1),
+.md-typeset .tabbed-set:has(.xdl-request) > input:nth-child(2):checked ~ .tabbed-labels > :nth-child(2) { color: var(--xdl-code-bar-fg--active); }
+.md-typeset .tabbed-set:has(.xdl-request) .highlight { padding-top: 0; border-radius: 0; }
+.md-typeset .tabbed-set:has(.xdl-request) .highlight :is(pre, code) { border-radius: 0; }
+.md-typeset .tabbed-set:has(.xdl-request) .highlight::before,
+.md-typeset .tabbed-set:has(.xdl-request) .highlight::after,
+.md-typeset .tabbed-set:has(.xdl-request) .highlight > span.filename { display: none; }
+/* Role tag at the right of the title bar, like the starter kit's panes. */
+.md-typeset .highlight.language-xdls > span.filename::after,
+.md-typeset .highlight.language-xdl > span.filename::after,
+.md-typeset .highlight.xdl-reaction > span.filename::after,
+.md-typeset .highlight.xdl-facade > span.filename::after {
+  margin-left: auto;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  font-family: var(--md-text-font-family);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex: none;
+  position: sticky;
+  right: 0.8rem;
+  z-index: 2;
+  background-color: var(--xdl-code-bar);
+  /* Before the tag, a fade over the 0.5rem gap, in five steps, as after the icon. */
+  box-shadow: 0.25rem 0 var(--xdl-code-bar),
+    -0.1rem 0 color-mix(in srgb, var(--xdl-code-bar) 66.7%, transparent),
+    -0.2rem 0 color-mix(in srgb, var(--xdl-code-bar) 40%, transparent),
+    -0.3rem 0 color-mix(in srgb, var(--xdl-code-bar) 28.6%, transparent),
+    -0.4rem 0 color-mix(in srgb, var(--xdl-code-bar) 22.2%, transparent),
+    -0.5rem 0 color-mix(in srgb, var(--xdl-code-bar) 10%, transparent);
+}
+.md-typeset .highlight.language-xdls > span.filename::after { content: "Schema"; color: var(--xdl-code-tag-schema); background-image: linear-gradient(var(--xdl-code-tag-schema-bg), var(--xdl-code-tag-schema-bg)); }
+.md-typeset .highlight.language-xdl > span.filename::after { content: "Config"; color: var(--xdl-code-tag-config); background-image: linear-gradient(var(--xdl-code-tag-config-bg), var(--xdl-code-tag-config-bg)); }
+/* A configuration file can name its role in the tag, in the color of "Config": write
+   ``` { .xdl .xdl-settings title="…" } ```, or .xdl-project, or .xdl-descriptor. */
+.md-typeset .highlight.language-xdl.xdl-settings > span.filename::after { content: "Settings"; }
+.md-typeset .highlight.language-xdl.xdl-project > span.filename::after { content: "Project"; }
+.md-typeset .highlight.language-xdl.xdl-descriptor > span.filename::after { content: "Descriptor"; }
+/* A reaction, in Java or Kotlin: write ``` { .java .xdl-reaction title="…" } ```. */
+.md-typeset .highlight.xdl-reaction > span.filename::after { content: "Reaction"; color: var(--xdl-code-tag-reaction); background-image: linear-gradient(var(--xdl-code-tag-reaction-bg), var(--xdl-code-tag-reaction-bg)); }
+/* A facade, the Java or Kotlin that Gradle generates from a schema: write ``` { .java .xdl-facade title="…" } ```.
+   Grey, apart from the colors of the files that an author writes. */
+.md-typeset .highlight.xdl-facade > span.filename::after { content: "Facade"; color: var(--xdl-code-tag-facade); background-image: linear-gradient(var(--xdl-code-tag-facade-bg), var(--xdl-code-tag-facade-bg)); }
+.md-typeset .highlight .hll { box-shadow: inset 3px 0 0 var(--gradle-teal); }
+/* The font types of both schemes: italic doc comments and symbols (a static field), no bold. */
+.md-typeset .highlight .sd, .md-typeset .highlight .ss { font-style: italic; }
+/* Material colors these three as a plain name, a string and a comment. The language server
+   types true and false as keywords, a symbol as an enum member, and gives a doc comment a
+   modifier of its own, and the playground colors them so. */
+.md-typeset .highlight .kc { color: var(--md-code-hl-keyword-color); }
+.md-typeset .highlight .ss { color: var(--md-code-hl-special-color); }
+.md-typeset .highlight .sd { color: var(--xdl-code-doc-color); }
+/* The segments of a package, an import or a qualified type name (Pygments .nn), and a reference to a
+   declaration in a doc comment (.nc-Reference, a token of pygments-xdl): the server colors them as a
+   namespace and a class, which LSP4IJ shows with the class reference color of the scheme. */
+.md-typeset .highlight .nn, .md-typeset .highlight .nc-Reference { color: var(--xdl-code-ref-color); }
+/* Code block buttons (copy): no background at rest, a light background on the hovered button.
+   Material puts a tinted background on the whole button bar, darker when the block is hovered.
+   The playground's panes are outside .md-typeset, and have the same buttons. */
+:is(.md-typeset, .xdl-playground) .md-code__nav,
+:is(.md-typeset, .xdl-playground) :hover > .md-code__nav { background-color: transparent; }
+:is(.md-typeset, .xdl-playground) .md-code__button {
+  color: var(--xdl-code-button);
+  border-radius: 0.2rem;
+  transition: background-color 125ms, color 125ms;
+}
+:is(.md-typeset, .xdl-playground) .md-code__button:hover,
+:is(.md-typeset, .xdl-playground) .md-code__button:focus-visible {
+  background-color: var(--xdl-code-button-hover-bg);
+  color: var(--xdl-code-bar-fg--active);
+}
+
+/* Schema/config pairs side by side. */
+.md-grid { max-width: 72rem; }
+.md-typeset .grid.pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); grid-gap: 0.8rem; }
+/* Both snippets of a pair take the height of the taller one: the grid stretches each
+   .highlight to the row, and the flex chain lets the code area fill it, so no shadow
+   shows below the shorter snippet. */
+.md-typeset .grid.pair > .highlight { margin: 0; display: flex; flex-direction: column; }
+.md-typeset .grid.pair > .highlight > pre { flex: 1; display: flex; flex-direction: column; margin: 0; }
+/* Material makes <code> a grid with one row per line; without align-content the rows of the
+   shorter snippet would stretch to share the extra height. Keep them at their natural height. */
+.md-typeset .grid.pair > .highlight > pre > code { flex: 1; align-content: start; }
+/* The "Open in playground" link that hooks/playground_links.py writes under a pair, centered
+   under its two snippets, and close to them: its negative top margin collapses with the
+   bottom margin of the grid. */
+.md-typeset .grid.pair + .xdl-playground-link { margin-top: -0.6em; text-align: center; }
+/* The same link under a picture, such as the starter build on the home page, centered. */
+.md-typeset .xdl-picture + .xdl-playground-link { margin: 20px 0 0; text-align: center; }
+
+/* ---------- Buttons ----------
+   The small buttons of the playground (overrides/playground.html), from the starter kit's
+   playground CSS, and the "Open in playground" link under a pair, which has their look.
+   playground.css uses these tokens too. */
+:root { --xdl-rem: 0.85rem; }  /* 17px at Material's 20px root, like the starter kit */
+[data-md-color-scheme="default"] { --surface: #ffffff; --heading: #02303a; --border-strong: #b2b2b2; --muted: #666666; }
+[data-md-color-scheme="slate"] { --surface: #2e3135; --heading: #ffffff; --border-strong: rgba(255, 255, 255, 0.28); --muted: #a9b1b8; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.5 * var(--xdl-rem));
+  padding: calc(0.72 * var(--xdl-rem)) calc(1.5 * var(--xdl-rem));
+  border-radius: 12px;
+  font-size: calc(1 * var(--xdl-rem));
+  font-weight: 650;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-ghost { background: var(--surface); color: var(--heading); border-color: var(--border-strong); }
+.btn-ghost:hover { border-color: var(--muted); }
+.btn-sm { padding: calc(0.14 * var(--xdl-rem)) calc(0.7 * var(--xdl-rem)); font-size: calc(0.8 * var(--xdl-rem)); border-radius: 8px; }
+/* In a page, Material's colors for links would win over the color of the button. */
+.md-typeset a.btn-ghost, .md-typeset a.btn-ghost:is(:hover, :focus) { color: var(--heading); }
+
+/* ---------- Admonitions: cards (border + soft shadow), no colored left border ---------- */
+.md-typeset .admonition, .md-typeset details {
+  border: 1px solid var(--xdl-border);
+  border-radius: var(--radius-md);
+  background: var(--xdl-card);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.75rem;
+}
+/* The title sits inside the 1px border, so its radius is 1px less than the radius of the box. Material sets
+   the radius under [dir=ltr], which outranks two classes, so these selectors have three. */
+.md-typeset :is(.admonition, details) > :is(.admonition-title, summary) { border-radius: calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px) 0 0; }
+.md-typeset :is(details):not([open]) > :is(.admonition-title, summary) { border-radius: calc(var(--radius-md) - 1px); }
+.md-typeset :is(.note, .info, .abstract) > :is(.admonition-title, summary) { background: rgba(32, 155, 196, 0.1); }
+.md-typeset :is(.note, .info, .abstract) > :is(.admonition-title, summary)::before { background-color: var(--gradle-blue); }
+.md-typeset :is(.tip, .success) > :is(.admonition-title, summary) { background: rgba(77, 201, 192, 0.14); }
+.md-typeset :is(.tip, .success) > :is(.admonition-title, summary)::before { background-color: #2aa89f; }
+.md-typeset :is(.warning, .caution) > :is(.admonition-title, summary) { background: var(--amber-100); }
+.md-typeset :is(.warning, .caution) > :is(.admonition-title, summary)::before { background-color: var(--amber-700); }
+.md-typeset :is(.danger, .failure, .bug) > :is(.admonition-title, summary) { background: var(--red-100); }
+.md-typeset :is(.danger, .failure, .bug) > :is(.admonition-title, summary)::before { background-color: var(--red-700); }
+[data-md-color-scheme="slate"] .md-typeset :is(.warning, .caution) > :is(.admonition-title, summary) { background: rgba(255, 136, 0, 0.14); }
+[data-md-color-scheme="slate"] .md-typeset :is(.danger, .failure, .bug) > :is(.admonition-title, summary) { background: rgba(255, 68, 68, 0.14); }
+
+/* ---------- Tables: 16px-radius tiles ---------- */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--xdl-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.7rem;
+  overflow: hidden;
+}
+.md-typeset table:not([class]) th { background: var(--xdl-band-subtle); color: var(--xdl-heading); }
+/* A comparison table: the two compared columns have the same width. */
+.md-typeset .xdl-compare .md-typeset__table { display: block; }
+.md-typeset .xdl-compare table:not([class]) { display: table; width: 100%; min-width: 30rem; table-layout: fixed; }
+.md-typeset .xdl-compare :is(th, td):first-child { width: 20%; }
+.md-typeset .xdl-compare :is(th, td) code { overflow-wrap: anywhere; }
+
+/* ---------- Buttons: secondary = landing "outline", primary = gradient CTA ---------- */
+.md-typeset .md-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  padding: 0 1.2em;
+  border: 1.5px solid var(--gradle-blue);
+  border-radius: var(--radius-button);
+  background: var(--xdl-card);
+  color: var(--xdl-link);
+  font-size: 16px;
+  font-weight: 700;
+  transition: background var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
+[data-md-color-scheme="slate"] .md-typeset .md-button { color: var(--gradle-teal); background: transparent; }
+.md-typeset .md-button:hover, .md-typeset .md-button:focus {
+  background: rgba(32, 155, 196, 0.08);
+  border-color: var(--accent-hover);
+  color: var(--xdl-link);
+}
+[data-md-color-scheme="slate"] .md-typeset .md-button:hover { color: var(--gradle-teal); }
+[data-md-color-scheme] .md-typeset .md-button--primary,
+[data-md-color-scheme] .md-typeset .md-button--primary:hover,
+[data-md-color-scheme] .md-typeset .md-button--primary:focus {
+  min-height: 48px;
+  border: 0;
+  background: var(--gradle-gradient);
+  color: #fff;
+}
+[data-md-color-scheme] .md-typeset .md-button--primary:hover { filter: brightness(1.06); }
+.md-typeset .md-button:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+/* A download button, for a file to download, such as an editor package or the zip of a sample. */
+.md-typeset .xdl-download::before {
+  content: "";
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  background: currentColor;
+  -webkit-mask: var(--xdl-icon-download) center / contain no-repeat;
+  mask: var(--xdl-icon-download) center / contain no-repeat;
+}
+/* "Download sample" at the start of a section floats right, and only the text wraps around it. */
+.md-typeset .xdl-sample {
+  float: right;
+  margin: 0 0 0.6rem 1rem;
+}
+.md-typeset p:has(> .xdl-sample) ~ :is(.highlight, .grid) { clear: right; }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .xdl-sample { float: none; margin: 0; }
+  .md-typeset p:has(> .xdl-sample) { text-align: right; }
+}
+
+/* ---------- Grid cards: Card component ---------- */
+.md-typeset .grid.cards > ul > li, .md-typeset .grid > .card {
+  border: 1px solid var(--xdl-border);
+  border-radius: var(--radius-md);
+  background: var(--xdl-card);
+  box-shadow: var(--shadow-sm);
+  padding: 1.1rem 1.2rem;
+  transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.md-typeset .grid.cards > ul > li:hover { border-color: var(--xdl-border-hover); box-shadow: var(--shadow-lg); }
+
+/* ---------- Footer: near-black, white Gradle logo, trademark line ---------- */
+.md-footer-meta { background: var(--gradle-dark-2); }
+.md-footer-meta__inner { display: block; }
+.md-copyright.xdl-footer { width: 100%; margin: 0; padding: 1.6rem 0 1rem; color: rgba(255, 255, 255, 0.5); }
+.xdl-footer__row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 1.6rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-on-dark); }
+.xdl-footer__logo img { display: block; height: 26px; width: auto; }
+.xdl-footer__links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; }
+.md-typeset .xdl-footer__links a, .xdl-footer__links a { color: rgba(255, 255, 255, 0.7); font-size: 14px; }
+.xdl-footer__links a:hover { color: #fff; }
+.xdl-footer__legal { margin: 0.8rem 0 0; font-size: 13px; line-height: 1.6; }
+.md-footer-meta .md-social { display: none; }
+
+/* =====================================================================================
+   Landing page (template: home.html). Its look follows the home page of gradle.org: a dark
+   navy hero with a soft radial wash, centred section heads, white and surface-grey bands in
+   turn, a gradient panel with a white card beside its text, and a gradient closing band.
+   landing-pages.md: one 1160px container, 96px section padding, never two dark bands in a
+   row. Sizes are px on purpose: the spec is written in px at a 1440px viewport.
+   ===================================================================================== */
+.md-main__inner:has(.xdl-home) { max-width: none; margin: 0; }
+.xdl-home .md-content__inner { margin: 0; padding: 0; }
+.xdl-home .md-content__inner::before { display: none; }
+.xdl-home .md-typeset { font-size: 16px; line-height: 1.5; }
+.xdl-wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.xdl-band { padding: 96px 0; }
+.xdl-band > .xdl-wrap > h2:first-child { margin-top: 0; }
+.md-typeset .xdl-band h2 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+.xdl-band .headerlink { display: none; }
+.md-typeset .xdl-lead { font-size: 18px; line-height: 1.5; color: var(--xdl-lead); max-width: 680px; margin: 0 0 40px; }
+.md-typeset .xdl-center { text-align: center; }
+.md-typeset .xdl-lead.xdl-center { margin-left: auto; margin-right: auto; }
+.md-typeset .xdl-caption { margin: 24px 0 0; text-align: center; color: var(--xdl-lead); }
+.xdl-band--subtle { background: var(--xdl-band-subtle); }
+.xdl-band--slim { padding: 56px 0; }
+
+/* Hero: dark navy with a radial wash, as gradle.org, in both schemes. White text.
+   The "Get involved" band takes the same navy, so it stands out on the white page and on the
+   near-black one. */
+.xdl-hero, .xdl-band--navy {
+  color: rgba(255, 255, 255, 0.86);
+  background:
+    radial-gradient(700px 420px at 10% 0%, rgba(74, 143, 189, 0.55), transparent 70%),
+    radial-gradient(700px 420px at 90% 10%, rgba(77, 201, 192, 0.22), transparent 70%),
+    #1f2b56;
+}
+.xdl-hero { text-align: center; padding: 88px 0 96px; }
+.md-typeset .xdl-kicker {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--light-blue);
+}
+[data-md-color-scheme] .md-typeset .xdl-hero h1 {
+  max-width: 900px;
+  margin: 12px auto 20px;
+  font-size: clamp(40px, 5vw, 62px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: #fff;
+}
+.xdl-gradient-text {
+  background: linear-gradient(120deg, #4dc9c0 0%, #77def0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* The benefit on the first line, the audience on the second. fit-content keeps the gradient on the text. */
+.md-typeset .xdl-hero h1 .xdl-gradient-text { display: block; width: fit-content; margin: 0 auto; }
+.md-typeset .xdl-hero .xdl-lead { margin: 0 auto 36px; color: rgba(255, 255, 255, 0.82); }
+.md-typeset .xdl-hero__actions p { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 28px; margin: 0; }
+.md-typeset .xdl-hero__actions .md-button { margin: 0; }
+.md-typeset a.xdl-hero__link { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.md-typeset a.xdl-hero__link:hover { color: var(--light-blue); }
+.md-typeset .xdl-hero__meta { margin: 40px auto 0; max-width: 680px; font-size: 14px; color: rgba(255, 255, 255, 0.7); }
+/* The notice under the buttons: the documented Gradle version. */
+.md-typeset .xdl-hero__meta p { margin: 0; }
+.md-typeset .xdl-hero__meta code { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.md-typeset .xdl-hero__meta a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.md-typeset .xdl-hero__meta a:hover, .md-typeset .xdl-hero__meta a:hover code { color: var(--light-blue); }
+.md-typeset .xdl-hero__meta a code { color: #fff; }
+/* The pictures of the greeting build: rows of code blocks, side by side where the picture is wide
+   enough (the home page, "The starter build" of "How XDL works in Gradle"). The rows follow the width of
+   the picture, not of the window, since the column of a page is narrower than the home page.
+   - row--shape: the schema and the plugin descriptor, each at the width of its longest line plus
+     an equal share of the rest of the row;
+   - row--full: one block, such as the reaction, whose lines are too long to share a row;
+   - row--build: two equal columns, such as a file beside a stack of a file and the terminal. */
+.md-typeset .xdl-picture { margin-top: 8px; container-type: inline-size; }
+.md-typeset .xdl-picture__row { display: grid; gap: 16px; align-items: stretch; }
+.md-typeset .xdl-picture__row--shape { grid-template-columns: auto auto; }
+.md-typeset .xdl-picture code { font-size: 0.78em; }
+.md-typeset .xdl-picture__row--build { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* A shape row whose code is wider than half the content: two equal columns, which scroll. */
+.md-typeset .xdl-picture__row--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.md-typeset .xdl-picture__row--full { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+.md-typeset .xdl-picture__stack { display: flex; flex-direction: column; gap: 16px; }
+.md-typeset .xdl-picture .highlight { margin: 0; }
+.md-typeset .xdl-picture__row > .highlight { display: flex; flex-direction: column; }
+.md-typeset .xdl-picture__row > .highlight > pre { flex: 1; display: flex; flex-direction: column; margin: 0; }
+.md-typeset .xdl-picture__row > .highlight > pre > code { flex: 1; align-content: start; }
+.md-typeset .xdl-picture__stack > .highlight > pre { margin: 0; }
+/* The last block of a stack, the terminal, grows so that the stack ends with the block beside it. */
+.md-typeset .xdl-picture__stack > .highlight:last-child { flex: 1; display: flex; flex-direction: column; }
+.md-typeset .xdl-picture__stack > .highlight:last-child > pre { flex: 1; display: flex; flex-direction: column; }
+.md-typeset .xdl-picture__stack > .highlight:last-child > pre > code { flex: 1; align-content: start; }
+/* The starter build on the home page, as a story: one row for each step of a run, with the
+   numbered title and the text on the left, at the height of the top of the code on the right. In a narrow picture, the
+   text comes first, then the code. */
+.md-typeset .xdl-story { counter-reset: story; }
+.md-typeset .xdl-story__step { counter-increment: story; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 40px; align-items: start; margin-top: 40px; }
+.md-typeset .xdl-story__step:first-child { margin-top: 0; }
+.md-typeset .xdl-story .highlight { margin: 0; }
+/* A code block of a row is a grid item, so the margin of its <pre> stays inside it, under the shadow. */
+.md-typeset .xdl-story .highlight > pre { margin: 0; }
+.md-typeset .xdl-story__text h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font-size: 22px; line-height: 1.25; color: var(--xdl-heading); }
+.md-typeset .xdl-story__text h3::before {
+  content: counter(story);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gradle-gradient);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 900;
+}
+.md-typeset .xdl-story__text p { margin: 0 0 8px; }
+@container (max-width: 700px) {
+  .md-typeset .xdl-story__step { grid-template-columns: minmax(0, 1fr); }
+}
+/* Under 700px, the descriptor's longest line no longer fits beside the schema: one column. */
+@container (max-width: 700px) {
+  .md-typeset .xdl-picture__row--shape, .md-typeset .xdl-picture__row--build { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The performance page (docs/gradle/performance.md). hooks/performance.py writes the chart from
+   snippets/performance.json. An emphasis chart: XDL in the accent color, the two script DSLs in
+   grays. The three colors pass the separation checks of the data visualization guidelines on the
+   light and the dark surface; the light gray is under 3:1, so the table view carries every value.
+   A bar is 14px, square at the baseline with a 4px rounded end, and a 2px gap separates the bars
+   of a scenario. Each bar's value sits after its end, in the space that --perf-label keeps free,
+   and shows again on hover and on keyboard focus. */
+.md-typeset .xdl-perf {
+  --perf-kotlin: #4f555d;
+  --perf-groovy: #aeb3ba;
+  --perf-xdl: #1590d0;
+  --perf-grid: var(--neutral-200);
+  --perf-label: 84px;
+  /* Material gives a figure the width of its content, centered; the chart takes the column. */
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 1.5em 0;
+  text-align: left;
+}
+[data-md-color-scheme="slate"] .md-typeset .xdl-perf {
+  --perf-kotlin: #b9bec5;
+  --perf-groovy: #5f656d;
+  --perf-xdl: #2299cf;
+  --perf-grid: #34373c;
+}
+.xdl-perf--kotlin { background: var(--perf-kotlin); }
+.xdl-perf--groovy { background: var(--perf-groovy); }
+.xdl-perf--xdl { background: var(--perf-xdl); }
+[dir] .md-typeset ul.xdl-perf__legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 16px; padding: 0; list-style: none; font-size: 0.75rem; }
+[dir] .md-typeset ul.xdl-perf__legend li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.md-typeset .xdl-perf__key { width: 14px; height: 14px; border-radius: 0 4px 4px 0; }
+.md-typeset .xdl-perf__group { margin: 0 0 18px; }
+.md-typeset .xdl-perf__label { margin: 0 0 6px; font-size: 0.75rem; line-height: 1.4; }
+.md-typeset .xdl-perf__label span { color: var(--md-default-fg-color--light); }
+.md-typeset .xdl-perf__row { position: relative; height: 14px; margin: 0 0 2px; }
+/* The gridlines, one per tick of the axis, behind the bars of each row. */
+.md-typeset .xdl-perf__row::before {
+  content: "";
+  position: absolute;
+  inset: -1px var(--perf-label) -1px 0;
+  border-right: 1px solid var(--perf-grid);
+  background: linear-gradient(to right, var(--perf-grid) 1px, transparent 1px) 0 0 / calc(100% / var(--ticks)) 100% repeat-x;
+}
+.md-typeset .xdl-perf__bar {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: calc((100% - var(--perf-label)) * var(--f));
+  min-width: 2px;
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+  cursor: default;
+}
+.md-typeset .xdl-perf__bar:hover, .md-typeset .xdl-perf__bar:focus-visible { filter: brightness(1.15); }
+.md-typeset .xdl-perf__bar:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
+.md-typeset .xdl-perf__bar::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  z-index: 2;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--md-default-fg-color);
+  color: var(--md-default-bg-color);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.md-typeset .xdl-perf__bar:hover::after, .md-typeset .xdl-perf__bar:focus-visible::after { opacity: 1; }
+.md-typeset .xdl-perf__value {
+  position: absolute;
+  top: 50%;
+  left: calc((100% - var(--perf-label)) * var(--f) + 6px);
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-default-fg-color--light);
+  white-space: nowrap;
+}
+.md-typeset .xdl-perf__axis { position: relative; height: 1.5em; margin-right: var(--perf-label); font-size: 0.7rem; font-variant-numeric: tabular-nums; color: var(--md-default-fg-color--light); }
+.md-typeset .xdl-perf__axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.md-typeset .xdl-perf__axis span:first-child { transform: none; }
+.md-typeset .xdl-perf__table summary { font-size: 0.75rem; cursor: pointer; }
+/* The table of a chart takes the full width. The languages have columns of the same width, with their names and times
+   on one line, and the scenarios take the rest. In a narrow window, the scenarios wrap, and a phone gets less padding,
+   before the table scrolls. */
+.md-typeset .xdl-perf__table .md-typeset__table { display: block; }
+.md-typeset .xdl-perf__table table:not([class]) { display: table; width: 100%; }
+.md-typeset .xdl-perf__table table:not([class]) th { min-width: 0; }
+.md-typeset .xdl-perf__table :is(th, td):not(:first-child) { white-space: nowrap; }
+.md-typeset .xdl-perf__table th:first-child:nth-last-child(4) ~ th { width: 22%; }
+.md-typeset .xdl-perf__table th:first-child:nth-last-child(3) ~ th { width: 33%; }
+@media screen and (max-width: 30em) {
+  .md-typeset .xdl-perf__table table:not([class]) :is(th, td) { padding-left: 0.5em; padding-right: 0.5em; }
+}
+/* The headline multiples above the chart: two columns, as a column is at least half the grid, and one column when
+   two of 260px do not fit. */
+.md-typeset .xdl-perf-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(260px, calc((100% - 16px) / 2))), 1fr)); gap: 16px; margin: 1.5em 0; }
+.md-typeset .xdl-perf-tiles p { margin: 0; padding: 16px 20px; border: 1px solid var(--md-default-fg-color--lightest); border-radius: var(--radius-md); font-size: 0.8rem; line-height: 1.4; }
+.md-typeset .xdl-perf-tiles strong { display: block; margin-bottom: 4px; font-size: 2.2rem; font-weight: 700; line-height: 1.1; color: var(--text-heading); }
+[data-md-color-scheme="slate"] .md-typeset .xdl-perf-tiles strong { color: #fff; }
+
+
+/* "What makes a great build language?": the quote of About Gradle, then the four value pillars. */
+.md-typeset .xdl-quote { max-width: 760px; margin: 8px auto 32px; text-align: center; }
+.md-typeset .xdl-quote blockquote { margin: 0; padding: 0; border: 0; color: var(--xdl-heading); }
+.md-typeset .xdl-quote blockquote p { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+.md-typeset .xdl-quote blockquote p::before { content: "\201C"; }
+.md-typeset .xdl-quote blockquote p::after { content: "\201D"; }
+.md-typeset .xdl-quote figcaption { margin-top: 12px; font-size: 15px; font-style: normal; color: var(--xdl-lead); }
+.md-typeset .xdl-pillars ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 1220px) { .md-typeset .xdl-pillars ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .md-typeset .xdl-pillars ul { grid-template-columns: minmax(0, 1fr); } }
+.md-typeset .xdl-pillars li { margin: 0; padding-top: 16px; background: var(--gradle-gradient) top left / 48px 4px no-repeat; color: var(--xdl-lead); }
+.md-typeset .xdl-pillars strong { display: block; margin-bottom: 6px; font-size: 20px; color: var(--xdl-heading); }
+
+/* "Four audiences" and "Why XDL": four cards, one row on a wide screen, two rows of two below,
+   never a card alone in a row, with their links at the bottom. */
+.md-typeset .grid.cards:is(.xdl-why, .xdl-audiences) { grid-gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1220px) { .md-typeset .grid.cards:is(.xdl-why, .xdl-audiences) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .md-typeset .grid.cards:is(.xdl-why, .xdl-audiences) { grid-template-columns: minmax(0, 1fr); } }
+.md-typeset :is(.xdl-why, .xdl-audiences).grid.cards > ul > li {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px 28px;
+  color: var(--md-typeset-color);
+}
+/* Why XDL: white cards on the gradient band, with a navy accent on top. */
+.md-typeset .xdl-why.grid.cards > ul > li {
+  border-top: 0;
+  background: linear-gradient(#212b54, #212b54) top / 100% 4px no-repeat, var(--xdl-card);
+}
+.md-typeset :is(.xdl-why, .xdl-audiences) h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.25; color: var(--xdl-heading); }
+.md-typeset :is(.xdl-why, .xdl-audiences) p { margin: 0 0 16px; }
+.md-typeset :is(.xdl-why, .xdl-audiences) p:last-child { margin: auto 0 0; font-weight: 700; }
+.md-typeset :is(.xdl-why, .xdl-audiences) p:last-child a { display: block; }
+.md-typeset :is(.xdl-why, .xdl-audiences) p:last-child a + a { margin-top: 6px; }
+/* The pillar of a card, and the performance figures. */
+.md-typeset .xdl-why p:has(> .xdl-why__pillar) { margin: 0 0 6px; }
+.md-typeset .xdl-why__pillar { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--xdl-link); }
+[data-md-color-scheme="slate"] .md-typeset .xdl-why__pillar { color: var(--gradle-teal); }
+.md-typeset .xdl-why p:has(> .xdl-stat) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.md-typeset .xdl-stat { font-size: 14px; line-height: 1.35; color: var(--xdl-lead); }
+.md-typeset .xdl-stat strong { display: block; font-size: 32px; font-weight: 700; line-height: 1.1; color: var(--xdl-heading); }
+
+/* Start: three numbered steps, with the link of each step at the bottom of its card. */
+.md-typeset .xdl-steps ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.md-typeset .xdl-steps ol > li {
+  counter-increment: step;
+  margin: 0;
+  padding: 28px;
+  border: 1px solid var(--xdl-border);
+  border-radius: var(--radius-lg);
+  background: var(--xdl-card);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.md-typeset .xdl-steps ol > li:hover { border-color: var(--xdl-border-hover); box-shadow: var(--shadow-lg); }
+.md-typeset .xdl-steps ol > li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--gradle-gradient);
+  color: #fff;
+  font-weight: 900;
+  font-size: 18px;
+}
+.md-typeset .xdl-steps ol > li > p { margin: 0 0 8px; }
+.md-typeset .xdl-steps ol > li > p:last-child { margin: auto 0 0; font-weight: 700; }
+.md-typeset .xdl-steps strong { display: block; color: var(--xdl-heading); font-size: 20px; letter-spacing: -0.01em; margin-bottom: 6px; }
+
+/* Status: a gradient panel, as gradle.org's teams panels, with a white card beside its text. */
+.md-typeset .xdl-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: 48px;
+  border-radius: var(--radius-xl);
+  /* White text stays at 4.6:1 or more: Gradle Blue itself is only 3.2:1 with white. */
+  background: linear-gradient(120deg, #0e4a66 0%, #1d6f9c 60%, #1a7f86 100%);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+}
+.md-typeset .xdl-panel h2 { color: #fff; }
+.md-typeset .xdl-panel p { margin: 0 0 16px; }
+.md-typeset .xdl-panel a:not(.md-button) { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+[data-md-color-scheme] .md-typeset .xdl-panel .md-button { margin-top: 8px; border-color: #fff; color: #fff; background: transparent; }
+[data-md-color-scheme] .md-typeset .xdl-panel .md-button:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+/* "Project status" and "Roadmap" side by side, with a gap, and on two lines where they do not fit. */
+.md-typeset .xdl-panel p:has(> .md-button) { display: flex; flex-wrap: wrap; gap: 8px; }
+.md-typeset .xdl-panel__pill {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--red-700);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.md-typeset .xdl-panel__card { padding: 8px; border-radius: var(--radius-lg); background: var(--xdl-card); color: var(--md-typeset-color); box-shadow: var(--shadow-md); }
+.md-typeset .xdl-panel__card table:not([class]) { display: table; width: 100%; margin: 0; border: 0; box-shadow: none; font-size: 15px; }
+/* Material wraps a table in a scroll box with negative side margins, and in an inline block with
+   side padding. In the card, both would push the table off centre. */
+.md-typeset .xdl-panel__card .md-typeset__scrollwrap { margin: 0; overflow-x: auto; }
+.md-typeset .xdl-panel__card .md-typeset__table { display: block; margin: 0; padding: 0; }
+.md-typeset .xdl-tag { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.md-typeset .xdl-tag + .xdl-tag { margin-left: 1px; }
+.md-typeset .xdl-tag--wait { background: var(--amber-100); color: #7a4100; }
+.md-typeset .xdl-tag--ok { background: rgba(77, 201, 192, 0.2); color: #00655f; }
+[data-md-color-scheme="slate"] .md-typeset .xdl-tag--wait { background: rgba(255, 136, 0, 0.18); color: #ffc27a; }
+[data-md-color-scheme="slate"] .md-typeset .xdl-tag--ok { background: rgba(77, 201, 192, 0.18); color: var(--gradle-teal); }
+
+/* Documentation: three cards, one for each part of the nav. Each part takes the hue of a code tag:
+   Gradle the blue of "Config", Language the teal of "Schema", Tools the violet of "Reaction",
+   in shades that hold a white glyph. A link row highlights on hover, and its arrow moves. */
+.md-typeset .grid.cards.xdl-docs { grid-gap: 24px; margin-top: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.md-typeset .xdl-docs.grid.cards > ul > li { --xdl-area: #1d8ab3; padding: 28px; border-top: 4px solid var(--xdl-area); }
+.md-typeset .xdl-docs.grid.cards > ul > li:nth-child(2) { --xdl-area: #179e94; }
+.md-typeset .xdl-docs.grid.cards > ul > li:nth-child(3) { --xdl-area: #7c5cd6; }
+.md-typeset .xdl-docs.grid.cards > ul > li:hover { border-color: var(--xdl-border); border-top-color: var(--xdl-area); box-shadow: var(--shadow-sm); }
+.md-typeset .xdl-docs__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--xdl-area); color: #fff; }
+.md-typeset .xdl-docs__icon svg { width: 26px; height: 26px; }
+.md-typeset .xdl-docs.grid.cards > ul > li > p { margin: 0 0 16px; color: var(--xdl-lead); }
+.md-typeset .xdl-docs h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; color: var(--xdl-heading); }
+.md-typeset .xdl-docs.grid.cards > ul > li > ul { margin: 0 -12px; padding: 0; list-style: none; }
+.md-typeset .xdl-docs.grid.cards > ul > li > ul > li {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  transition: background var(--dur-base) var(--ease-out);
+}
+.md-typeset .xdl-docs.grid.cards > ul > li > ul > li:hover { background: var(--xdl-band-subtle); }
+.md-typeset .xdl-docs li li > a { display: block; font-size: 17px; font-weight: 700; }
+.md-typeset .xdl-docs li li > a::after { content: "→"; display: inline-block; margin-left: 6px; transition: transform var(--dur-base) var(--ease-out); }
+.md-typeset .xdl-docs li li:hover > a::after { transform: translateX(4px); }
+.md-typeset .xdl-docs li li > span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.4; color: var(--xdl-lead); }
+
+/* Get involved: the navy band, with translucent tiles, as gradle.org's tiles on dark panels. */
+.md-typeset .xdl-band--navy h2 { color: #fff; }
+.md-typeset .xdl-band--navy .xdl-lead { color: rgba(255, 255, 255, 0.82); }
+.md-typeset .grid.cards.xdl-tiles { grid-gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.md-typeset .xdl-tiles.grid.cards > ul > li {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+.md-typeset .xdl-tiles.grid.cards > ul > li:hover { border-color: rgba(255, 255, 255, 0.32); box-shadow: none; }
+.md-typeset .xdl-tiles h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.25; color: #fff; }
+.md-typeset .xdl-tiles p { margin: 0 0 16px; color: rgba(255, 255, 255, 0.82); }
+.md-typeset .xdl-tiles p:last-child { margin: auto 0 0; font-weight: 700; }
+.md-typeset .xdl-tiles a { color: var(--light-blue); }
+.md-typeset .xdl-tiles a:hover { color: #fff; }
+.md-typeset .xdl-tiles :not(pre) > code { background: rgba(255, 255, 255, 0.1); color: #fff; }
+/* A link in the text of a tile, such as the Slack channel: underlined, and its code in the link color. */
+.md-typeset .xdl-tiles p:not(:last-child) a { text-decoration: underline; text-underline-offset: 3px; }
+.md-typeset .xdl-tiles a code { color: var(--light-blue); }
+.md-typeset .xdl-tiles a:hover code { color: #fff; }
+
+/* A slim card, for a short note with one link. */
+.md-typeset .xdl-note-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding: 32px 40px;
+  border: 1px solid var(--xdl-border);
+  border-radius: var(--radius-lg);
+  background: var(--xdl-card);
+}
+.md-typeset .xdl-note-card h2 { font-size: 24px; margin: 0 0 8px; }
+.md-typeset .xdl-note-card p { margin: 0; }
+.md-typeset .xdl-note-card > div { flex: 1 1 420px; }
+.md-typeset .xdl-note-card .md-button { margin: 0; }
+
+/* Gradient bands: "Why XDL?", and the closing call to action, with its text on the left and its
+   button on the right. White text. */
+.xdl-band--gradient { background: var(--gradle-gradient); color: #fff; }
+.md-typeset .xdl-band--gradient h2 { color: #fff; }
+.md-typeset .xdl-band--gradient .xdl-lead { color: #fff; }
+.xdl-band--cta { padding: 72px 0; }
+.md-typeset .xdl-band--cta .xdl-lead { margin: 0; }
+.md-typeset .xdl-split { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+.md-typeset .xdl-split > div { flex: 1 1 520px; }
+.md-typeset .xdl-split > p { margin: 0; }
+[data-md-color-scheme] .md-typeset .xdl-band--gradient .md-button {
+  min-height: 52px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: #212b54;
+  font-size: 17px;
+  transition: background var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+[data-md-color-scheme] .md-typeset .xdl-band--gradient .md-button:hover { background: #eef1f7; color: #212b54; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(33, 43, 84, 0.22); }
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .highlight span.filename { transition: none; }
+  .md-typeset .grid.cards > ul > li, .md-typeset .md-button, .md-typeset .xdl-docs li li, .md-typeset .xdl-docs li li > a::after { transition: none; }
+  .md-typeset .xdl-docs li li:hover > a::after { transform: none; }
+  .md-typeset .xdl-band--gradient .md-button:hover { transform: none; }
+}
+@media (max-width: 900px) {
+  .md-typeset .xdl-panel { grid-template-columns: minmax(0, 1fr); }
+  .md-typeset .xdl-panel { padding: 32px 24px; }
+}
+@media (max-width: 600px) {
+  .xdl-band { padding: 64px 0; }
+  .xdl-band--slim { padding: 40px 0; }
+  .md-typeset .xdl-band h2 { font-size: 28px; }
+  .md-typeset .xdl-note-card { padding: 24px; }
+  .md-typeset .xdl-panel { padding: 28px 16px; gap: 28px; }
+  .md-typeset .xdl-panel__card { padding: 0; }
+  .md-typeset .xdl-panel__card table:not([class]) { font-size: 14px; }
+  .md-typeset .xdl-panel__card table:not([class]) { font-size: 13px; }
+  .md-typeset .xdl-panel__card table:not([class]) :is(th, td) { min-width: 0; padding: 8px 6px; }
+  .md-typeset .xdl-tag { white-space: normal; }
+}
+
+/* ---------- Experimental ribbon (DERIVED) ---------- */
+/* A red band across the top right corner of every page (overrides/main.html). Clicks go
+   through the band to the page. White on --red-700 is 5.9:1.
+   On a phone or a tablet, the band is smaller, and hangs below the header bar: in the
+   header, it would cut the site title to half its length. On a wider screen, the band is
+   in the header, which keeps its right end free for it, so the band covers no control. */
+:root {
+  --xdl-ribbon-top: calc(2.4rem + 1px);  /* the header bar and its bottom border */
+  --xdl-ribbon-box: 80px;      /* the square that clips the band */
+  --xdl-ribbon-inset: 32px;    /* from the corner to the middle of the band, on each axis */
+  --xdl-ribbon-font: 8.5px;
+  --xdl-ribbon-pad: 4px;       /* above and below the text */
+}
+@media screen and (min-width: 60em) {
+  :root {
+    --xdl-ribbon-top: 0px;
+    --xdl-ribbon-box: 140px;
+    --xdl-ribbon-inset: 48px;
+    --xdl-ribbon-font: 12px;
+    --xdl-ribbon-pad: 6px;
+    --xdl-ribbon-clear: 120px; /* the right end of the header that the band crosses */
+  }
+  .md-header__inner { padding-right: var(--xdl-ribbon-clear); }
+}
+.xdl-ribbon {
+  position: fixed;
+  top: var(--xdl-ribbon-top);
+  right: 0;
+  z-index: 5;
+  width: var(--xdl-ribbon-box);
+  height: var(--xdl-ribbon-box);
+  overflow: hidden;
+  pointer-events: none;
+}
+.xdl-ribbon span {
+  position: absolute;
+  top: var(--xdl-ribbon-inset);
+  right: var(--xdl-ribbon-inset);
+  width: calc(var(--xdl-ribbon-box) * 2);
+  padding: var(--xdl-ribbon-pad) 0;
+  transform: translate(50%, -50%) rotate(45deg);
+  background: var(--red-700);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  font-family: var(--md-text-font-family);
+  font-size: var(--xdl-ribbon-font);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+@media screen and (max-width: 59.984375em) {
+  /* On a phone or a tablet, the open search covers the page. */
+  [data-md-toggle="search"]:checked ~ .xdl-ribbon { display: none; }
+  /* The band hangs below the header. It is sticky right after the header, not fixed: when a
+     banner above the header pushes the header down, the band follows it, then stays under it
+     once the header sticks. It takes no room in the flow. */
+  .xdl-ribbon {
+    position: sticky;
+    right: auto;
+    margin-left: auto;
+    margin-bottom: calc(-1 * var(--xdl-ribbon-box));
+  }
+}
+@media print {
+  .xdl-ribbon { display: none; }
+}
+
+/* ---------- The word "experimental" (DERIVED) ---------- */
+/* Where a page states the status of XDL (resources/status.md, resources/feedback.md), the
+   word is bold, in the red of the ribbon. --red-700 is 5.9:1 on the light page, but 2.9:1 on
+   the dark one, so the dark scheme uses a lighter red, 6.1:1 on #1b1d20. */
+[data-md-color-scheme="default"] { --xdl-experimental: var(--red-700); }
+[data-md-color-scheme="slate"] { --xdl-experimental: #ff6b6b; }
+.md-typeset .xdl-experimental,
+.md-typeset a.xdl-experimental,
+.md-typeset a.xdl-experimental:is(:hover, :focus) {
+  color: var(--xdl-experimental);
+  font-weight: 700;
+}
+.md-typeset a.xdl-experimental:is(:hover, :focus) { text-decoration: underline; }
+
+/* ---------- Diagrams (gradle/index.md) ----------
+   Inline SVG, so that the colors follow the scheme. The plugin side is teal and the build
+   files are blue, as the "Schema" and "Config" badges of the code blocks.
+   The figure takes the width of the column: Material gives a figure the width of its content,
+   which left the diagram at its minimum. The diagram fills the column between 680px, the width
+   of its viewBox, where its text has its own size, and 960px, which keeps it from growing too
+   big on a wide screen. In a narrower column, the figure scrolls sideways. */
+.md-typeset .xdl-figure { display: block; width: 100%; max-width: none; margin: 1.5em 0; overflow-x: auto; }
+.md-typeset .xdl-diagram { display: block; width: 100%; min-width: 680px; max-width: 960px; height: auto; margin: 0 auto; }
+.xdl-diagram text { font-family: var(--md-text-font-family); }
+.xdl-diagram .t { font-size: 14px; font-weight: 700; fill: var(--xdl-heading); }
+.xdl-diagram .s { font-size: 12px; fill: var(--md-default-fg-color--light); }
+.xdl-diagram .group { fill: none; stroke: var(--md-default-fg-color--lighter); stroke-width: 1; stroke-dasharray: 4 4; }
+.xdl-diagram .node { stroke-width: 1; }
+.xdl-diagram .plugin { fill: rgba(77, 201, 192, 0.14); stroke: var(--gradle-teal); }
+.xdl-diagram .build { fill: rgba(32, 155, 196, 0.12); stroke: var(--gradle-blue); }
+.xdl-diagram .neutral { fill: var(--xdl-band-subtle); stroke: var(--md-default-fg-color--lighter); }
+.xdl-diagram .arrow { stroke: var(--md-default-fg-color--light); stroke-width: 1.5; fill: none; }
+.xdl-diagram .head { stroke: var(--md-default-fg-color--light); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }

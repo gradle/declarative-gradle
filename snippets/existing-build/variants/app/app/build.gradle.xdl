@@ -1,0 +1,9 @@
+greetingApp {
+  mainClass "com.example.app.Main"
+  recipient "world"
+  dependencies {
+    implementation [
+      { project ":lib" },
+    ]
+  }
+}

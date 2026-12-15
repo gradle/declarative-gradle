@@ -1,0 +1,7 @@
+/// A Java library.
+root JavaLibrary {
+  javaLib {
+    /// The Java version of the library.
+    version: Int
+  }
+}

@@ -1,0 +1,18 @@
+package local.language
+
+import local.common
+
+root LanguageExamples with NodeRuntime {
+  languageExamples {
+    /// The project that builds the playground bundle, such as `:automation:snippets`. It shares the bundle through a variant.
+    bundleProject: String
+    /// The folder of the examples, from the root of the repository, with a folder for each page and one for each example.
+    sources: String
+    /// The folder that `updateSnippets` writes, from the root of the repository.
+    output: String
+    /// The folder of the language pages, from the root of the repository.
+    pages: String
+    /// The repositories of the XDL libraries. The node-gradle plugin adds a repository to the project, so the project ignores those of the settings file.
+    repositories: [String]
+  }
+}

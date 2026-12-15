@@ -1,0 +1,5 @@
+catalog (root Catalog)
+  versions: [String: String] (composed)
+    "groovy": "4.0" (config.xdl, playground)
+    "junit": "5.11" (config; overrides config.xdl, playground)
+    "kotlin": "2.2" (config)

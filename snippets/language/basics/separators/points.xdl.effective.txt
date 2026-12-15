@@ -1,0 +1,11 @@
+polygon (root Polygon)
+  points: [Point] (config)
+    [0]: Point
+      x: Int = 1 (config)
+      y: Int = 2 (config)
+    [1]: Point
+      x: Int = 3 (config)
+      y: Int = 4 (config)
+    [2]: Point
+      x: Int = 5 (config)
+      y: Int = 6 (config)

@@ -1,0 +1,9 @@
+trait Foo {
+  x: Int
+}
+
+root T {
+  t {
+    foo: Foo
+  }
+}

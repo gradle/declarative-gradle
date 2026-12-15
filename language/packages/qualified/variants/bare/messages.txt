@@ -1,0 +1,3 @@
+roots 'org.acme.jvm.AcmeJavaLibrary' (at acme-jvm.xdls:4:3) and 'org.gradle.jvm.dsl.JavaLibrary' (at jvm.xdls:4:3) both declare block name 'javaLib'; a top-level body must write it qualified, as 'org.acme.jvm.javaLib' or 'org.gradle.jvm.dsl.javaLib'
+roots 'org.acme.jvm.AcmeJavaLibrary' (at acme-jvm.xdls:4:3) and 'org.gradle.jvm.dsl.JavaLibrary' (at jvm.xdls:4:3) both declare block name 'javaLib'; a top-level body must write it qualified, as 'org.acme.jvm.javaLib' or 'org.gradle.jvm.dsl.javaLib'
+ambiguous block name 'javaLib': 'org.acme.jvm.AcmeJavaLibrary' (at acme-jvm.xdls:4:3) and 'org.gradle.jvm.dsl.JavaLibrary' (at jvm.xdls:4:3) both declare this block name; qualify it as 'org.acme.jvm.javaLib' or 'org.gradle.jvm.dsl.javaLib'

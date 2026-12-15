@@ -1,0 +1,4 @@
+javaApp {
+  mainClassName "my.App"
+  javaVersion 17
+}

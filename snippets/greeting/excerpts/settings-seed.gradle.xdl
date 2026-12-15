@@ -1,0 +1,8 @@
+settings {
+  defaults [
+    greetingApp {
+      greeting "Hi"
+      tags ["demo"]
+    },
+  ]
+}

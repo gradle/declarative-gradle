@@ -1,0 +1,8 @@
+trait HasArtifacts
+
+extension Dependencies with HasArtifacts for JavaComponent {
+  dependencies {
+    api: [DependencyNotation]?
+    implementation: [DependencyNotation]?
+  }
+}

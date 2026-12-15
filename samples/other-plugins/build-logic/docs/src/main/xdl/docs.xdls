@@ -1,0 +1,18 @@
+package com.example.docs
+
+import com.example.greeting
+import com.example.greeting.common
+
+/// The project-level root of a documentation site.
+root DocsSite with Documented {
+  docsSite {
+    title: String
+  }
+}
+
+/// A mention of the greeting of a [GreetingApp] in the documentation.
+extension Mention for GreetingApp {
+  mention {
+    page: String
+  }
+}

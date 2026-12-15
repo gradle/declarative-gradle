@@ -1,0 +1,23 @@
+trait Jvmable {
+  placeholder: Bool?
+}
+
+record Resources {
+  cpu: Int = 1
+  memory: Int = 512
+}
+
+root Service with Jvmable {
+  service {
+    name: String
+    resources: Resources
+    defaults: [default]?
+  }
+}
+
+extension jvm for Jvmable {
+  jvm {
+    args: [String]?
+    toolchain: Int = 17
+  }
+}

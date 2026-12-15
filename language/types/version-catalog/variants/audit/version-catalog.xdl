@@ -1,0 +1,14 @@
+versionCatalog {
+  libraries [
+    acme1: "com.acme:lib:1.0",
+    groovy-core: {
+      group "org.codehaus.groovy"
+      name "groovy"
+      version { ref "groovy" }
+      sbom {
+        license "Apache-2.0"
+        sourceUrl "https://github.com/apache/groovy"
+      }
+    },
+  ]
+}

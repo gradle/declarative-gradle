@@ -1,0 +1,5 @@
+server (root Server)
+  port: Port = 8080 (config)
+  name: NonEmpty = "api" (config)
+  level: LogLevel = :debug (config)
+  version: SemVer = "1.2.3" (config)

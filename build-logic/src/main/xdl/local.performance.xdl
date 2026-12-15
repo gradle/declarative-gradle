@@ -1,0 +1,5 @@
+plugin {
+  displayName "Performance report"
+  description "Writes and checks the copy of the performance report of gradle/xdl, from which the site takes its performance numbers."
+  reactions [:local.performance.PerformanceReaction]
+}

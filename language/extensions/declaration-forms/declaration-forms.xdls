@@ -1,0 +1,19 @@
+trait Named {
+  name: String
+}
+
+root Project with Named {
+  project {
+    modules: [Module]
+  }
+}
+
+record Module with Named {
+  path: String
+}
+
+extension Docs with Named for Project {
+  docs {
+    format: String = "html"
+  }
+}

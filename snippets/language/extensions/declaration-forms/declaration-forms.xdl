@@ -1,0 +1,9 @@
+project {
+  name "shop"
+  modules [
+    { name "api" path "api" },
+  ]
+  docs {
+    name "Shop manual"
+  }
+}

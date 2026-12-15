@@ -1,0 +1,32 @@
+menu (root PizzaMenu)
+  dailySpecial: Pizza (config)
+    name: String = "The Meathead Manifesto" (config)
+    tags: [Symbol] (config)
+      :meat_lover
+      :heavy
+      :hearty
+  regulars: [Pizza] (config)
+    [0]: Pizza
+      name: String = "Tiki Terror" (config)
+      tags: [Symbol] (config)
+        :tropical
+        :pineapple
+        :sweet
+    [1]: Pizza
+      name: String = "Midnight Truffle Hunt" (config)
+      tags: [Symbol] (config)
+        :earthy
+        :gourmet
+        :mushroom
+    [2]: Pizza
+      name: String = "Breakfast Club" (config)
+      tags: [Symbol] (config)
+        :breakfast
+        :egg
+        :savory
+    [3]: Pizza
+      name: String = "The Cheesy Cosmos" (config)
+      tags: [Symbol] (config)
+        :cheese_lover
+        :comfort
+        :classic

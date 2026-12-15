@@ -1,0 +1,4 @@
+server {
+  listen 8080
+  tags [:web, :http]
+}

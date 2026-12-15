@@ -1,0 +1,22 @@
+package com.example.greeting
+
+/// Where the plugin reads a value.
+type Source = Symbol where it in [:env]
+
+/// A greeting word, or where the plugin reads it.
+type GreetingWord = String | Source
+
+/// The project-level root of the greeting plugin.
+root GreetingApp {
+  greetingApp {
+    /// Who to greet.
+    recipient: String
+    /// The greeting word. With `:env`, the
+    /// default, the plugin reads the Gradle
+    /// property `greeting.word`, else the system
+    /// property `greeting.word`, else the
+    /// environment variable `GREETING_WORD`. A
+    /// string is the word itself.
+    greeting: GreetingWord = :env
+  }
+}

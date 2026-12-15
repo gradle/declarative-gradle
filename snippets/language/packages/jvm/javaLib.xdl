@@ -1,0 +1,9 @@
+javaLib {
+  javaVersion 9
+  dependencies {
+    implementation [
+      "com.acme:core:1.0",
+      :projects.core,
+    ]
+  }
+}

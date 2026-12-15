@@ -1,0 +1,2 @@
+ambiguous record value matches branches [This, That]; clarify with 'BranchName { ... }'
+'Other' is not a valid branch of union [This, That]

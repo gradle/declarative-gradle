@@ -1,0 +1,3 @@
+org.gradle.jvm.dsl.javaLib {
+  javaVersion 9
+}

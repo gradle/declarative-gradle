@@ -1,0 +1,15 @@
+record This {
+  this: Symbol
+}
+
+record That {
+  that: String
+}
+
+type What = This | That
+
+root StructuralInference {
+  structural {
+    what: [What]
+  }
+}

@@ -1,0 +1,2 @@
+javaLib (root JavaLibrary)
+  javaVersion: Int = 9 (config)

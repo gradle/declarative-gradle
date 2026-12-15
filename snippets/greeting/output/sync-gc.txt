@@ -1,0 +1,1 @@
+gc (dry run): would remove 1 file — 1 manifest, 0 universes, 0 members; keeping 2 generations

@@ -1,0 +1,7 @@
+greeting-demo/
+├── app/
+│   └── build.gradle.xdl   # configures greetingApp directly
+├── build-logic/           # included build that provides com.example.greeting
+├── greeter/
+│   └── build.gradle.xdl   # invokes the friendlyGreeting preset
+└── settings.gradle.xdl    # one settings script for the whole build

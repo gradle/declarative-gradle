@@ -1,0 +1,10 @@
+workspace {
+  // ambient defaults rules
+  defaults [
+    library { javaVersion 17 },
+  ]
+  // presets, by name
+  presets [
+    java17Lib: library { javaVersion 17 publishJavadoc true },
+  ]
+}

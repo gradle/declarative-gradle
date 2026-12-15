@@ -1,0 +1,3 @@
+library (root Library)
+  name: String = "app" (config)
+  javaVersion: Int = 8 (default)

@@ -1,0 +1,2 @@
+Execution failed for task ':build-logic:docs:xdlCodegen' (registered by plugin 'xdl-gradle-plugin').
+> docs.xdls:3:1:imported package 'com.example.greeting' is not defined

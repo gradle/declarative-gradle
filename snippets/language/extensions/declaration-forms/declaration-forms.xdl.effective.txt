@@ -1,0 +1,9 @@
+project (root Project)
+  modules: [Module] (config)
+    [0]: Module
+      path: String = "api" (config)
+      name: String = "api" (config)
+  name: String = "shop" (config)
+  docs (extension Docs)
+    format: String = "html" (default)
+    name: String = "Shop manual" (config)

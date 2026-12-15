@@ -1,0 +1,29 @@
+settings {
+  rootProject {
+    name "declarative-gradle"
+  }
+  pluginManagement {
+    repositories [:gradlePluginPortal, "https://repo.gradle.org/gradle/libs-releases"]
+    includedBuilds ["build-logic"]
+  }
+  dependencyResolutionManagement {
+    repositories [:mavenCentral, "https://repo.gradle.org/gradle/libs-releases"]
+  }
+  plugins [
+    { id "org.gradle.toolchains.foojay-resolver-convention" version "1.0.0" },
+    { id "local.snippets" },
+    { id "local.links" },
+    { id "local.language" },
+    { id "local.performance" },
+  ]
+  defaults [
+    NodeRuntime { node "26.14.0" },
+  ]
+  include [
+    ":automation:snippets",
+    ":automation:links",
+    ":automation:playground",
+    ":automation:language",
+    ":automation:performance",
+  ]
+}

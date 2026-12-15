@@ -1,0 +1,8 @@
+catalog {
+  defaults [
+    catalog {
+      versions { put [groovy: "4.0", junit: "5.10"] }
+    },
+  ]
+  versions { put [junit: "5.11", kotlin: "2.2"] }
+}

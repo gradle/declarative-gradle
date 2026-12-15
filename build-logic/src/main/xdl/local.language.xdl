@@ -1,0 +1,5 @@
+plugin {
+  displayName "Language examples"
+  description "Writes and checks the examples of the language pages, with the playground bundle and the XDL libraries."
+  reactions [:local.language.LanguageReaction]
+}

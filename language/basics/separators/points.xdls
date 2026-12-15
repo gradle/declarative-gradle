@@ -1,0 +1,7 @@
+record Point { x: Int, y: Int }
+
+root Polygon {
+  polygon {
+    points: [Point]
+  }
+}

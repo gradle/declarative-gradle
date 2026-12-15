@@ -1,0 +1,3 @@
+unions (root UnionTypes)
+  stringOrSymbol: StringOrSymbol = String "definitely a string" (config)
+  withDefault: StringOrSymbol = Symbol :default (default)

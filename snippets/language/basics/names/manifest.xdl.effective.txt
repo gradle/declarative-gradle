@@ -1,0 +1,5 @@
+manifest (root Manifest)
+  type: String = "java" (config)
+  package: String = "org.example" (config)
+  for: Coordinates (config)
+    with: Int = 1 (config)

@@ -1,0 +1,5 @@
+Hello, world!
+On index, for world: Hello, world!
+Docs of :app
+Docs of :docs, published
+Site: Greeting docs

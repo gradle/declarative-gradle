@@ -1,0 +1,1 @@
+unknown property 'hotReload'; extension 'HotReloadExtension' requires trait 'HotReloadable', but root 'JavaLibrary' does not declare it

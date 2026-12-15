@@ -1,0 +1,42 @@
+trait JavaComponent {
+  javaVersion: Int
+}
+
+trait HotReloadable
+
+trait Defaults {
+  defaults: [default]?
+}
+
+trait Presets {
+  presets: [String: default]?
+}
+
+root JavaLibrary with JavaComponent {
+  javaLib {}
+}
+
+root WebApp with JavaComponent & HotReloadable & Defaults & Presets {
+  webApp {
+    port: Port = 8080
+  }
+}
+
+/// Configure hot-reload behavior for a hot-reloadable java component.
+extension HotReloadExtension for JavaComponent & HotReloadable {
+  hotReload {
+    /// How long to wait after a change before the component is hot-reloaded?
+    reloadDelayMs: Int = 0
+    /// What happens to in-memory state when the component reloads.
+    state: HotReloadState = :preserve
+  }
+}
+
+/// In-memory state policy across a hot reload.
+type HotReloadState = Symbol where it in [:preserve, :clear, :migrate]
+
+/// Valid TCP port range — an `Int` in `1..65535`, **inclusive**. Example:
+/// ```
+/// port 8080
+/// ```
+type Port = Int where it in 1..65535

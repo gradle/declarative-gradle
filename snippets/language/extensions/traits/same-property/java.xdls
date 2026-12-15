@@ -1,0 +1,9 @@
+trait X {
+  name: String
+}
+
+root T with X {
+  t {
+    name: String
+  }
+}

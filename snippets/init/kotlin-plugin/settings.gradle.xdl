@@ -1,0 +1,9 @@
+settings {
+  plugins [
+    { id "declarative-plugins" },
+    { id "embedded-kotlin" apply false },
+  ]
+  dependencyResolutionManagement {
+    repositories [:mavenCentral]
+  }
+}

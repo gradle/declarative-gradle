@@ -1,0 +1,10 @@
+type Port = Int
+
+type Tags = [Symbol]
+
+root Server {
+  server {
+    listen: Port
+    tags: Tags
+  }
+}

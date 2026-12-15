@@ -1,0 +1,8 @@
+beautifulsoup4==4.15.0
+markdownify==1.2.4
+mkdocs==1.6.1
+mkdocs-material==9.8.2
+mkdocs-redirects==1.2.3
+pymdown-extensions==13.1.2
+Pygments==2.21.0
+./pygments-xdl

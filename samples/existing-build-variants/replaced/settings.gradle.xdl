@@ -1,0 +1,33 @@
+settings {
+  rootProject {
+    name "existing-build"
+  }
+  pluginManagement {
+    includedBuilds [
+      "build-logic",
+      "settings-plugin",
+    ]
+    repositories [:gradlePluginPortal]
+  }
+  plugins [
+    { id "com.example.settings" },
+    { id "com.example.greeting" },
+    { id "com.example.library" },
+  ]
+  dependencyResolutionManagement {
+    repositories [:mavenCentral]
+  }
+  include [
+    "app",
+    "lib",
+  ]
+  defaults [
+    library {
+      group "com.example"
+      javaRelease 17
+    },
+  ]
+  presets [
+    strict: library { compilerArgs ["-Xlint:all", "-Werror"] },
+  ]
+}

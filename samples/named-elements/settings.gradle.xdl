@@ -1,0 +1,12 @@
+settings {
+  rootProject {
+    name "named-elements"
+  }
+  pluginManagement {
+    includedBuilds ["build-logic"]
+  }
+  plugins [
+    { id "com.example.greeting" },
+  ]
+  include ["app"]
+}

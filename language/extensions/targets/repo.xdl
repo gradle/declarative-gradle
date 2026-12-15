@@ -1,0 +1,8 @@
+repo {
+  storage "/var/data"
+  schemaVersion 3
+  migrate {
+    from 2
+    to 3
+  }
+}

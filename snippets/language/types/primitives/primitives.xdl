@@ -1,0 +1,7 @@
+primitives {
+  bool true
+  int 42
+  float 1.0
+  string "a single line string"
+  symbol :libs.groovy.api
+}

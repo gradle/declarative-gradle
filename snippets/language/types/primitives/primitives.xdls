@@ -1,0 +1,9 @@
+root PrimitiveTypes {
+  primitives {
+    bool: Bool
+    int: Int
+    float: Float
+    string: String
+    symbol: Symbol
+  }
+}

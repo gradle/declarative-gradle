@@ -1,0 +1,2 @@
+Execution failed for task ':build-logic:docs:xdlCodegen' (registered by plugin 'xdl-gradle-plugin').
+> com.example.docs.xdl:4:12:plugin id 'com.example.greeting' does not resolve on this plugin's dependency classpath or its sibling configs

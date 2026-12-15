@@ -1,0 +1,11 @@
+settings {
+  defaults [
+    library {
+      group "com.example"
+      javaRelease 17
+    },
+  ]
+  presets [
+    strict: library { compilerArgs ["-Xlint:all", "-Werror"] },
+  ]
+}

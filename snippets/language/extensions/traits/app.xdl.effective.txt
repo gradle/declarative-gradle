@@ -1,0 +1,3 @@
+javaApp (root JavaApplication)
+  mainClassName: String = "my.App" (config)
+  javaVersion: Int = 17 (config)

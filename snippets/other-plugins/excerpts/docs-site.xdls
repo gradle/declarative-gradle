@@ -1,0 +1,10 @@
+package com.example.docs
+
+import com.example.greeting.common
+
+/// The project-level root of a documentation site.
+root DocsSite with Documented {
+  docsSite {
+    title: String
+  }
+}

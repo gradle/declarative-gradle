@@ -1,0 +1,9 @@
+root JavaLibrary {
+  javaLib {}
+}
+
+root JavaApplication {
+  javaApp {
+    mainClassName: String
+  }
+}

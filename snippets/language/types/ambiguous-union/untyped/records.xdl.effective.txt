@@ -1,0 +1,3 @@
+records (root TypedRecordDefinitions)
+  what: [What] (config)
+    (empty)

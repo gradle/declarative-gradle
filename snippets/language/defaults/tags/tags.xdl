@@ -1,0 +1,8 @@
+library {
+  defaults [
+    library {
+      tags { seed ["core"] prepend ["base"] append ["audit"] }
+    },
+  ]
+  tags { append ["app"] }
+}

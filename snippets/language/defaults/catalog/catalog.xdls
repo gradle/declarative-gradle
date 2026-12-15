@@ -1,0 +1,6 @@
+root Catalog {
+  catalog {
+    versions: [String: String]?
+    defaults: [default]?
+  }
+}

@@ -1,0 +1,6 @@
+package com.example.greeting.common
+
+/// A component with documentation.
+trait Documented {
+  publishDocs: Bool?
+}

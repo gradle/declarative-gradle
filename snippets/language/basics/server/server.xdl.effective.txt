@@ -1,0 +1,3 @@
+server (root Server)
+  host: String = "example.com" (config)
+  port: Int = 8080 (default)

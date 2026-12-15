@@ -1,0 +1,4 @@
+workspace (root Workspace)
+  presets: [String: default] (config)
+    "java17Lib": Publishable (trait Publishable)
+      publishJavadoc: Bool = true (config)

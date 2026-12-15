@@ -1,0 +1,6 @@
+settings {
+  plugins [
+    { id "declarative-plugins" },
+    { id "embedded-kotlin" apply false },
+  ]
+}

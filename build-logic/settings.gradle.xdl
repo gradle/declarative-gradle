@@ -1,0 +1,13 @@
+settings {
+  rootProject {
+    name "build-logic"
+  }
+  plugins [{ id "declarative-plugins" }]
+  dependencyResolutionManagement {
+    repositories [
+      :mavenCentral,
+      "https://repo.gradle.org/gradle/libs-releases",
+      :gradlePluginPortal,
+    ]
+  }
+}

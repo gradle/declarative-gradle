@@ -1,0 +1,6 @@
+structural {
+  what [
+    { this :record },
+    { that "bakery just around the corner" },
+  ]
+}

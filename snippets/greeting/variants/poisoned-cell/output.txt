@@ -1,0 +1,3 @@
+XDL evaluation error
+  conflicting defaults for property 'tags' on 'greetingApp': root greetingApp and root greetingApp (defined at the same specificity; escape: a differentiating specificity rank); set it explicitly to resolve the conflict
+    Location: <build-dir>/app/build.gradle.xdl:1

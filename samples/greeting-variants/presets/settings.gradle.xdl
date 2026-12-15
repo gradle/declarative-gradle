@@ -1,0 +1,19 @@
+settings {
+  rootProject {
+    name "greeting-demo"
+  }
+  pluginManagement {
+    includedBuilds ["build-logic"]
+  }
+  plugins [
+    { id "com.example.greeting" },
+  ]
+  defaults [
+    greetingApp {
+      greeting "Hi"
+      tags ["demo"]
+    },
+    Documented { publishDocs true },
+  ]
+  include ["app", "greeter", "shouter"]
+}

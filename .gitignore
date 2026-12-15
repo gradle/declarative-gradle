@@ -1,60 +1,23 @@
-.gradle
-**/build/
-!src/**/build/
-
 # MkDocs
-.cache
-_site
+_site/
+.cache/
 
-# Ignore Gradle GUI config
-gradle-app.setting
+# Python
+__pycache__/
+.venv/
+*.egg-info/
+/pygments-xdl/build/
 
-# Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
-!gradle-wrapper.jar
-
-# Avoid ignore Gradle wrappper properties
-!gradle-wrapper.properties
-
-# Cache of project
-.gradletasknamecache
-
-# Eclipse Gradle plugin generated files
-# Eclipse Core
-.project
-# JDT-specific (Eclipse Java Development Tools)
-.classpath
-
-# Ignore Gradle build output directory
-build
-
-# Kotlin compiler logs
-.kotlin
-
-# IDEA
-# ----
-!/.idea
-/.idea/*
-!/.idea/codeStyles
-!/.idea/inspectionProfiles
-!/.idea/icon.png
-!/.idea/icon_dark.png
-*/**/.idea
-*/**/.shelf
-.shelf
-/*.iml
-/*/*.iml
-/*/*/*.iml
-/*/*/*/*.iml
-/*/*/*/*/*.iml
-/out
-/*/out
-/*/*/out
-/*/*/*/out
-/*/*/*/*/out
-/.teamcity/target
-/gradle.ipr
-/gradle.iws
+# IDEs
+.idea/
+*.iml
+.vscode/
 
 # macOS
-# ----
 .DS_Store
+
+# Gradle
+.gradle/
+/build/
+/build-logic/build/
+/automation/*/build/

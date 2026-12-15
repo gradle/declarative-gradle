@@ -1,0 +1,5 @@
+workspace (root Workspace)
+  presets: [String: default] (config)
+    "java17Lib": library (root library)
+      javaVersion: Int = 17 (config)
+      publishJavadoc: Bool = true (config)

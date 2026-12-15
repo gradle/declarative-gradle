@@ -1,0 +1,10 @@
+languageExamples {
+  bundleProject ":automation:snippets"
+  sources "language"
+  output "snippets/language"
+  pages "docs/language"
+  repositories [
+    "https://repo.maven.apache.org/maven2",
+    "https://repo.gradle.org/gradle/libs-releases",
+  ]
+}

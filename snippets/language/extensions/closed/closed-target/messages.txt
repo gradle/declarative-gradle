@@ -1,0 +1,1 @@
+'Manifest' is closed and cannot be extended

@@ -1,0 +1,6 @@
+greetingApp {
+  tags { append ["Release"] }
+  linting {
+    strict true
+  }
+}

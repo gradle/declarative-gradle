@@ -1,0 +1,11 @@
+{#- Landing page. The content stays in Markdown (docs/index.md), written as
+    full-width bands with md_in_html; this template only drops the page grid so the
+    bands can bleed edge to edge. -#}
+{% extends "main.html" %}
+{% block container %}
+  <div class="md-content xdl-home" data-md-component="content">
+    <article class="md-content__inner md-typeset">
+      {{ page.content }}
+    </article>
+  </div>
+{% endblock %}

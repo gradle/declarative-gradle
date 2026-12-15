@@ -1,0 +1,6 @@
+root Pizza {
+  pizza {
+    description: String?
+    descriptor: String?
+  }
+}

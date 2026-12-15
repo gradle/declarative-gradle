@@ -1,0 +1,18 @@
+package com.example.greeting
+
+/// A greeting of the project.
+record Greeting {
+  /// The greeting word.
+  word: String
+}
+
+/// The project-level root of the greeting plugin.
+root GreetingApp {
+  greetingApp {
+    /// Who to greet.
+    recipient: String
+    /// The greetings, by name. The plugin
+    /// registers a task `greet<Name>` for each.
+    greetings: [String: Greeting]
+  }
+}
