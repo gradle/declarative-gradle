@@ -8,11 +8,32 @@
       home.html and playground.html replace the container block, so this block does not reach
       them: playground.html includes the pill itself, and the home page has none;
     - the links of the head to the Markdown copy of the page and to /llms.txt, for coding
-      agents (hooks/markdown_copies.py). -#}
+      agents (hooks/markdown_copies.py);
+    - the Open Graph and Twitter tags of link previews, with the title and the description of
+      the page, and one image for every page, assets/brand/social-card.png. A preview needs the
+      absolute URL of the image, so it starts with site_url. -#}
 {% extends "base.html" %}
 
 {% block extrahead %}
   {{ super() }}
+  {% if page %}
+    {% set preview_title = config.site_name if page.is_homepage else (page.meta.title if page.meta and page.meta.title else page.title | striptags) %}
+    {% set preview_description = page.meta.description if page.meta and page.meta.description else config.site_description %}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ config.site_name | e }}">
+    <meta property="og:title" content="{{ preview_title | e }}">
+    <meta property="og:description" content="{{ preview_description | e }}">
+    {% if page.canonical_url %}
+      <meta property="og:url" content="{{ page.canonical_url }}">
+    {% endif %}
+    <meta property="og:image" content="{{ config.site_url }}assets/brand/social-card.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Declarative Gradle with XDL: understandable builds for people and agents">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@gradle">
+  {% endif %}
   {% if page and page.meta and page.meta.markdown_copy %}
     <link rel="alternate" type="text/markdown" href="index.md">
   {% endif %}

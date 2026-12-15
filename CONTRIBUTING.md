@@ -685,5 +685,14 @@ At the link, the reader reaches the definition from the first use of the term.
   Text must have a contrast of 4.5 to 1 or more on its background, in both schemes, with two exceptions:
     - the code blocks and the playground, which have the colors of XDL in IntelliJ IDEA, with its Darcula theme;
     - the white text on the gradient of gradle.org, in two bands of the home page, as on gradle.org.
+- `docs/assets/brand/social-card.png` is the image of the link previews of every page, on Slack and on social sites.
+  It has the title of the home page.
+  When you change that title, change it in `social-card.svg` too, next to the image.
+  Then render the image again, with the font Lato installed:
+
+  ```bash
+  cd docs/assets/brand && rsvg-convert -w 1200 -h 630 social-card.svg -o social-card.png
+  ```
+
 - When another page links to a heading, give the heading an explicit anchor, for example `## Update the Gradle wrapper { #wrapper }`.
   With an explicit anchor, the link still works after you change the text of the heading.
