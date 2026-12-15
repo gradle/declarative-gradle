@@ -35,6 +35,7 @@ This file is for changes to [declarative.gradle.org](https://declarative.gradle.
   When the secret `PREVIEW_DEPLOYMENT_KEY` is available, it also publishes the preview of the pull request, and adds a comment with its link.
   For a pull request from a fork, GitHub passes no repository secret, so the workflow publishes no preview and adds no comment.
 - After a merge to `main`, the `cd.yml` workflow builds the site and deploys it to GitHub Pages.
+- Each day, the `bump-gradle.yml` workflow opens a pull request when `updateSnippets` finds a newer Gradle version ([Pull requests for a new Gradle version](#pull-requests-for-a-new-gradle-version)).
 
 ## Sources of truth
 
@@ -98,6 +99,27 @@ With these Gradle properties, you change its sources:
 In `automation/snippets/build.gradle.xdl`, you list the files that Gradle copies, and the lines of each excerpt.
 When an excerpt changes in a review, check that it still has the right lines.
 For how the snippet build works, and when it fails, see [`build-logic/README.md`](build-logic/README.md).
+
+### Pull requests for a new Gradle version
+
+Each day, the `bump-gradle.yml` workflow runs `updateSnippets`.
+When `updateSnippets` finds a newer Gradle version than the documented version, the workflow also updates the wrapper of the snippet build to this version.
+Then the workflow opens a pull request, or updates the open pull request.
+When the snippet build fails on the new version, the workflow says so in the body of the pull request.
+Then fix the build in the branch of the pull request.
+While this branch holds the newest version, the workflow does not change it.
+When `updateSnippets` finds a newer version before the merge, the workflow resets the branch, and drops your commits.
+
+GitHub runs the workflows of a pull request that a workflow opens only after a maintainer clicks "Approve workflows to run" in its merge box.
+GitHub asks for this approval again after each push of the workflow to the branch.
+The `ci.yml` workflow then runs `./gradlew check` and the strict build on the new version.
+Read the release notes of the new version, the changed snippets and the preview, then merge the pull request.
+No workflow merges the pull request.
+
+To try a change to the workflow, push it to a branch.
+Then start the workflow on that branch with "Run workflow" in the Actions tab.
+GitHub runs the version of the workflow on that branch.
+With the input `gradle-version`, the workflow passes `-PgradleVersion` to `updateSnippets`, which then takes that version instead of the newest version.
 
 ## Update the pictures of the IntelliJ XDL plugin
 
