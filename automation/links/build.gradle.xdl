@@ -34,10 +34,4 @@ links {
     "http://localhost:8080",
     "https://dl.google.com/dl/android/maven2/",
   ]
-  untilLaunch [
-    { base "https://github.com/gradle/declarative-gradle/blob/dcl-archive" waitsOn "the dcl-archive tag, which the launch creates" },
-    { base "https://github.com/gradle/declarative-gradle/tree/dcl-archive" waitsOn "the dcl-archive tag, which the launch creates" },
-    { base "https://github.com/gradle/declarative-gradle/blob/main/LICENSE" waitsOn "the merge of the site branch into main" },
-    { base "https://declarative.gradle.org/get-started/existing-build/" waitsOn "the launch of this site" },
-  ]
 }
