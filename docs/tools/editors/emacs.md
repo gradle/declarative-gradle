@@ -68,7 +68,7 @@ Then load the eglot setup of the layer, and start the language server from the h
 With `xdl-eglot-setup`, Emacs registers the server in `eglot-server-programs` for both modes.
 With `xdl-lsp-ensure`, Emacs finds the server of the buffer, and starts it with eglot.
 
-## The language server { #language-server }
+## Language server { #language-server }
 
 When you open a `.xdls` or `.xdl` file, Emacs starts the language server with eglot.
 Emacs starts the first server that it finds:
@@ -92,7 +92,7 @@ When Emacs finds no server, it shows an error that names the three ways to get a
 After you change the Gradle version of the build, run `M-x eglot-shutdown`, then `M-x revert-buffer` in a buffer of the build.
 With `M-x eglot-reconnect`, Emacs starts the same program again, so it does not use the new server.
 
-### The project root directory { #project-root-directory }
+### Project root directory { #project-root-directory }
 
 Emacs starts one language server for each project, at the project root directory of `project.el`.
 This root is the root of the git repository, or else the folder of the buffer.

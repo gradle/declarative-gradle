@@ -22,7 +22,7 @@ Some features require an [initialization option](../xdl-lsp.md#init-options) of 
 With the IntelliJ XDL plugin, IntelliJ IDEA turns on all these initialization options, except `eagerDiagnostics`.
 For the other editors, see the page of each editor.
 
-## The basics { #basics }
+## Basics { #basics }
 
 - **Diagnostics:** the editor validates each open file against its schemas, and marks the errors in the file.
   With the initialization option `eagerDiagnostics`, the editor also reports the errors of the configurations that are not open in the editor, in a [synced](../xdl-gradle-sync.md) build.
@@ -52,7 +52,7 @@ For the other editors, see the page of each editor.
 - **Workspace symbols:** the editor finds a schema declaration by its name, in all the schemas of the workspace.
 - **Type hierarchy:** in a schema, the editor shows the traits that a declaration has, and the declarations that have a trait.
 - **The Visual editor** <span class="xdl-tag xdl-tag--ok">IntelliJ IDEA</span>: IntelliJ IDEA shows a configuration as a tree, with controls to edit the values.
-  See [The Visual editor](intellij.md#visual-editor).
+  See [Visual editor](intellij.md#visual-editor).
 
 ## Where values come from { #where-values-come-from }
 

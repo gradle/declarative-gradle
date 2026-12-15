@@ -22,7 +22,7 @@ For the terms of the samples, such as trait and extension, see the [glossary](gl
 
 <!-- playground -->
 
-## The panes { #panes }
+## Panes { #panes }
 
 - **The schema:** a schema in the [schema language](language/basics.md#two-languages) declares roots, traits, extensions and [refinement types](language/types.md#refinements).
 - **The configuration:** a configuration in the [configuration language](language/basics.md#two-languages) holds values for a root of the schema.

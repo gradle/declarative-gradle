@@ -44,7 +44,7 @@ When a build has only XDL build files, the IDE opens it as a plain folder, not a
 Add an empty `settings.gradle` file next to `settings.gradle.xdl`, so that the IDE imports the build as a Gradle build.
 With both files, Gradle uses `settings.gradle.xdl`, and reports a warning in its problems report.
 
-## The language server { #language-server }
+## Language server { #language-server }
 
 In a trusted Gradle project, the IDE starts the language server of the build's Gradle installation.
 It searches for `tools/` in the Gradle installation of the linked Gradle project.
@@ -81,7 +81,7 @@ In the IDE, you use the features in this way, with the default keys:
 | Inlay hints | The IDE shows them, with the initialization options of the plugin. |
 | Explain values | *Explain Value at Cursor* and *Show Effective Definition*, in the Tools \| XDL menu and in the context menu of an `.xdl` file. You can also click their code lenses. |
 
-## The Visual editor { #visual-editor }
+## Visual editor { #visual-editor }
 
 In the Visual editor, the IDE shows the definition of an `.xdl` file as a tree, with a control for each value.
 
@@ -96,13 +96,13 @@ To show the Visual editor, choose Tools | XDL | *Open in Visual Editor* (<kbd>‚å
 - **An edit that replaces text:** some edits replace a part of the file, such as a switch to another root, or a preset that you apply.
   The IDE shows the change of such an edit first, and applies it only when you choose *Apply*.
 
-## The IntelliJ XDL plugin { #intellij-xdl-plugin }
+## IntelliJ XDL plugin { #intellij-xdl-plugin }
 
 - **File types:** XDLS and XDL, each with its icon.
   The IDE shows a `*.gradle.xdl` file with the Gradle icon.
   When another file type, such as Text, has a `*.xdl` pattern in Settings | Editor | File Types, the IDE uses that file type instead.
 - **The Visual editor:** the IDE shows an `.xdl` file as a tree, with controls to edit the file.
-  See [The Visual editor](#visual-editor).
+  See [Visual editor](#visual-editor).
 - **Completion of class names:** in a `ClassRef` value, the IDE completes the names of the classes of the project and of its libraries.
   An entry of the `reactions` list of a [plugin descriptor](../../gradle/plugins.md#the-descriptor) is such a value.
   This completion requires the language server of a Gradle installation, and the Java plugin of the IDE.

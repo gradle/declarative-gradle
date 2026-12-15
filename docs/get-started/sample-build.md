@@ -11,7 +11,7 @@ Its projects contain no application code.
 On this page, you clone Acme Store, let Gradle validate its files, and open it in your editor.
 Then you read a project file, one of its plugins and its settings file.
 
-!!! note "The plugins of this sample"
+!!! note "Plugins of this sample"
 
     The plugins of Acme Store, such as `local.jvm-ecosystem`, belong to this sample only.
     They are in its `build-logic/` folder, and are not published.
@@ -174,7 +174,7 @@ The traits of the `with` clause of `JavaLibrary`, such as `HasLibraryDependencie
 
 View [the schema][acme-jvm-schema], [the plugin descriptor][acme-jvm-descriptor], [the reaction][acme-jvm-reaction] and [the settings file][acme-settings-excerpt] on GitHub.
 
-## The settings file { #settings }
+## Settings file { #settings }
 
 You set up the build in the settings file.
 There, you apply the plugins, include the projects, and write the defaults rules and the presets of the build.

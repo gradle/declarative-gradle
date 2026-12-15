@@ -46,7 +46,7 @@ Then the schemas of the plugin are available to the files of that build.
 
     For what Gradle does with a plugin, from its schema to a task, see [A run of the starter build](integration.md#starter-run).
 
-## The schema: `demo-plugin.xdls` { #the-schema }
+## Schema: `demo-plugin.xdls` { #the-schema }
 
 The schema of the sample plugin declares five types:
 
@@ -97,11 +97,11 @@ Some points to note:
 - **Build authors and plugin authors read the `///` doc comments.**
   Editors show them in hovers.
   The code generator copies them into the facades as documentation comments.
-  See [The generated facades](#generated-facades).
+  See [Generated facades](#generated-facades).
 
 Roots and block names are in [Language basics](../language/basics.md#roots), and traits, `with`, `for` and intersections are in [Traits and extensions](../language/extensions.md).
 
-## The plugin descriptor: `com.example.greeting.xdl` { #the-descriptor }
+## Plugin descriptor: `com.example.greeting.xdl` { #the-descriptor }
 
 Beside the schema is the *plugin descriptor*.
 It is a configuration file, not a schema, of the `PluginDescriptor` root of the bootstrap schema.
@@ -152,7 +152,7 @@ The descriptor has four roles:
 The code generator validates the descriptor against all the schemas of the plugin.
 It fails the build of the plugin on a wrong structure, an unknown trait or an unknown property.
 
-## The plugin project's build { #build-setup }
+## Build of the plugin project { #build-setup }
 
 Without tests or publishing, the build of the plugin project can be declarative too.
 For tests or publishing, you write its build script in Kotlin or Groovy, as in [Test the plugin](#test).
@@ -290,7 +290,7 @@ A reaction must be *stateless*, and Gradle checks it:
   Gradle can call a reaction at the same time for different projects.
 - Read all the input of a reaction from the parameters of `on(…)`.
 
-## The generated facades { #generated-facades }
+## Generated facades { #generated-facades }
 
 You do not write the `GreetingApp` type that `GreetingReaction` reads.
 `xdlCodegen` generates read-side Java types for the schema, such as this interface for the root:

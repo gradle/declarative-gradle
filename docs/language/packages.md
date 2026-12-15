@@ -157,7 +157,7 @@ In the other places, you can also name a record or a trait, which has only a dec
 
 - A qualified head of a defaults rule or a preset never names a block name.
   `tools.Library { … }` names the root `Library` of the package `tools`, and `tools.library { … }` names nothing.
-  For the message of `tools.library { … }`, see [The head of a rule](defaults.md#heads).
+  For the message of `tools.library { … }`, see [Head of a rule](defaults.md#heads).
 - In an intersection, you qualify each part separately, or leave it bare.
 - The name of a preset has no package, so you write it bare where you [invoke the preset](defaults.md#invoke-preset).
 

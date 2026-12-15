@@ -74,7 +74,7 @@ The descriptor of `com.example.docs` has `com.example.greeting` in its `plugins`
 
 ```
 
-The effects of this declaration are in [The plugin descriptor](plugins.md#the-descriptor).
+For the effects of this declaration, see [Plugin descriptor](plugins.md#the-descriptor).
 When a [build author](../glossary.md#build-author) applies your plugin, Gradle then applies the other plugin too.
 In each project, the [reactions](plugins.md#reactions) of the other plugin run before yours, unless the two plugins are in a cycle of dependencies.
 
@@ -329,7 +329,7 @@ Gradle builds and runs the program, which prints the greeting:
 The plugins of Gradle, such as `java-library` and `application`, ship in the distribution.
 A published plugin is a dependency of your plugin project.
 Declare it in the `dependencies { }` block of the `declarativePlugins` root, in the project file of your plugin project.
-See [The plugin project's build](plugins.md#build-setup).
+See [Build of the plugin project](plugins.md#build-setup).
 
 ### Use the plugin in a reaction for a trait { #wrap-trait }
 

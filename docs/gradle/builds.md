@@ -104,7 +104,7 @@ In `pluginManagement`, you declare where the plugins of the settings come from.
 - `id` is required.
 - `version` is optional.
   Leave it out for a plugin from an included build, or for a plugin that ships in the distribution, such as `declarative-plugins`.
-  [The plugin project's build](plugins.md#build-setup) uses `declarative-plugins`.
+  In the settings file of a [plugin project](plugins.md#build-setup), you declare `declarative-plugins` with no version.
   A plugin that ships in the distribution contributes its schema only when you apply it in the settings file.
 - `apply` is `true` by default.
   With `apply false`, the plugin is on the classpath, but Gradle does not apply it.
@@ -145,7 +145,7 @@ It maps to the `dependencyResolutionManagement` of Gradle, in its default mode `
 The project roots on this site, such as `GreetingApp` and `DeclarativePlugins`, have no `repositories` property.
 For them, you declare the repositories only here, once.
 A plugin project with reactions in Kotlin requires this block.
-See [The plugin project's build](plugins.md#build-setup).
+See [Build of the plugin project](plugins.md#build-setup).
 The settings file that `gradle init` writes for such a project has this block:
 
 ``` { .xdl .xdl-settings title="settings.gradle.xdl (excerpt)" }

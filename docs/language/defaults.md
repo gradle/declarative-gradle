@@ -85,7 +85,7 @@ When a host program puts `workspace.xdl` in a layer named `settings`, the effect
 - The rule with the head `library` wins over the schema default, so `javaVersion` is `17`, not `8`.
 - The rule with the head `Publishable` matches `library`, because `Library` carries the trait `Publishable`.
 
-### The head of a rule { #heads }
+### Head of a rule { #heads }
 
 The head names what the rule matches, with no keyword such as `root` or `trait`.
 It has five forms, each with a label in the provenance of a value.
@@ -125,7 +125,7 @@ When the first line of `workspace.xdls` is `package tools`, a head with a qualif
 --8<-- "language/defaults/workspace/qualified-head/messages.txt"
 ```
 
-### The body of a rule { #rule-bodies }
+### Body of a rule { #rule-bodies }
 
 In the body, you assign the properties that the definitions of the head accept.
 A nested block of the body, for a record or an extension, is one step of a *path* from the head.
@@ -175,7 +175,7 @@ The evaluator orders them by their *specificity*:
 - Between two rules whose paths have the same length, the more specific head wins.
   From the least specific to the most specific, the heads are a trait, an intersection of traits, a record or an extension, and a root.
 
-In the pair of [The body of a rule](#rule-bodies), the path of `service { dep { … } }` names `dep`, and `Dep { … }` has an empty path.
+In `deps.xdl`, the path of `service { dep { … } }` names `dep`, and `Dep { … }` has an empty path ([Body of a rule](#rule-bodies)).
 At `dep.version`, the `service` rule wins.
 
 The evaluator never orders the rules of two contributors by specificity.

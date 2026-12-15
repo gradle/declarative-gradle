@@ -142,7 +142,7 @@ See [When to re-sync](../tools/xdl-gradle-sync.md#when-to-re-sync).
   A Gradle version that does not include XDL does not read `.gradle.xdl` files.
   To choose a version that includes XDL, see [Update the Gradle wrapper](../get-started/existing-build.md#wrapper).
 - The `declarative-plugins` plugin, which builds declarative plugins, also ships in the distribution.
-  See [The plugin project's build](plugins.md#build-setup).
+  See [Build of the plugin project](plugins.md#build-setup).
 - Gradle has no roots of its own for project files, so plugins contribute all of them.
 - There are no published declarative plugins for Java, Kotlin or Android projects yet ([Roadmap](../resources/roadmap.md#2027)).
   For such a project, you write a declarative plugin in your build, such as the plugin in `build-logic/` of the starter build.

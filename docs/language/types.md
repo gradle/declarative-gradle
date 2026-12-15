@@ -281,7 +281,7 @@ The outer union is then *flattened*, and has the branches of the inner union in 
 - One type written twice in one declaration is an error.
   For `R | R`, the error is `union branch 'R' collides with branch 'R': both are R; a union may list a type only once`.
 
-!!! note "The rule for the set of branches"
+!!! note "Rule for the set of branches"
 
     After flattening, a union has at most one branch for each primitive type, one list branch and one map branch.
 

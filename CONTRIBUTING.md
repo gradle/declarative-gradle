@@ -133,7 +133,7 @@ gh release download intellij-plugin-v<version> --repo gradle/xdl --dir docs/asse
 ```
 
 Then write the tag of the release into `snippets/editors/intellij.properties`.
-Then read "The Visual editor" on the page again, because a sentence about the old picture can be false for the new one.
+Then read "Visual editor" on the page again, because a sentence about the old picture can be false for the new one.
 
 ## Check the external links
 
@@ -444,7 +444,7 @@ Write each sentence so that the reader understands it on the first reading.
 
 **1.1** Say what XDL, Gradle and the tools are and do, in the present tense.
 Do not say what they were, what changed, or what they will do.
-The Roadmap and "The DCL prototype" are the exceptions, because their subjects are what comes next and what came before XDL.
+The Roadmap and "DCL prototype" are the exceptions, because their subjects are what comes next and what came before XDL.
 The reader uses the documented Gradle version, so a sentence about another state describes what they cannot see.
 
 > Bad: "Gradle now validates each project file against the schemas of its plugins."
@@ -682,6 +682,15 @@ Write "the declared name of the root" or "the block name of the root", because "
 
 **9.5** At the first use of a term on a page, link to the section with its definition, unless the definition is on the page itself.
 At the link, the reader reaches the definition from the first use of the term.
+
+### 10. Start a heading with its topic, not with an article
+
+**10.1** Start a heading that names a topic with its noun, not with "The", "A" or "An".
+Write "Language server", not "The language server", and "Status of XDL", not "The status of XDL".
+The reader scans the headings by their first words, and "The" holds no information.
+
+**10.2** These checks are also for the title of an admonition.
+Keep the article in a heading or a title that is a sentence, such as "The playground requires JavaScript".
 
 ## Files that are easy to break
 

@@ -43,7 +43,7 @@ Build logic { #build-logic }
 Carrier { #carrier }
 :   The plugin class that the code generator generates for a declarative plugin.
     It holds the reaction bindings, and the defaults and presets of the plugin descriptor.
-    See [The plugin descriptor](gradle/plugins.md#the-descriptor).
+    See [Plugin descriptor](gradle/plugins.md#the-descriptor).
 
 Closed body { #closed-body }
 :   A root, a record, an extension or a trait declared with the `closed` modifier.
@@ -95,7 +95,7 @@ Extension { #extension }
 Facade { #facade }
 :   The Java interface that the code generator generates for a type of the schema of a plugin.
     A reaction reads the effective definition through it.
-    See [The generated facades](gradle/plugins.md#generated-facades).
+    See [Generated facades](gradle/plugins.md#generated-facades).
 
 Host program { #host-program }
 :   A program that runs the evaluator on its configuration files, and gives it the schemas.
@@ -130,7 +130,7 @@ Plugin descriptor { #plugin-descriptor }
 :   The configuration file `<plugin-id>.xdl` of a declarative plugin.
     The code generator reads it to register the plugin.
     It can hold defaults and presets.
-    See [The plugin descriptor](gradle/plugins.md#the-descriptor).
+    See [Plugin descriptor](gradle/plugins.md#the-descriptor).
 
 Preset { #preset }
 :   A rule with a name, which you invoke in a configuration when you write its name before a block.

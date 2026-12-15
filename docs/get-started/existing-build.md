@@ -332,7 +332,7 @@ In the project file of `lib`, you invoke the preset in place of the block of the
 --8<-- "existing-build/variants/replaced/lib/build.gradle.xdl"
 ```
 
-`build-logic` then holds only declarative plugins, so you write its build files in XDL, with the `declarativePlugins` root of [The plugin project's build](../gradle/plugins.md#build-setup).
+`build-logic` then holds only declarative plugins, so you write its build files in XDL, with the `declarativePlugins` root of a [plugin project](../gradle/plugins.md#build-setup).
 Run the application again:
 
 ```bash title="Terminal"

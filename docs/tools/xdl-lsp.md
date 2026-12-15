@@ -10,7 +10,7 @@ With this package, the editor starts the server.
 In a trusted build whose Gradle version includes XDL, the editor starts the server of the build's Gradle installation by default.
 You install no server for such a build.
 
-## The language server and the editors { #language-server-and-editors }
+## Language server and editors { #language-server-and-editors }
 
 The language server serves `.xdls` schemas and `.xdl` configurations.
 It uses LSP over standard input and output.
@@ -62,7 +62,7 @@ When the editor finds no server in these steps, it shows an error that names the
 | Emacs | `xdl-lsp-program`: the program, or a list of the program and its arguments. | `xdl-lsp-gradlew`: `ask` (the default), `always` or `never`. |
 
 Neovim and Emacs start one server for each project root directory, and look for the wrapper from that directory up.
-To make the folder of a build the project root directory in Emacs, see [The project root directory](editors/emacs.md#project-root-directory).
+To make the folder of a build the project root directory in Emacs, see [Project root directory](editors/emacs.md#project-root-directory).
 
 Outside a Gradle build, VS Code, Neovim and Emacs start the program of the server path setting, or else `xdl-lsp` from `PATH`.
 For example, use the `bin/` folder of the [tools of a Gradle installation](distribution.md).
@@ -242,7 +242,7 @@ Then the server sends `window/showDocument`, and the editor opens the file.
 When the editor can create files, the server sends the text of the view to the editor, and writes only the provenance file.
 The editor opens the view as an unsaved buffer, and writes the file when you save it.
 
-## The language server's log file { #language-server-log }
+## Log file of the language server { #language-server-log }
 
 The language server sends its log to the editor, as LSP `window/logMessage` messages.
 Each editor shows these messages in a different place, and in some editors they are hard to find.

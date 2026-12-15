@@ -2,7 +2,7 @@
 description: "The Declarative Gradle prototype before XDL, with its Declarative Configuration Language (DCL): what the Gradle team learned, how to migrate to XDL, and a timeline."
 ---
 
-# The DCL prototype
+# DCL prototype
 
 Before XDL, Declarative Gradle was a prototype, and its language was the Declarative Configuration Language (DCL).
 The Gradle team developed it publicly from 2023, in [gradle/gradle](https://github.com/gradle/gradle) and [gradle/declarative-gradle](https://github.com/gradle/declarative-gradle), and released three early access previews.
@@ -12,7 +12,7 @@ On this site, the Gradle team documents only the migration from DCL to XDL.
 DCL works in Gradle 9, and Gradle 10.0 removes it ([Roadmap](roadmap.md#incubating)).
 There is no converter from DCL to XDL.
 
-!!! tip "The archive"
+!!! tip "Archive"
 
     The [`dcl-archive` tag](https://github.com/gradle/declarative-gradle/tree/dcl-archive) of gradle/declarative-gradle holds the documentation of DCL and its prototype plugins.
     For reference, the source of DCL is in the `declarative-dsl-*` and `project-features*` modules of Gradle 9.9, under [`platforms/core-configuration/`](https://github.com/gradle/gradle/tree/v9.9.3/platforms/core-configuration) of gradle/gradle.
