@@ -23,7 +23,7 @@ The prototype had three parts:
 
 - **The language.** DCL files were named `settings.gradle.dcl` and `build.gradle.dcl`. The language was a small subset of the Kotlin syntax.
 - **Project types.** Plugins contributed project types, such as `javaApplication` or `androidApplication`, and you configured one of them in each project file. The plugins defined the project types in Java or Kotlin code. The apply action of a project type read the values of its block, and configured the project. Other plugins worked with the project type through its build model.
-- **Prototype plugins and tools.** The `org.gradle.experimental.jvm-ecosystem`, `org.gradle.experimental.kmp-ecosystem` and `org.gradle.experimental.android-ecosystem` plugins contributed project types, with more prototypes for C++ and Swift. Android Studio, IntelliJ IDEA, VS Code and Eclipse had preview support. The [Gradle Client](https://github.com/gradle/gradle-client) showed features that the editors did not have yet.
+- **Prototype plugins and tools.** The `org.gradle.experimental.jvm-ecosystem`, `org.gradle.experimental.kmp-ecosystem` and `org.gradle.experimental.android-ecosystem` plugins contributed project types, with more prototypes for C++ and Swift. Android Studio, IntelliJ IDEA, VS Code and Eclipse had preview support.
 
 A DCL project file looked like this:
 
@@ -151,8 +151,7 @@ For the steps of a migration, see [Migrate an existing build](../get-started/exi
 - **The prototype plugins:** the `org.gradle.experimental.*` plugins stay on the Gradle Plugin Portal, and are deprecated.
 - **The repositories:** these repositories of the Gradle team are archived:
     - the samples, `gradle/declarative-samples-java-app`, `-kotlin-app`, `-android-app` and `-agp-app`;
-    - the language server of DCL, `gradle/declarative-lsp`, and its extension for VS Code, `gradle/declarative-vscode-extension`;
-    - the Gradle Client, `gradle/gradle-client`.
+    - the language server of DCL, `gradle/declarative-lsp`, and its extension for VS Code, `gradle/declarative-vscode-extension`.
 - **Eclipse:** the Gradle team will remove the support for DCL from Buildship.
 - **Android Studio and IntelliJ IDEA:** Google and JetBrains will remove the support for DCL from these IDEs, at a time that is up to them.
 - **The Kotlin ecosystem plugin:** JetBrains [showed this plugin for DCL](https://youtu.be/25Ngfn9Bhqc) at KotlinConf 2026. JetBrains will archive it, at a time that is up to them.
