@@ -1,2 +1,2 @@
-[gradle-release-notes]: https://docs.gradle.org/9.10.0-milestone-2/release-notes.html
-[gradle-distribution]: https://services.gradle.org/distributions/gradle-9.10.0-milestone-2-bin.zip
+[gradle-release-notes]: https://docs.gradle.org/nightly/release-notes.html
+[gradle-distribution]: https://services.gradle.org/distributions-snapshots/gradle-9.10.0-20261215031629+0000-bin.zip
