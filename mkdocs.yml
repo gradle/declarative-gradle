@@ -122,6 +122,7 @@ markdown_extensions:
 
 plugins:
   - search
+  - glightbox
   - redirects:
       # Every page of the DCL site, which ended at the dcl-archive tag, goes to the history page,
       # except the early access preview pages, which go to their blog posts, and the code of conduct,
