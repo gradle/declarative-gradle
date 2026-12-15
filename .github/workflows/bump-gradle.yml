@@ -1,0 +1,13 @@
+name: Bump the documented Gradle
+
+# A placeholder, so that "Run workflow" can start the version of this workflow on a branch.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Not implemented yet."
