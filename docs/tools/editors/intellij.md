@@ -89,7 +89,7 @@ In the Visual editor, the IDE shows the definition of an `.xdl` file as a tree, 
 
 The editor of an `.xdl` file has three layouts, *Text*, *Text and Visual Editor* and *Visual Editor*.
 The IDE opens a file in the *Text* layout.
-To show the Visual editor, choose Tools | XDL | *Open in Visual Editor* (`Option+Shift+V`), or switch the layout in the toolbar of the editor.
+To show the Visual editor, choose Tools | XDL | *Open in Visual Editor* (`⌥⇧V` on macOS, `Alt+Shift+V` on Windows and Linux), or switch the layout in the toolbar of the editor.
 
 - **Controls:** the control of a value fits the type of its property, such as a checkbox, a text field or a list of choices.
   With the `+` button of a block, a list or a map, you add a property, an element or an entry.
