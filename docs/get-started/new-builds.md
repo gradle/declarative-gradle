@@ -142,7 +142,7 @@ The starter build has the names of the greeting sample, so the snippets of the r
 Add to it in this order, because the later snippets contain the properties that you add in the first step:
 
 1. Add properties, such as `tags` or `letterCase`, to the schema of the plugin, and read them in the reaction.
-   See [The schema](../gradle/plugins.md#the-schema) and [Reactions](../gradle/plugins.md#reactions).
+   See [Schema](../gradle/plugins.md#the-schema) and [Reactions](../gradle/plugins.md#reactions).
 2. Give a value to all the projects, in the `defaults` of the settings file.
    See [Defaults and their layers](../gradle/builds.md#defaults-and-their-layers).
 3. Ship defaults and a [preset](../glossary.md#preset), such as `friendlyGreeting`, in the [plugin descriptor](../glossary.md#plugin-descriptor).
@@ -191,7 +191,7 @@ The schema, the plugin descriptor and the reaction are in `src/main/`, as in the
 For Kotlin, the settings file also has the declarations of the Kotlin toolchain for the build classpath, and of Maven Central for the Kotlin artifacts.
 
 These project roots have no test setup, so `init` creates no tests.
-For these project roots, see [The plugin project's build](../gradle/plugins.md#build-setup).
+For these project roots, see [Build of the plugin project](../gradle/plugins.md#build-setup).
 
 ## Where to go next { #where-next }
 

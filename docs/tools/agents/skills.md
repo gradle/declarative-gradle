@@ -55,7 +55,7 @@ The agent writes new files, schemas and comments without the server, then valida
 See [Edit a file](../xdl-lsp-client.md#edit).
 
 The language server runs until you or your agent stop its process.
-See [The language server](../xdl-lsp-client.md#language-server), on the `xdl-lsp-client` page.
+See [Language server](../xdl-lsp-client.md#language-server), on the `xdl-lsp-client` page.
 
 When the Gradle version of the build does not include XDL, or outside a Gradle build, the agent uses the tools on your `PATH`.
 Without them, the agent writes XDL from the reference files of the skills, with no validation, and tells you so once.

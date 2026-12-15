@@ -40,9 +40,9 @@ With the plugin, Neovim detects the two file types, colors and folds them with t
    Press `zM` to close them all, and `za` to open or close the fold under the cursor.
 4. Add a syntax error, such as a missing closing brace, and Neovim underlines it.
    The underline comes from the language server.
-   See [The language server](#language-server).
+   See [Language server](#language-server).
 
-## The language server { #language-server }
+## Language server { #language-server }
 
 When you open an XDL file, Neovim starts the language server with `vim.lsp.start`.
 Neovim starts the first server that it finds:
@@ -142,7 +142,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 ```
 
-### The explain commands { #explain }
+### Explain commands { #explain }
 
 Neovim opens the file of `window/showDocument`, so it shows the output of [*Explain Value at Cursor*](features.md#explain-value) and [*Show Effective Definition*](features.md#show-effective-definition).
 

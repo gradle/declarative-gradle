@@ -57,7 +57,7 @@ xdl-gradle-sync sync .
 By default, the sync configures the build with the Gradle installation that holds `xdl-gradle-sync`, so the sync and the build use the same Gradle.
 In the examples below, `xdl-gradle-sync` has no path.
 
-### The commands
+### Commands
 
 ```shell title="Terminal"
 xdl-gradle-sync sync   <build-dir>   [--gradle-installation <dir>]  # discover + write universes
@@ -150,7 +150,7 @@ It becomes stale only when that composition changes, so run `sync` again in thes
    The server warns when this list differs from the manifest.
    A change of the rest of a descriptor in the workspace, such as a descriptor of an included build, requires no new sync.
    The server reads the descriptor from its file, so it uses the new defaults at once.
-   For descriptors, see [The plugin descriptor](../gradle/plugins.md#the-descriptor).
+   For descriptors, see [Plugin descriptor](../gradle/plugins.md#the-descriptor).
 
 !!! note "Schema edits require no new sync"
 
@@ -282,7 +282,7 @@ For the version check of the [Gradle skills](agents/skills.md#skills), see [Upda
 
 ## Troubleshooting { #troubleshooting }
 
-### The order of diagnosis for a root that is not valid or an unknown property
+### Order of diagnosis for a root that is not valid or an unknown property
 
 A diagnostic such as `'settings' is not a valid root`, or `unknown property 'linting'` for the block of an extension, has three possible causes.
 With the first two causes, you get the same diagnostic as with an error in the file.
@@ -290,7 +290,7 @@ Always check in this order:
 
 1. **A missing `--root <build-dir>` on the `xdl-lsp-client` call.**
    Without it, the client uses the top level of the git work tree as the workspace.
-   See [The workspace and --root](xdl-lsp-client.md#root).
+   See [Workspace and --root](xdl-lsp-client.md#root).
    This is wrong for a build inside a larger repository.
    The usual symptom is `'settings' is not a valid root`, while the manifest is correct.
    When `xdl-gradle-sync show <build-dir>` shows a correct tree, this is the cause.

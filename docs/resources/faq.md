@@ -198,4 +198,4 @@ XDL replaces the Declarative Configuration Language (DCL), the language of the e
 XDL is a new language, not a new version of DCL.
 DCL works in Gradle 9.
 On the [Roadmap](roadmap.md#incubating), Gradle 10.0 removes it.
-For what the Gradle team learned from it, and how XDL differs, see [The DCL prototype](dcl-prototype.md).
+For what the Gradle team learned from it, and how XDL differs, see [DCL prototype](dcl-prototype.md).

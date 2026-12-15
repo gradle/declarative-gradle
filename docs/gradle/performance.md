@@ -16,7 +16,7 @@ In these two cases, Gradle cannot reuse an entry of the [configuration cache](in
 <p><strong>{{ perf.profile.xdlShare }}%</strong> of the CPU samples of a build with a new daemon are in the XDL implementation</p>
 </div>
 
-## The numbers { #numbers }
+## Numbers { #numbers }
 
 In the chart, you see the time that Gradle takes to configure one build, written in three languages.
 A shorter bar means that Gradle configures the build faster.
@@ -66,7 +66,7 @@ With the Groovy DSL, the IDE gets what it requires for the build files only from
 - **After an edit of a value or of the schema of a plugin, the step is not required again with XDL.**
   It is required again only in the cases of [When to re-sync](../tools/xdl-gradle-sync.md#when-to-re-sync), such as a new plugin in the settings file.
 
-## The method of measurement { #method }
+## Method of measurement { #method }
 
 - For the configuration of the build, each run is a build of `{{ perf.method.command }}`, so Gradle configures the build and runs no task.
 - For the step in your IDE, each run for XDL is `xdl-gradle-sync sync` on the copy of the test build in XDL.

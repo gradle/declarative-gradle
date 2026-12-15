@@ -27,7 +27,7 @@ Then the agent tells you how to reload the skills, because a running agent loads
 The skills are files of the build, not of your agent.
 Each teammate gives the same request in their checkout, or you commit `.agents/skills` and `.claude/skills` with the build.
 The skills follow the [Agent Skills](https://agentskills.io/) standard, so any agent that supports it loads them from `.agents/skills`.
-For the standard, and for a filesystem without symbolic links, see [The folders of the skills](#skill-folders).
+For the standard, and for a filesystem without symbolic links, see [Folders of the skills](#skill-folders).
 
 ## Create a new build { #create }
 
@@ -173,7 +173,7 @@ Add a property with a default to a root of the plugin in build-logic, and read i
 
 The agent changes the schema and the reaction with the skill `xdl-gradle-plugin-authoring`, syncs the build, and validates the build files.
 
-## The folders of the skills { #skill-folders }
+## Folders of the skills { #skill-folders }
 
 The skills follow the [Agent Skills](https://agentskills.io/) standard.
 Each skill is a folder with a `SKILL.md` file, under `skills/` in the folder of the tools.

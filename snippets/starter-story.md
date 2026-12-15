@@ -4,7 +4,7 @@
 
 <div class="xdl-story__text" markdown>
 
-### The settings file
+### Settings file
 
 Gradle first reads the settings file.
 Then Gradle applies the plugin `com.example.greeting`, from the included build `build-logic`, and includes the project `app`.
@@ -21,7 +21,7 @@ Then Gradle applies the plugin `com.example.greeting`, from the included build `
 
 <div class="xdl-story__text" markdown>
 
-### The project file
+### Project file
 
 Next, Gradle reads the project file of `app`, a configuration in the [configuration language](/language/basics.md#two-languages).
 It holds only data, in the concepts of the domain: a greeting app, and who it greets.
@@ -38,7 +38,7 @@ It holds only data, in the concepts of the domain: a greeting app, and who it gr
 
 <div class="xdl-story__text" markdown>
 
-### The schema
+### Schema
 
 The plugin declares these concepts in its schema: `greetingApp`, its properties and their types.
 Gradle and your editor validate the project file against the schema.
@@ -56,7 +56,7 @@ Gradle and your editor validate the project file against the schema.
 
 <div class="xdl-story__text" markdown>
 
-### The plugin descriptor
+### Plugin descriptor
 
 The plugin descriptor holds the name and the description of the plugin, and lists its reaction.
 
@@ -72,7 +72,7 @@ The plugin descriptor holds the name and the description of the plugin, and list
 
 <div class="xdl-story__text" markdown>
 
-### The effective definition
+### Effective definition
 
 Gradle merges the project file with the defaults into its [effective definition](/glossary.md#effective-definition).
 It holds the value of each property and, in parentheses, its [provenance](/glossary.md#provenance), where the value comes from.
@@ -89,7 +89,7 @@ It holds the value of each property and, in parentheses, its [provenance](/gloss
 
 <div class="xdl-story__text" markdown>
 
-### The reaction
+### Reaction
 
 Gradle runs the reaction with this effective definition.
 The reaction reads it through the [facade](/glossary.md#facade) `GreetingApp`, a Java interface that Gradle generates from the schema.
@@ -107,7 +107,7 @@ It registers the task `greet`, and binds the immutable data of the effective def
 
 <div class="xdl-story__text" markdown>
 
-### The run
+### Run of `greet`
 
 When you run `greet`, it prints the greeting.
 `Hello` comes from the schema default, and `world` from the project file.

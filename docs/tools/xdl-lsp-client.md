@@ -180,7 +180,7 @@ The commands do not write new files, schemas, comments or doc comments.
 They do not make a change that no edit operation expresses either.
 Make those changes by hand, then run `validate`.
 
-## The workspace and --root { #root }
+## Workspace and --root { #root }
 
 The workspace is the folder whose `.xdls` files the language server reads, with the manifest that `xdl-gradle-sync` writes in it.
 `--root <dir>` names the workspace.
@@ -196,7 +196,7 @@ Outside a git work tree, it is `$CLAUDE_PROJECT_DIR` when this variable is set, 
 
 The options can come before or after the command.
 
-## The language server { #language-server }
+## Language server { #language-server }
 
 The client connects to a running `xdl-lsp` over a Unix socket, with a socket for each workspace.
 When no language server listens, the client starts a server, and the next runs use it.
@@ -235,5 +235,5 @@ The most frequent summaries of an exit with 2:
 - `xdl-lsp server not available`: no server listens, and no server starts within a minute.
   The reason is in the details, for example no `xdl-lsp` next to the client or on `PATH`.
 - `xdl-lsp export format mismatch` and `xdl-lsp edit planner version mismatch`: the server is of another version than the client.
-  For what to do, see [The language server](#language-server).
+  For what to do, see [Language server](#language-server).
 - `no effective definition for this document`: `effective` or `explain` received a schema, or a configuration that has syntax errors or names no root.

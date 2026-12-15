@@ -98,7 +98,7 @@ hide:
 <section class="xdl-band" markdown>
 <div class="xdl-wrap" markdown>
 
-## The definition in build files, the logic in plugins { .xdl-center }
+## Definition in build files, logic in plugins { .xdl-center }
 
 <p class="xdl-lead xdl-center" markdown="span">A build script in Kotlin or Groovy is imperative code, and can hold both what to build and how to build it. With XDL, build files hold the [build definition](glossary.md#build-definition), what to build, as declarative data, and plugins hold the [build logic](glossary.md#build-logic), how to build it.</p>
 
@@ -202,7 +202,7 @@ hide:
 
 <p class="xdl-panel__pill">Experimental</p>
 
-## The status of XDL
+## Status of XDL
 
 XDL is experimental.
 If you use XDL today, be ready to update your build at each Gradle release.
@@ -235,7 +235,7 @@ They can [wrap existing plugins](gradle/other-plugins.md#wrap).
 <section class="xdl-band" markdown>
 <div class="xdl-wrap" markdown>
 
-## The documentation { .xdl-center }
+## Documentation { .xdl-center }
 
 <div class="grid cards xdl-docs" markdown>
 
@@ -331,7 +331,7 @@ On the [Roadmap](resources/roadmap.md#incubating), Gradle 10.0 removes it.
 
 </div>
 
-[The DCL prototype&nbsp;→](resources/dcl-prototype.md){ .md-button }
+[DCL prototype&nbsp;→](resources/dcl-prototype.md){ .md-button }
 
 </div>
 

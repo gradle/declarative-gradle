@@ -36,7 +36,7 @@ code --extensionDevelopmentPath="$(pwd)"
 
 VS Code opens a second window, with the extension active.
 
-## The language server { #language-server }
+## Language server { #language-server }
 
 In a trusted workspace, VS Code starts the language server of the build's Gradle installation.
 It searches for `gradlew` in the first folder of the workspace and above it.
