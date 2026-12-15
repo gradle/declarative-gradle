@@ -67,7 +67,7 @@ Each shortcut is the default of macOS first, then the default of Windows and Lin
 | --- | --- |
 | Diagnostics | The IDE underlines the errors. |
 | Completion | The IDE offers it as you type. To open it, use *Basic* (`⌃Space` / `Ctrl+Space`). |
-| Hover | Hover with the mouse, or *Quick Documentation* (`F1`). |
+| Hover | Hover with the mouse, or *Quick Documentation* (`F1` / `Ctrl+Q`). |
 | Go to definition | *Go to Declaration or Usages* (`⌘B` / `Ctrl+B`), or `⌘`+click / `Ctrl`+click. |
 | Find references | *Find Usages* (`⌥F7` / `Alt+F7`). |
 | Rename | *Rename* (`⇧F6` / `Shift+F6`), in a dialog of LSP4IJ. |
