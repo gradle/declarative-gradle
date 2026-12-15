@@ -11,6 +11,8 @@ It finds the server, and registers the file types, the [initialization options](
 The plugin depends on LSP4IJ.
 It is a GitHub release of gradle/xdl, and not on JetBrains Marketplace, so you install it from its `.zip` file.
 
+![IntelliJ IDEA with the project file of the gateway of Acme Store, the sample build, in the text editor](../../assets/editors/intellij/text-editor.png){ loading=lazy }
+
 !!! info "Requirements"
 
     - IntelliJ IDEA 2026.2 or later, or Android Studio Rabbit 2026.2 or later;
@@ -58,40 +60,54 @@ To run another server, such as a server that you built from gradle/xdl, name its
 ## Features { #features }
 
 For a description of each feature, see [Editor features](features.md).
-In the IDE, you use the features in this way, with the default keys of macOS:
+In the IDE, you use the features in this way, with the default keys:
 
 | Feature | In the IDE |
 | --- | --- |
 | Diagnostics | The IDE underlines the errors. |
-| Completion | The IDE offers it as you type. To open it, use *Basic* (`Ctrl+Space`). |
-| Hover | Hover with the mouse, or *Quick Documentation* (`F1`). |
-| Go to definition | *Go to Declaration or Usages* (`Cmd+B`), or `Cmd`+click. |
-| Find references | *Find Usages* (`Option+F7`). |
-| Rename | *Rename* (`Shift+F6`), in a dialog of LSP4IJ. |
-| The outline | *File Structure* (`Cmd+F12`), or the breadcrumbs. |
-| Formatting | *Reformat Code* (`Option+Cmd+L`). |
-| Workspace symbols | *Go to Symbol* (`Option+Cmd+O`). |
-| Type hierarchy | *Type Hierarchy* (`Ctrl+H`), in a schema. |
-| Folding | The arrows in the gutter, or *Collapse All* (`Shift+Cmd+-`) and *Expand All* (`Shift+Cmd+=`). |
+| Completion | The IDE offers it as you type. To open it, use *Basic* (<kbd>⌃</kbd><kbd>Space</kbd> on Mac, <kbd>Ctrl</kbd><kbd>Space</kbd> on PC). |
+| Hover | Hover with the mouse, or *Quick Documentation* (<kbd>F1</kbd> on Mac, <kbd>Ctrl</kbd><kbd>Q</kbd> on PC). |
+| Go to definition | *Go to Declaration or Usages* (<kbd>⌘</kbd><kbd>B</kbd> on Mac, <kbd>Ctrl</kbd><kbd>B</kbd> on PC), or <kbd>⌘</kbd>+click on Mac, <kbd>Ctrl</kbd>+click on PC. |
+| Find references | *Find Usages* (<kbd>⌥</kbd><kbd>F7</kbd> on Mac, <kbd>Alt</kbd><kbd>F7</kbd> on PC). |
+| Rename | *Rename* (<kbd>⇧</kbd><kbd>F6</kbd> on Mac, <kbd>Shift</kbd><kbd>F6</kbd> on PC), in a dialog of LSP4IJ. |
+| The outline | *File Structure* (<kbd>⌘</kbd><kbd>F12</kbd> on Mac, <kbd>Ctrl</kbd><kbd>F12</kbd> on PC), or the breadcrumbs. |
+| Formatting | *Reformat Code* (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>L</kbd> on Mac, <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>L</kbd> on PC). |
+| Workspace symbols | *Go to Symbol* (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>O</kbd> on Mac, <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>N</kbd> on PC). |
+| Type hierarchy | *Type Hierarchy* (<kbd>⌃</kbd><kbd>H</kbd> on Mac, <kbd>Ctrl</kbd><kbd>H</kbd> on PC), in a schema. |
+| Folding | The arrows in the gutter, or *Collapse All* (<kbd>⇧</kbd><kbd>⌘</kbd><kbd>-</kbd> on Mac, <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>-</kbd> on PC) and *Expand All* (<kbd>⇧</kbd><kbd>⌘</kbd><kbd>=</kbd> on Mac, <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>=</kbd> on PC). |
 | Indent as you type | The IDE indents the line as you type. |
-| Code actions | *Show Context Actions* (`Option+Enter`), or the light bulb. |
+| Code actions | *Show Context Actions* (<kbd>⌥</kbd><kbd>↩</kbd> on Mac, <kbd>Alt</kbd><kbd>Enter</kbd> on PC), or the light bulb. |
 | Code lenses | The IDE shows them as Code Vision items, above their lines. Click an item to run it. |
 | Inlay hints | The IDE shows them, with the initialization options of the plugin. |
 | Explain values | *Explain Value at Cursor* and *Show Effective Definition*, in the Tools \| XDL menu and in the context menu of an `.xdl` file. You can also click their code lenses. |
+
+## The Visual editor { #visual-editor }
+
+In the Visual editor, the IDE shows the definition of an `.xdl` file as a tree, with a control for each value.
+
+![IntelliJ IDEA with the same project file in the Text and Visual Editor layout, the text on the left and the Visual editor on the right](../../assets/editors/intellij/visual-editor.png){ loading=lazy }
+
+The editor of an `.xdl` file has three layouts, *Text*, *Text and Visual Editor* and *Visual Editor*.
+The IDE opens a file in the *Text* layout.
+To show the Visual editor, choose Tools | XDL | *Open in Visual Editor* (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>V</kbd> on Mac, <kbd>Alt</kbd><kbd>Shift</kbd><kbd>V</kbd> on PC), or switch the layout in the toolbar of the editor.
+
+- **Controls:** the control of a value fits the type of its property, such as a checkbox, a text field or a list of choices.
+  With the `+` button of a block, a list or a map, you add a property, an element or an entry.
+- **An edit that replaces text:** some edits replace a part of the file, such as a switch to another root, or a preset that you apply.
+  The IDE shows the change of such an edit first, and applies it only when you choose *Apply*.
 
 ## The IntelliJ XDL plugin { #intellij-xdl-plugin }
 
 - **File types:** XDLS and XDL, each with its icon.
   The IDE shows a `*.gradle.xdl` file with the Gradle icon.
   When another file type, such as Text, has a `*.xdl` pattern in Settings | Editor | File Types, the IDE uses that file type instead.
-- **The Visual editor:** the IDE opens an `.xdl` file in an editor with three layouts, *Text*, *Text and Visual Editor* and *Visual Editor*.
-  In the Visual editor, the IDE shows the document as a tree, with controls to edit the file.
-  To open it, choose Tools | XDL | *Open in Visual Editor* (`Option+Shift+V`).
+- **The Visual editor:** the IDE shows an `.xdl` file as a tree, with controls to edit the file.
+  See [The Visual editor](#visual-editor).
 - **Completion of class names:** in a `ClassRef` value, the IDE completes the names of the classes of the project and of its libraries.
   An entry of the `reactions` list of a [plugin descriptor](../../gradle/plugins.md#the-descriptor) is such a value.
   This completion requires the language server of a Gradle installation, and the Java plugin of the IDE.
 - **Completion on `:`:** when you type `:` where a symbol starts, such as after a property name, the IDE opens the completion at once.
-- **Comments:** with *Comment with Line Comment* (`Cmd+/` or `Ctrl+/`), the IDE adds or removes `//` on the selected lines.
+- **Comments:** with *Comment with Line Comment* (<kbd>⌘</kbd><kbd>/</kbd> on Mac, <kbd>Ctrl</kbd><kbd>/</kbd> on PC), the IDE adds or removes `//` on the selected lines.
   When you press Enter in a `//` comment, the IDE continues the comment.
 
 ## Initialization options { #options }
