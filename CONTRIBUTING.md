@@ -578,6 +578,10 @@ A word that the specification defines as a term, such as poison, floor or seal, 
 Write a range in words, such as "lines 5 to 11", never with `..` or in interval notation.
 A symbol has several readings, and the reader has to find the right reading.
 Write a menu path as IntelliJ IDEA shows it, with `|` between its items, such as Settings | Languages & Frameworks.
+Write each key of a shortcut in a `<kbd>` element, with nothing between the keys.
+For macOS, write the symbols of the modifiers, such as `<kbd>⌥</kbd><kbd>⌘</kbd><kbd>L</kbd>`.
+For Windows and Linux, write the names of the keys, such as `<kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>L</kbd>`.
+Give both shortcuts, as "… on Mac, … on PC", where PC stands for Windows and Linux.
 
 **6.6** A link or a button to read on, such as "Read the guide", can end with `→`.
 There, the arrow marks the link and stands for no word.

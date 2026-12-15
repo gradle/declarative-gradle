@@ -60,24 +60,23 @@ To run another server, such as a server that you built from gradle/xdl, name its
 ## Features { #features }
 
 For a description of each feature, see [Editor features](features.md).
-In the IDE, you use the features in this way.
-Each shortcut is the default of macOS first, then the default of Windows and Linux:
+In the IDE, you use the features in this way, with the default keys:
 
 | Feature | In the IDE |
 | --- | --- |
 | Diagnostics | The IDE underlines the errors. |
-| Completion | The IDE offers it as you type. To open it, use *Basic* (`⌃Space` / `Ctrl+Space`). |
-| Hover | Hover with the mouse, or *Quick Documentation* (`F1` / `Ctrl+Q`). |
-| Go to definition | *Go to Declaration or Usages* (`⌘B` / `Ctrl+B`), or `⌘`+click / `Ctrl`+click. |
-| Find references | *Find Usages* (`⌥F7` / `Alt+F7`). |
-| Rename | *Rename* (`⇧F6` / `Shift+F6`), in a dialog of LSP4IJ. |
-| The outline | *File Structure* (`⌘F12` / `Ctrl+F12`), or the breadcrumbs. |
-| Formatting | *Reformat Code* (`⌥⌘L` / `Ctrl+Alt+L`). |
-| Workspace symbols | *Go to Symbol* (`⌥⌘O` / `Ctrl+Alt+Shift+N`). |
-| Type hierarchy | *Type Hierarchy* (`⌃H` / `Ctrl+H`), in a schema. |
-| Folding | The arrows in the gutter, or *Collapse All* (`⇧⌘-` / `Ctrl+Shift+-`) and *Expand All* (`⇧⌘=` / `Ctrl+Shift+=`). |
+| Completion | The IDE offers it as you type. To open it, use *Basic* (<kbd>⌃</kbd><kbd>Space</kbd> on Mac, <kbd>Ctrl</kbd><kbd>Space</kbd> on PC). |
+| Hover | Hover with the mouse, or *Quick Documentation* (<kbd>F1</kbd> on Mac, <kbd>Ctrl</kbd><kbd>Q</kbd> on PC). |
+| Go to definition | *Go to Declaration or Usages* (<kbd>⌘</kbd><kbd>B</kbd> on Mac, <kbd>Ctrl</kbd><kbd>B</kbd> on PC), or <kbd>⌘</kbd>+click on Mac, <kbd>Ctrl</kbd>+click on PC. |
+| Find references | *Find Usages* (<kbd>⌥</kbd><kbd>F7</kbd> on Mac, <kbd>Alt</kbd><kbd>F7</kbd> on PC). |
+| Rename | *Rename* (<kbd>⇧</kbd><kbd>F6</kbd> on Mac, <kbd>Shift</kbd><kbd>F6</kbd> on PC), in a dialog of LSP4IJ. |
+| The outline | *File Structure* (<kbd>⌘</kbd><kbd>F12</kbd> on Mac, <kbd>Ctrl</kbd><kbd>F12</kbd> on PC), or the breadcrumbs. |
+| Formatting | *Reformat Code* (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>L</kbd> on Mac, <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>L</kbd> on PC). |
+| Workspace symbols | *Go to Symbol* (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>O</kbd> on Mac, <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>N</kbd> on PC). |
+| Type hierarchy | *Type Hierarchy* (<kbd>⌃</kbd><kbd>H</kbd> on Mac, <kbd>Ctrl</kbd><kbd>H</kbd> on PC), in a schema. |
+| Folding | The arrows in the gutter, or *Collapse All* (<kbd>⇧</kbd><kbd>⌘</kbd><kbd>-</kbd> on Mac, <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>-</kbd> on PC) and *Expand All* (<kbd>⇧</kbd><kbd>⌘</kbd><kbd>=</kbd> on Mac, <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>=</kbd> on PC). |
 | Indent as you type | The IDE indents the line as you type. |
-| Code actions | *Show Context Actions* (`⌥↩` / `Alt+Enter`), or the light bulb. |
+| Code actions | *Show Context Actions* (<kbd>⌥</kbd><kbd>↩</kbd> on Mac, <kbd>Alt</kbd><kbd>Enter</kbd> on PC), or the light bulb. |
 | Code lenses | The IDE shows them as Code Vision items, above their lines. Click an item to run it. |
 | Inlay hints | The IDE shows them, with the initialization options of the plugin. |
 | Explain values | *Explain Value at Cursor* and *Show Effective Definition*, in the Tools \| XDL menu and in the context menu of an `.xdl` file. You can also click their code lenses. |
@@ -90,7 +89,7 @@ In the Visual editor, the IDE shows the definition of an `.xdl` file as a tree, 
 
 The editor of an `.xdl` file has three layouts, *Text*, *Text and Visual Editor* and *Visual Editor*.
 The IDE opens a file in the *Text* layout.
-To show the Visual editor, choose Tools | XDL | *Open in Visual Editor* (`⌥⇧V` on macOS, `Alt+Shift+V` on Windows and Linux), or switch the layout in the toolbar of the editor.
+To show the Visual editor, choose Tools | XDL | *Open in Visual Editor* (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>V</kbd> on Mac, <kbd>Alt</kbd><kbd>Shift</kbd><kbd>V</kbd> on PC), or switch the layout in the toolbar of the editor.
 
 - **Controls:** the control of a value fits the type of its property, such as a checkbox, a text field or a list of choices.
   With the `+` button of a block, a list or a map, you add a property, an element or an entry.
@@ -108,7 +107,7 @@ To show the Visual editor, choose Tools | XDL | *Open in Visual Editor* (`⌥⇧
   An entry of the `reactions` list of a [plugin descriptor](../../gradle/plugins.md#the-descriptor) is such a value.
   This completion requires the language server of a Gradle installation, and the Java plugin of the IDE.
 - **Completion on `:`:** when you type `:` where a symbol starts, such as after a property name, the IDE opens the completion at once.
-- **Comments:** with *Comment with Line Comment* (`⌘/` on macOS, `Ctrl+/` on Windows and Linux), the IDE adds or removes `//` on the selected lines.
+- **Comments:** with *Comment with Line Comment* (<kbd>⌘</kbd><kbd>/</kbd> on Mac, <kbd>Ctrl</kbd><kbd>/</kbd> on PC), the IDE adds or removes `//` on the selected lines.
   When you press Enter in a `//` comment, the IDE continues the comment.
 
 ## Initialization options { #options }
