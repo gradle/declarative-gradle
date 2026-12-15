@@ -60,23 +60,24 @@ To run another server, such as a server that you built from gradle/xdl, name its
 ## Features { #features }
 
 For a description of each feature, see [Editor features](features.md).
-In the IDE, you use the features in this way, with the default keys of macOS:
+In the IDE, you use the features in this way.
+Each shortcut is the default of macOS first, then the default of Windows and Linux:
 
 | Feature | In the IDE |
 | --- | --- |
 | Diagnostics | The IDE underlines the errors. |
-| Completion | The IDE offers it as you type. To open it, use *Basic* (`Ctrl+Space`). |
+| Completion | The IDE offers it as you type. To open it, use *Basic* (`⌃Space` / `Ctrl+Space`). |
 | Hover | Hover with the mouse, or *Quick Documentation* (`F1`). |
-| Go to definition | *Go to Declaration or Usages* (`Cmd+B`), or `Cmd`+click. |
-| Find references | *Find Usages* (`Option+F7`). |
-| Rename | *Rename* (`Shift+F6`), in a dialog of LSP4IJ. |
-| The outline | *File Structure* (`Cmd+F12`), or the breadcrumbs. |
-| Formatting | *Reformat Code* (`Option+Cmd+L`). |
-| Workspace symbols | *Go to Symbol* (`Option+Cmd+O`). |
-| Type hierarchy | *Type Hierarchy* (`Ctrl+H`), in a schema. |
-| Folding | The arrows in the gutter, or *Collapse All* (`Shift+Cmd+-`) and *Expand All* (`Shift+Cmd+=`). |
+| Go to definition | *Go to Declaration or Usages* (`⌘B` / `Ctrl+B`), or `⌘`+click / `Ctrl`+click. |
+| Find references | *Find Usages* (`⌥F7` / `Alt+F7`). |
+| Rename | *Rename* (`⇧F6` / `Shift+F6`), in a dialog of LSP4IJ. |
+| The outline | *File Structure* (`⌘F12` / `Ctrl+F12`), or the breadcrumbs. |
+| Formatting | *Reformat Code* (`⌥⌘L` / `Ctrl+Alt+L`). |
+| Workspace symbols | *Go to Symbol* (`⌥⌘O` / `Ctrl+Alt+Shift+N`). |
+| Type hierarchy | *Type Hierarchy* (`⌃H` / `Ctrl+H`), in a schema. |
+| Folding | The arrows in the gutter, or *Collapse All* (`⇧⌘-` / `Ctrl+Shift+-`) and *Expand All* (`⇧⌘=` / `Ctrl+Shift+=`). |
 | Indent as you type | The IDE indents the line as you type. |
-| Code actions | *Show Context Actions* (`Option+Enter`), or the light bulb. |
+| Code actions | *Show Context Actions* (`⌥↩` / `Alt+Enter`), or the light bulb. |
 | Code lenses | The IDE shows them as Code Vision items, above their lines. Click an item to run it. |
 | Inlay hints | The IDE shows them, with the initialization options of the plugin. |
 | Explain values | *Explain Value at Cursor* and *Show Effective Definition*, in the Tools \| XDL menu and in the context menu of an `.xdl` file. You can also click their code lenses. |
@@ -107,7 +108,7 @@ To show the Visual editor, choose Tools | XDL | *Open in Visual Editor* (`⌥⇧
   An entry of the `reactions` list of a [plugin descriptor](../../gradle/plugins.md#the-descriptor) is such a value.
   This completion requires the language server of a Gradle installation, and the Java plugin of the IDE.
 - **Completion on `:`:** when you type `:` where a symbol starts, such as after a property name, the IDE opens the completion at once.
-- **Comments:** with *Comment with Line Comment* (`Cmd+/` or `Ctrl+/`), the IDE adds or removes `//` on the selected lines.
+- **Comments:** with *Comment with Line Comment* (`⌘/` on macOS, `Ctrl+/` on Windows and Linux), the IDE adds or removes `//` on the selected lines.
   When you press Enter in a `//` comment, the IDE continues the comment.
 
 ## Initialization options { #options }
