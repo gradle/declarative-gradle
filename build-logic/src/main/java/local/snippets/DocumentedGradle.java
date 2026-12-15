@@ -35,6 +35,8 @@ public abstract class DocumentedGradle implements ValueSource<String, Documented
 
         Property<String> getFloor();
 
+        Property<String> getCeiling();
+
         Property<String> getGradleVersionOverride();
 
         Property<String> getGradleInstallationOverride();
@@ -102,7 +104,8 @@ public abstract class DocumentedGradle implements ValueSource<String, Documented
                         + ". Run without --offline, or pass -PgradleVersion or -PgradleInstallation.");
             }
             Distributions.Candidate candidate = Distributions.newest(
-                    Distributions.get(Distributions.VERSIONS_URL), parameters.getStream().get(), parameters.getFloor().get());
+                    Distributions.get(Distributions.VERSIONS_URL), parameters.getStream().get(), parameters.getFloor().get(),
+                    parameters.getCeiling().get());
             File installation = Distributions.install(candidate.version(), candidate.downloadUrl(), cache, offline);
             return new Resolved(candidate.version(), candidate.downloadUrl(), installation).text();
         }

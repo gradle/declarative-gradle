@@ -2,6 +2,7 @@ snippets {
   gradle {
     stream "milestone"
     floor "9.10.0"
+    ceiling "10.0.0"
   }
   acme {
     repository "https://github.com/gradle/xdl-sample-build"

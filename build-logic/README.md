@@ -30,7 +30,7 @@ So a check updates no file.
 
 ### Versions
 
-By default, the plugin uses the newest Gradle version of the stream in `automation/snippets/build.gradle.xdl`, at or above its floor.
+By default, the plugin uses the newest Gradle version of the stream in `automation/snippets/build.gradle.xdl`, at or above its floor and below its ceiling.
 `updateSnippets` records this version, and the commit of Acme Store with its tag, in `snippets/sources.properties`.
 `check` reads the versions from this file, so it does not fail after the release of a new Gradle version.
 
@@ -67,7 +67,7 @@ Two builds of the bundle from one commit can differ in the order of the interfac
 
 `updateSnippets` and `check` fail when:
 
-- no Gradle version matches the stream and the floor;
+- no Gradle version matches the stream, the floor and the ceiling;
 - one of the XDL tools is not in the `tools/` folder of the Gradle installation, or in the folder that `-Ptools` names;
 - the `projects` task of Acme Store fails with this Gradle version, which `checkAcme` runs before `generateAcmeSnippets`;
 - a run of `gradle init`, or the build of its output, fails;
