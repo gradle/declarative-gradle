@@ -136,6 +136,7 @@ public class SnippetsReaction implements Reaction<Snippets, Project> {
             parameters.getOffline().set(offline);
             parameters.getStream().set(gradle.stream());
             parameters.getFloor().set(gradle.floor());
+            parameters.getCeiling().set(gradle.ceiling());
             parameters.getGradleVersionOverride().set(providers.gradleProperty("gradleVersion"));
             parameters.getGradleInstallationOverride().set(providers.gradleProperty("gradleInstallation"));
             parameters.getLockFile().set(root.file("snippets/sources.properties"));

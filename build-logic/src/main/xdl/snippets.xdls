@@ -31,6 +31,9 @@ record GradleSource {
   /// The lowest version that `updateSnippets` takes, such as `9.10.0`, compared by its major, minor and patch numbers
   /// only.
   floor: String
+  /// The lowest version that `updateSnippets` leaves out, such as `10.0.0`, compared by its major, minor and patch
+  /// numbers only. It is above the floor.
+  ceiling: String
 }
 
 record SourceFile {

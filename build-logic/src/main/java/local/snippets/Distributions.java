@@ -63,13 +63,18 @@ final class Distributions {
     record Candidate(String version, String downloadUrl) {
     }
 
-    static Candidate newest(String versionsJson, String stream, String floor) {
+    static Candidate newest(String versionsJson, String stream, String floor, String ceiling) {
         int maximum = STREAMS.indexOf(stream);
         if (maximum < 0) {
             throw new GradleException("Unknown stream '" + stream + "'. The streams are " + String.join(", ", STREAMS) + ".");
         }
         int[] floorBase = base(floor)
                 .orElseThrow(() -> new GradleException("The floor '" + floor + "' is not a Gradle version."));
+        int[] ceilingBase = base(ceiling)
+                .orElseThrow(() -> new GradleException("The ceiling '" + ceiling + "' is not a Gradle version."));
+        if (compare(ceilingBase, floorBase) <= 0) {
+            throw new GradleException("The ceiling '" + ceiling + "' is not above the floor '" + floor + "'.");
+        }
         JsonElement parsed = JsonParser.parseString(versionsJson);
         if (!parsed.isJsonArray()) {
             throw new GradleException(VERSIONS_URL + " did not return a list.");
@@ -82,12 +87,14 @@ final class Distributions {
                     int rank = rank(entry);
                     return rank >= 0 && rank <= maximum;
                 })
-                .filter(entry -> base(text(entry, "version")).map(b -> compare(b, floorBase) >= 0).orElse(false))
+                .filter(entry -> base(text(entry, "version"))
+                        .map(b -> compare(b, floorBase) >= 0 && compare(b, ceilingBase) < 0)
+                        .orElse(false))
                 .max(Comparator
                         .<JsonObject, int[]>comparing(entry -> base(text(entry, "version")).orElseThrow(), Distributions::compare)
                         .thenComparing(entry -> text(entry, "buildTime")));
         JsonObject entry = best.orElseThrow(() -> new GradleException("No Gradle version in the " + stream
-                + " stream at or above " + floor + " in " + VERSIONS_URL + "."));
+                + " stream at or above " + floor + " and below " + ceiling + " in " + VERSIONS_URL + "."));
         String version = text(entry, "version");
         String downloadUrl = text(entry, "downloadUrl");
         return new Candidate(version, downloadUrl.isEmpty() ? url(version) : downloadUrl);

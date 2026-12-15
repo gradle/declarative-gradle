@@ -85,7 +85,8 @@ Then run `mkdocs build --strict`, which fails when the new report lacks a scenar
 Then read the pages that show performance numbers again, because a sentence about the old numbers can be false for the new ones.
 
 By default, `updateSnippets` uses the newest Gradle version of the stream that you set in `automation/snippets/build.gradle.xdl`.
-This version is at least the lowest Gradle version of that file.
+This version is at or above the floor of that file, and below its ceiling.
+The ceiling excludes the versions of a newer Gradle line, such as the milestones of the next major version, until you raise it.
 With these Gradle properties, you change its sources:
 
 - `-PgradleVersion=<version>`: a version from services.gradle.org.
