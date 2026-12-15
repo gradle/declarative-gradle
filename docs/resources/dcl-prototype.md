@@ -154,7 +154,7 @@ For the steps of a migration, see [Migrate an existing build](../get-started/exi
     - the language server of DCL, `gradle/declarative-lsp`, and its extension for VS Code, `gradle/declarative-vscode-extension`.
 - **Eclipse:** the Gradle team will remove the support for DCL from Buildship.
 - **Android Studio and IntelliJ IDEA:** Google and JetBrains will remove the support for DCL from these IDEs, at a time that is up to them.
-- **The Kotlin ecosystem plugin:** JetBrains [showed this plugin for DCL](https://youtu.be/25Ngfn9Bhqc) at KotlinConf 2026. JetBrains will archive it, at a time that is up to them.
+- **The Kotlin ecosystem plugin:** JetBrains [showed this plugin for DCL](https://youtu.be/25Ngfn9Bhqc) at KotlinConf 2026. JetBrains will adapt it to XDL.
 
 ## Timeline { #timeline }
 
