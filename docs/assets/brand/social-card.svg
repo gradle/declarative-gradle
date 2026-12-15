@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- The image of the site for link previews, as the first look of the home page: the navy with its
+       radial wash, the Gradle and XDL lockup, and the title. Render it with
+       `rsvg-convert -w 1200 -h 630 social-card.svg -o social-card.png`, with the Lato font installed. -->
+  <defs>
+    <radialGradient id="washBlue" cx="0" cy="0" r="700" gradientUnits="userSpaceOnUse" gradientTransform="translate(120 0) scale(1 0.6)">
+      <stop offset="0" stop-color="#4a8fbd" stop-opacity="0.55"/>
+      <stop offset="0.7" stop-color="#4a8fbd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="washTeal" cx="0" cy="0" r="700" gradientUnits="userSpaceOnUse" gradientTransform="translate(1080 63) scale(1 0.6)">
+      <stop offset="0" stop-color="#4dc9c0" stop-opacity="0.22"/>
+      <stop offset="0.7" stop-color="#4dc9c0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGradient" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#4dc9c0"/>
+      <stop offset="1" stop-color="#77def0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#1f2b56"/>
+  <rect width="1200" height="630" fill="url(#washBlue)"/>
+  <rect width="1200" height="630" fill="url(#washTeal)"/>
+  <svg x="488.4" y="104" width="98.1" height="72" viewBox="0 0 248 182">
+    <defs><linearGradient id="gradleBrand" x1="31.8" y1="-96.3" x2="205.2" y2="140.3" gradientTransform="translate(0 73)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#209bc4"></stop><stop offset="1" stop-color="#4dc9c0"></stop></linearGradient></defs>
+<path fill="url(#gradleBrand)" d="M234.5,11.6c-15-15-39.2-15.4-54.6-.9-.7.7-1.2,1.6-1.2,2.7,0,1,.4,2,1.1,2.7l5,4.9c1.3,1.3,3.4,1.5,4.9.3,3.9-2.9,8.6-4.5,13.5-4.5,12.4,0,22.5,10.1,22.5,22.5s-2.4,11.7-6.6,15.9c-31.1,31.3-72.9-56.1-167.4-11.2-6.4,3-9.2,10.6-6.2,17,.2.3.3.7.5,1l16.2,28c3.5,6.1,11.2,8.2,17.4,4.8l.4-.2-.3.2,7.2-4c8-5,15.6-10.6,22.7-16.8,1.4-1.3,3.6-1.4,5.2-.2,1.6,1.3,1.8,3.6.5,5.2-.2.2-.3.4-.5.5-7.4,6.6-15.3,12.6-23.7,17.8h-.3c0,.1-7.2,4.1-7.2,4.1-3,1.7-6.4,2.6-9.9,2.6-7.3,0-14.1-3.9-17.8-10.2l-15.4-26.4C10.9,88.3-7,128.3,2.6,178.9c.3,1.8,1.9,3,3.7,3h17.4c1.9,0,3.6-1.3,3.8-3.3,1.8-14,14.7-23.9,28.7-22.1,11.5,1.5,20.6,10.6,22.1,22.1.2,1.8,1.8,3.2,3.6,3.3h17c1.9,0,3.5-1.4,3.7-3.3,1.8-14,14.6-23.9,28.6-22.1,11.6,1.5,20.7,10.6,22.2,22.1.2,1.9,1.8,3.3,3.7,3.3h16.8c2,0,3.7-1.6,3.7-3.7.4-23.7,6.8-50.9,25-64.5,63-47.1,46.4-87.6,31.8-102.2h0ZM170.2,82.9h0s-12-6.1-12-6.1c0-4.2,3.4-7.6,7.5-7.6,4.2,0,7.6,3.3,7.6,7.5,0,2.4-1.1,4.7-3.1,6.1Z"></path>
+  </svg>
+  <rect x="612.6" y="104" width="1" height="72" fill="#ffffff" fill-opacity="0.28"/>
+  <svg x="639.6" y="104" width="72" height="72" viewBox="1 1 14 14">
+    <defs><linearGradient id="xdlBrand" x1="1.75" y1="1.65" x2="14.25" y2="14.35" gradientUnits="userSpaceOnUse"><stop stop-color="#209BC4"/><stop offset="1" stop-color="#4DC9C0"/></linearGradient></defs><path d="M8 6.78L14.25 10.57 8 14.35 1.75 10.57Z" fill="#142B32" stroke="#22626C" stroke-width="1.3" stroke-linejoin="round"/><path d="M1.75 10.57L8 6.78L14.25 10.57" stroke="url(#xdlBrand)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 1.65L14.25 5.43 8 9.22 1.75 5.43Z" fill="#142B32" stroke="#22626C" stroke-width="1.3" stroke-linejoin="round"/><path d="M1.75 5.43L8 9.22L14.25 5.43" stroke="url(#xdlBrand)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <g font-family="Lato" text-anchor="middle">
+    <text x="600" y="262" font-size="22" font-weight="700" letter-spacing="2.2" fill="#77def0">DECLARATIVE GRADLE WITH XDL</text>
+    <text x="600" y="362" font-size="84" font-weight="900" letter-spacing="-2.5" fill="#ffffff">Understandable builds</text>
+    <text x="600" y="456" font-size="84" font-weight="900" letter-spacing="-2.5" fill="url(#titleGradient)">for people and agents</text>
+    <text x="600" y="560" font-size="26" font-weight="700" fill="#ffffff" fill-opacity="0.7">declarative.gradle.org</text>
+  </g>
+</svg>
