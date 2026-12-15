@@ -13,7 +13,8 @@ writes the markup of Material for MkDocs in plain Markdown:
 - the copy of "Performance" has the table of its chart, and not the chart.
 
 The hook rewrites each link to a page with a copy into a link to the copy, and keeps every link
-of the site relative. The home page and the playground have no copy.
+of the site relative. It drops the link that mkdocs-glightbox puts around each image, and keeps
+the image. The home page and the playground have no copy.
 
 /llms.txt holds the list of the pages of the nav, in the format of llmstxt.org, each with the
 `description` of its front matter. For a page of /llms.txt with no description, the hook logs a
@@ -127,6 +128,8 @@ def on_page_content(html, page, config, files):
 
     for link in soup.select("a.headerlink"):
         link.decompose()
+    for link in soup.select("a.glightbox"):
+        link.unwrap()
     for tag in soup.select("h2[id], h3[id], h4[id], h5[id], h6[id], dt[id]"):
         ids.append(tag["id"])
         tag.append(f" XDLID{len(ids) - 1}X")
