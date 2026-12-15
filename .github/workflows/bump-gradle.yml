@@ -1,13 +1,139 @@
 name: Bump the documented Gradle
 
-# A placeholder, so that "Run workflow" can start the version of this workflow on a branch.
+# Each day, this workflow opens a pull request when updateSnippets finds a newer Gradle version, or updates the open pull
+# request. A maintainer approves the runs of the pull request, checks it and merges it (CONTRIBUTING.md, "Pull requests
+# for a new Gradle version").
 on:
+  schedule:
+    - cron: '23 5 * * *'
   workflow_dispatch:
+    inputs:
+      gradle-version:
+        description: 'A Gradle version to take instead of the newest version, for a test run'
+        required: false
+        type: string
+      base:
+        description: 'The base branch of the pull request instead of the branch of the run, for a test run'
+        required: false
+        type: string
 
 permissions: {}
+
+concurrency:
+  group: bump-gradle-${{ inputs.base || github.ref_name }}
 
 jobs:
   bump:
     runs-on: ubuntu-latest
+    env:
+      # The base branch of the pull request is the branch of the run, unless the input base names another branch.
+      BASE: ${{ inputs.base || github.ref_name }}
+      # The name of the pull request branch includes the base branch. In a test run on another branch, the workflow then
+      # does not reset the pull request branch of main.
+      BRANCH: bump-gradle/${{ inputs.base || github.ref_name }}
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - run: echo "Not implemented yet."
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      # updateSnippets takes the newest version of the stream between the floor and the ceiling of
+      # automation/snippets/build.gradle.xdl. The current wrapper runs the build.
+      # The workflow runs the other steps only for a version that neither the base branch nor the pull request branch
+      # holds. create-pull-request resets its branch when the content of the branch differs from its changes. With this
+      # check, the workflow keeps the fixes that a maintainer pushes to the pull request branch.
+      - name: Update the snippets
+        id: snippets
+        env:
+          GRADLE_VERSION: ${{ inputs.gradle-version }}
+        run: |
+          version() { sed -n 's/^gradleVersion=//p'; }
+          git fetch --quiet --depth=1 origin "refs/heads/$BASE"
+          before=$(git show FETCH_HEAD:snippets/sources.properties | version)
+          ./gradlew updateSnippets ${GRADLE_VERSION:+"-PgradleVersion=$GRADLE_VERSION"}
+          after=$(version < snippets/sources.properties)
+          echo "The documented Gradle of $BASE is $before, and the newest version is $after."
+          if [ "$before" = "$after" ]; then
+            exit 0
+          fi
+          if git fetch --quiet --depth=1 origin "refs/heads/$BRANCH"; then
+            open=$(git show FETCH_HEAD:snippets/sources.properties | version)
+            if [ "$open" = "$after" ]; then
+              echo "The branch $BRANCH already holds Gradle $after."
+              exit 0
+            fi
+          fi
+          echo "version=$after" >> "$GITHUB_OUTPUT"
+
+      # The workflow passes the URL of the distribution that updateSnippets records, so that the wrapper downloads that
+      # distribution. The Gradle of the current wrapper runs this build. Of the wrapper files, only
+      # gradle-wrapper.properties changes.
+      - name: Set the wrapper to the new version
+        id: distribution
+        if: steps.snippets.outputs.version != ''
+        run: |
+          url=$(sed -n 's/^gradleDistributionUrl=//p' snippets/sources.properties)
+          sum=$(curl --fail --silent --show-error --location "$url.sha256")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "sum=$sum" >> "$GITHUB_OUTPUT"
+          ./gradlew wrapper --gradle-distribution-url "$url" --gradle-distribution-sha256-sum "$sum"
+
+      # The new Gradle runs this build, and writes its wrapper files. This step fails when the snippet build does not
+      # configure on the new Gradle. Then the workflow still opens the pull request, and says so in its body.
+      - name: Write the wrapper of the new version
+        id: wrapper
+        if: steps.snippets.outputs.version != ''
+        continue-on-error: true
+        env:
+          URL: ${{ steps.distribution.outputs.url }}
+          SUM: ${{ steps.distribution.outputs.sum }}
+        run: ./gradlew wrapper --gradle-distribution-url "$URL" --gradle-distribution-sha256-sum "$SUM"
+
+      - name: Write the body of the pull request
+        if: steps.snippets.outputs.version != ''
+        env:
+          VERSION: ${{ steps.snippets.outputs.version }}
+          WRAPPER: ${{ steps.wrapper.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          notes="$VERSION"
+          if [[ "$VERSION" =~ -[0-9]{14}[+-][0-9]{4}$ ]]; then
+            notes=nightly
+          fi
+          {
+            echo "In this pull request, the workflow updates the snippets, the playground bundle and the wrapper to Gradle $VERSION, the newest version that \`updateSnippets\` finds."
+            echo
+            if [ "$WRAPPER" = failure ]; then
+              echo "In [this workflow run]($RUN_URL), the snippet build fails on Gradle $VERSION, in the second run of the \`wrapper\` task. Fix the build in this branch."
+              echo
+            fi
+            echo "Before the merge:"
+            echo
+            echo "1. Click \"Approve workflows to run\" in the merge box. Then the \`ci.yml\` workflow runs \`./gradlew check\` and the strict build on Gradle $VERSION. GitHub asks for this approval again after each push of the workflow to this branch."
+            echo "2. Read the [release notes of Gradle $VERSION](https://docs.gradle.org/$notes/release-notes.html), the changed snippets and the preview of the site."
+            echo "3. Merge the pull request. No workflow merges it."
+          } > "$RUNNER_TEMP/body.md"
+
+      - name: Open or update the pull request
+        if: steps.snippets.outputs.version != ''
+        uses: peter-evans/create-pull-request@v8
+        with:
+          base: ${{ env.BASE }}
+          branch: ${{ env.BRANCH }}
+          delete-branch: true
+          sign-commits: true
+          add-paths: |
+            snippets
+            docs/assets/playground
+            gradle/wrapper
+            gradlew
+            gradlew.bat
+          commit-message: Bump the documented Gradle to ${{ steps.snippets.outputs.version }}
+          title: Bump the documented Gradle to ${{ steps.snippets.outputs.version }}
+          body-path: ${{ runner.temp }}/body.md
