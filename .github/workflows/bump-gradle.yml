@@ -12,19 +12,25 @@ on:
         description: 'A Gradle version to take instead of the newest version, for a test run'
         required: false
         type: string
+      base:
+        description: 'The base branch of the pull request instead of the branch of the run, for a test run'
+        required: false
+        type: string
 
 permissions: {}
 
 concurrency:
-  group: bump-gradle-${{ github.ref_name }}
+  group: bump-gradle-${{ inputs.base || github.ref_name }}
 
 jobs:
   bump:
     runs-on: ubuntu-latest
     env:
+      # The base branch of the pull request is the branch of the run, unless the input base names another branch.
+      BASE: ${{ inputs.base || github.ref_name }}
       # The name of the pull request branch includes the base branch. In a test run on another branch, the workflow then
       # does not reset the pull request branch of main.
-      BRANCH: bump-gradle/${{ github.ref_name }}
+      BRANCH: bump-gradle/${{ inputs.base || github.ref_name }}
     permissions:
       contents: write
       pull-requests: write
@@ -48,10 +54,11 @@ jobs:
           GRADLE_VERSION: ${{ inputs.gradle-version }}
         run: |
           version() { sed -n 's/^gradleVersion=//p'; }
-          before=$(version < snippets/sources.properties)
+          git fetch --quiet --depth=1 origin "refs/heads/$BASE"
+          before=$(git show FETCH_HEAD:snippets/sources.properties | version)
           ./gradlew updateSnippets ${GRADLE_VERSION:+"-PgradleVersion=$GRADLE_VERSION"}
           after=$(version < snippets/sources.properties)
-          echo "The documented Gradle of $GITHUB_REF_NAME is $before, and the newest version is $after."
+          echo "The documented Gradle of $BASE is $before, and the newest version is $after."
           if [ "$before" = "$after" ]; then
             exit 0
           fi
@@ -117,6 +124,7 @@ jobs:
         if: steps.snippets.outputs.version != ''
         uses: peter-evans/create-pull-request@v8
         with:
+          base: ${{ env.BASE }}
           branch: ${{ env.BRANCH }}
           delete-branch: true
           sign-commits: true

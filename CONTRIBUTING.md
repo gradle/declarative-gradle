@@ -120,6 +120,7 @@ To try a change to the workflow, push it to a branch.
 Then start the workflow on that branch with "Run workflow" in the Actions tab.
 GitHub runs the version of the workflow on that branch.
 With the input `gradle-version`, the workflow passes `-PgradleVersion` to `updateSnippets`, which then takes that version instead of the newest version.
+With the input `base`, the workflow opens the pull request into that branch instead of the branch of the run.
 
 ## Update the pictures of the IntelliJ XDL plugin
 
