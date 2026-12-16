@@ -77,6 +77,7 @@ The Gradle team adds XDL features to all the supported editors, and supports mor
 What you can do:
 
 - Try the declarative plugins for Java, Kotlin and Android projects, and replace your local declarative plugins with them.
+  Where their schemas differ from the schemas of your local plugins, update your project files.
 - Move more data of your build to XDL, such as dependency verification, dependency locking and build options.
 - As a machine owner, such as the owner of CI agents, set your defaults in the init layer.
 - As a plugin author, use the common types in your schemas.
