@@ -177,7 +177,7 @@ View [the schema][acme-jvm-schema], [the plugin descriptor][acme-jvm-descriptor]
 ## Settings file { #settings }
 
 You set up the build in the settings file.
-There, you apply the plugins, include the projects, and write the defaults rules and the presets of the build.
+There, you declare the plugins, include the projects, and write the defaults rules and the presets of the build.
 
 ``` { .xdl .xdl-settings title="settings.gradle.xdl" }
 --8<-- "acme/settings.gradle.xdl"
