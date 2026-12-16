@@ -5,7 +5,7 @@ description: "How to write the settings file and the project files of a Gradle b
 # Configure a Gradle build
 
 As a [build author](../glossary.md#build-author), you write the [build definition](../glossary.md#build-definition) of a build in two kinds of files: one settings file, and one project file for each project.
-Gradle validates the settings file against the bootstrap schema, and both kinds against the schemas of the plugins that you apply in the build.
+Gradle validates the settings file against the bootstrap schema, and both kinds against the schemas of the plugins that you declare in the settings file.
 If the syntax of XDL is new to you, read [Language basics](../language/basics.md) first.
 
 !!! tip "A run, step by step"
@@ -105,7 +105,7 @@ In `pluginManagement`, you declare where the plugins of the settings come from.
 - `version` is optional.
   Leave it out for a plugin from an included build, or for a plugin that ships in the distribution, such as `declarative-plugins`.
   In the settings file of a [plugin project](plugins.md#build-setup), you declare `declarative-plugins` with no version.
-  A plugin that ships in the distribution contributes its schema only when you apply it in the settings file.
+  A plugin that ships in the distribution contributes its schema only when you declare it in the settings file.
 - `apply` is `true` by default.
   With `apply false`, the plugin is on the classpath, but Gradle does not apply it.
 
@@ -248,7 +248,7 @@ A higher layer wins over all the layers below it:
 | Priority | Layer | Where the values come from |
 | --- | --- | --- |
 | 1, the lowest | schema | The default that the `.xdls` schema declares, such as `greeting: String = "Hello"`. |
-| 2 | plugin | The rules that a plugin ships in its descriptor. Gradle uses them only when you apply the plugin. See [Write declarative plugins](plugins.md). |
+| 2 | plugin | The rules that a plugin ships in its descriptor. Gradle uses them only when it applies the plugin. See [Write declarative plugins](plugins.md). |
 | 3 | settings | The `settings { defaults [ … ] }` list, for the build. |
 | 4 | project | A `defaults [ … ]` list in a project file whose root carries the trait `Defaults`, as the `GreetingApp` root of the sample does. |
 | 5, the highest | config | A value that you write in a file. For a property with one value, it always wins. |

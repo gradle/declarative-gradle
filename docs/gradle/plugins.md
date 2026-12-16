@@ -38,7 +38,7 @@ Each part has its role:
   They read the effective definition, and configure Gradle through its public API, for example with tasks.
   XDL is the language of the configuration, not the language of the plugin's code.
 
-To use the plugin in a build, you apply it once, in the `settings.gradle.xdl` file of the build.
+To use the plugin in a build, you declare it once, in the `settings.gradle.xdl` file of the build.
 See [Structure of settings.gradle.xdl](builds.md#settings-structure).
 Then the schemas of the plugin are available to the files of that build.
 
@@ -136,7 +136,7 @@ The descriptor has four roles:
     The sample plugin depends on no other plugin, so its descriptor has no such list.
     For each plugin of the list:
 
-    - When a build author applies your plugin, Gradle also applies it, and the plugins that its descriptor lists.
+    - When Gradle applies your plugin, it also applies this plugin, and the plugins that its descriptor lists.
     - Its defaults lose to yours where they conflict.
       This is the authority of your plugin.
       Your defaults also win over the defaults of the plugins of their lists.

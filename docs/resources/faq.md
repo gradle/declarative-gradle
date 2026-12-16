@@ -123,7 +123,7 @@ The steps of the migration are in [Migrate an existing build](../get-started/exi
 A coding agent with the agent skills of the distribution can help you write the settings file, the schemas and the project files.
 To start, give it the [request to migrate a build](../get-started/coding-agent.md#migrate).
 
-### Can I apply a plugin, or configure other projects, in a project file? { #project-files }
+### Can I declare a plugin, or configure other projects, in a project file? { #project-files }
 
 No.
 You declare plugins only in `settings.gradle.xdl`, and a `build.gradle.xdl` file has no `plugins` block.

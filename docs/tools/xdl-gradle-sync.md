@@ -158,7 +158,7 @@ It becomes stale only when that composition changes, so run `sync` again in thes
     A universe lists its source files with *selectors*, rules on folders that the server applies to the files as they are on disk.
     With these selectors, the server reads an edited schema at once, and the file name of the universe stays the same.
     When you add or delete a schema in the folder of a plugin project, the server updates the universe of that project at once.
-    For the files where you apply the plugin, the server includes the change at the next load of the manifest.
+    For the files of the builds where you declare the plugin, the server includes the change at the next load of the manifest.
     The server loads it after a sync, or on its `xdl.refreshSchemas` command.
     A universe lists one by one, as members, only what Gradle resolves for the build: the bootstrap schema, and the schemas from binary jars.
 

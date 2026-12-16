@@ -75,7 +75,7 @@ The descriptor of `com.example.docs` has `com.example.greeting` in its `plugins`
 ```
 
 For the effects of this declaration, see [Plugin descriptor](plugins.md#the-descriptor).
-When a [build author](../glossary.md#build-author) applies your plugin, Gradle then applies the other plugin too.
+When Gradle applies your plugin, it applies the other plugin too.
 In each project, the [reactions](plugins.md#reactions) of the other plugin run before yours, unless the two plugins are in a cycle of dependencies.
 
 Your plugin project also requires the other plugin on its classpath.
@@ -104,7 +104,7 @@ With this version, `./gradlew :docs:site` fails:
 When your schema imports a [package](../language/packages.md#packages) of the other plugin, the code generator rejects the schema first, as in [Extend the model of another plugin](#extend).
 
 Without the `plugins [ … ]` list, Gradle does not apply the other plugin for you.
-When you apply both plugins, they have no dependency, and Gradle runs their reactions in no defined order.
+When you declare both plugins, they have no dependency, and Gradle runs their reactions in no defined order.
 
 ### Share a schema and its reactions { #shared-schema }
 
@@ -207,7 +207,7 @@ Also declare the greeting plugin in your `plugins [ … ]` list, so that its rea
 
 ### Collaborate through an API for plugins { #collaboration }
 
-The schema of a plugin is its API for build authors.
+The schema of a plugin is its API for [build authors](../glossary.md#build-author).
 To let other plugins use its build logic, a plugin can expose a second API, for plugins only.
 Its reactions create this API on each project where they run, with the Gradle API.
 [Reactions are stateless](plugins.md#stateless), so the project holds the objects that plugins share.

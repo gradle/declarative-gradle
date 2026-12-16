@@ -82,7 +82,7 @@ snippets {
       { path "app/build.gradle.xdl" lines "7:" },
     ]
     treeNotes [
-      { path "settings.gradle.xdl" note "applies the plugin, includes the project" },
+      { path "settings.gradle.xdl" note "declares the plugin, includes the project" },
       { path "app/build.gradle.xdl" note "configures greetingApp" },
       { path "build-logic" note "the com.example.greeting plugin, as an included build" },
       { path "build-logic/src/main/xdl/demo-plugin.xdls" note "the schema of the plugin" },
@@ -142,7 +142,7 @@ snippets {
           output "build-logic-tree.txt"
           root "build-logic"
           notes [
-            { path "settings.gradle.xdl" note "applies the built-in declarative-plugins plugin" },
+            { path "settings.gradle.xdl" note "declares the built-in declarative-plugins plugin" },
             { path "build.gradle.xdl" note "declarativePlugins { }, the whole build setup" },
             { path "src/main/xdl/demo-plugin.xdls" note "the schema: roots, traits, extensions" },
             { path "src/main/xdl/com.example.greeting.xdl" note "the descriptor, named after the plugin id" },
