@@ -340,6 +340,10 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   On the `xdl-lsp-client` page, the provenance of a node is its *source*, the term of the edit planner of gradle/xdl.
 - Gradle, the evaluator and the editor *validate* a file or a value against the schemas.
   Do not write "check" for this act.
+- In XDL, you *declare* a plugin in the settings file.
+  In a Kotlin or Groovy script, you *apply* a plugin to the settings or to a project.
+  Gradle applies each declared plugin that has no `apply false`, and a reaction can apply other plugins.
+  Do not write "apply" for what you do in an XDL file.
 - A *schema universe* is a set of schemas that a group of files resolves against.
   A sync finds several universes in a build.
   Do not write "schema catalog" for a universe.

@@ -76,7 +76,8 @@ With the Groovy DSL, the IDE gets what it requires for the build files only from
   These runs have isolated projects on.
   A run on a fresh checkout starts with a fresh Gradle user home, a cold daemon and no compiled build logic.
   A run with a warm daemon starts with no entry of the configuration cache.
-- Gradle runs from an installed distribution, so no time includes its download.
+- Gradle {{ gradle_version }} runs from an installed distribution, so no time includes its download.
+  For the script compilation of the Kotlin DSL in this version, see [What Gradle 9.x did for the Kotlin DSL](https://blog.gradle.org/what-gradle-9x-did-for-the-kotlin-dsl), on the Gradle blog.
 - Gradle starts a new daemon for each run, except in the scenarios with a warm daemon.
 - Gradle runs with a heap of {{ perf.method.heap }} and {{ perf.method.workers }} workers, on a machine with no other load.
   For `xdl-gradle-sync`, Gradle chooses the number of workers.
