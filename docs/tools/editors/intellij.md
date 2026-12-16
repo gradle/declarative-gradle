@@ -84,6 +84,7 @@ In the IDE, you use the features in this way, with the default keys:
 ## Visual editor { #visual-editor }
 
 In the Visual editor, the IDE shows the definition of an `.xdl` file as a tree, with a control for each value.
+For each edit, the IDE uses the [edit planner](../../glossary.md#edit-planner) of the language server.
 
 ![IntelliJ IDEA with the same project file in the Text and Visual Editor layout, the text on the left and the Visual editor on the right](../../assets/editors/intellij/visual-editor.png){ loading=lazy }
 

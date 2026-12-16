@@ -76,6 +76,12 @@ Definition { #definition }
     It is the top-level body of a configuration file, and all that it holds.
     See [Roots and block names](language/basics.md#roots).
 
+Edit planner { #edit-planner }
+:   The part of the language server that turns an edit operation into a change of the text of a configuration file.
+    It evaluates the result, and refuses the change when the result has a new error, or when another node changes.
+    `xdl-lsp-client edit` and the Visual editor of IntelliJ IDEA use it.
+    See [Edit a file](tools/xdl-lsp-client.md#edit).
+
 Effective definition { #effective-definition }
 :   The definition with the final value of each property, after the evaluator merges in the defaults.
     See [Effective definition](language/evaluation.md#effective-definition).
