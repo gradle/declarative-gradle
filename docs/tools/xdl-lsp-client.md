@@ -67,7 +67,7 @@ For `effective` and `explain` on a project file of the greeting sample, see [Pro
 
 With three commands, you read the model of a configuration file, change the file through the language server, and put it back.
 You name each change as an edit operation, in JSON.
-The server plans the change, and evaluates the result.
+The [edit planner](../glossary.md#edit-planner) of the server plans the change, and evaluates the result.
 Then `edit` writes the file.
 It refuses the change when it cannot evaluate the result, or when something other than the node that you named would change.
 Agents that use the [agent skills](agents/skills.md) edit files this way.
