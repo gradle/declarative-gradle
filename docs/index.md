@@ -9,100 +9,74 @@ hide:
 <section class="xdl-band xdl-hero" markdown>
 <div class="xdl-wrap" markdown>
 
-<p class="xdl-kicker">Declarative Gradle with XDL</p>
+<p class="xdl-kicker">Gradle's new declarative build language for</p>
 
-# Understandable builds <span class="xdl-gradient-text">for people and agents</span>
+# Builds that people <span class="xdl-gradient-text">and agents understand</span>
 
-<p class="xdl-lead">With XDL, the eXtensible Data Language, build authors write only data, such as versions and dependencies, typed by the schemas of plugin authors. Your editor and Gradle validate every value, as you type and when you build. You and your coding agent can find where each value and property comes from.</p>
+<p class="xdl-lead">Write your build as typed data. Your editor and Gradle validate every value. Your coding agent stops guessing.</p>
 
 <div class="xdl-hero__actions" markdown>
 
 [Get started](get-started/new-builds.md){ .md-button .md-button--primary }
-[Try the playground&nbsp;→](playground.md){ .xdl-hero__link }
+[Try the playground&nbsp;<span class="xdl-hero__arrow">→</span>](playground.md){ .xdl-hero__link }
 
 </div>
 
-<div class="xdl-hero__meta" markdown>
-<p markdown="span">This site is for Gradle [`{{ gradle_version }}`](get-started/new-builds.md#what-you-need).</p>
-</div>
+<div class="xdl-hero__shot xdl-ide" markdown>
+
+``` { .kotlin title="build.gradle.kts" }
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.compose)
+}
+
+android {
+    namespace = "com.acme.store.mobile.feature.catalog"
+    compileSdk = 36
+    defaultConfig { minSdk = 24 }
+    buildFeatures { compose = true }
+}
+
+dependencies {
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.ui)
+    implementation(libs.androidx.ui.tooling.preview)
+    implementation(libs.androidx.material3)
+    debugImplementation(libs.androidx.ui.tooling)
+    implementation(project(":mobile:design-system"))
+    implementation(project(":mobile:data"))
+    implementation(project(":mobile:network"))
+}
+```
+
+<div class="xdl-ide__arrow" aria-hidden="true">→</div>
+
+``` { .xdl title="build.gradle.xdl" }
+--8<-- "acme/mobile/feature/catalog/build.gradle.xdl"
+```
 
 </div>
-</section>
 
-<section class="xdl-band" markdown>
-<div class="xdl-wrap" markdown>
-
-## What makes a great build language? { .xdl-center }
-
-<figure class="xdl-quote">
-<blockquote><p>The unique advantage of Gradle is its elegant and extensible declarative build language.</p></blockquote>
-<figcaption><a href="https://gradle.org/about-us/">About Gradle</a></figcaption>
-</figure>
-
-<p class="xdl-lead xdl-center">In the design of XDL, the Gradle team follows the four value pillars of Gradle:</p>
-
-<div class="xdl-pillars" markdown>
-
-- **Comprehensibility**
-  A clear and understandable way to express any build.
-- **Scalability**
-  Reusable conventions and composable plugins, from one project to a large monorepo.
-- **Reliability**
-  Types that Gradle and your editor validate, and tools that you can rely on.
-- **Adaptability**
-  Plugins that extend the build language to model any kind of build.
-
-</div>
-
-</div>
-</section>
-
-<section class="xdl-band xdl-band--subtle" markdown>
-<div class="xdl-wrap" markdown>
-
-## Four audiences, different needs { .xdl-center }
-
-<div class="grid cards xdl-audiences" markdown>
-
--   ### Software developers
-
-    You want to understand your build, change simple things, and move on.
-
-    [Explore a sample build&nbsp;→](get-started/sample-build.md)
-
--   ### Build engineers
-
-    You set the conventions of the build, and keep its projects consistent as the build grows.
-
-    [Configure a Gradle build&nbsp;→](gradle/builds.md)
-
--   ### Plugin authors
-
-    You extend the build language for new kinds of software.
-    You want a clear and predictable model to extend.
-
-    [Write declarative plugins&nbsp;→](gradle/plugins.md)
-
--   ### Coding agents
-
-    Your coding agent reads and changes the build files, without running the build.
-    It works best with data and schemas.
-
-    [Start with a coding agent&nbsp;→](get-started/coding-agent.md)
-
-</div>
+<p class="xdl-hero__migrate">Already on Gradle? Migrate one project at a time. <a href="get-started/existing-build/">Migrate a build&nbsp;<span class="xdl-hero__arrow">→</span></a></p>
 
 </div>
 </section>
 
-<section class="xdl-band" markdown>
+<section class="xdl-band xdl-band--proof" markdown>
 <div class="xdl-wrap" markdown>
 
-## Definition in build files, logic in plugins { .xdl-center }
+## Faster builds. Fewer wrong edits. { .xdl-center }
 
-<p class="xdl-lead xdl-center" markdown="span">A build script in Kotlin or Groovy is imperative code, and can hold both what to build and how to build it. With XDL, build files hold the [build definition](glossary.md#build-definition), what to build, as declarative data, and plugins hold the [build logic](glossary.md#build-logic), how to build it.</p>
+<p class="xdl-lead xdl-center">Less waiting on each run, and fewer runs to get a change right.</p>
 
---8<-- "starter-story.md"
+<div class="xdl-proof">
+<div class="xdl-proof__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><strong>{{ perf.first-use.vs-kotlin }}x</strong><p>faster to configure on first use than the Kotlin DSL</p></div>
+<div class="xdl-proof__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></span><strong>{{ perf.build-logic-change.vs-kotlin }}x</strong><p>faster after an <a href="glossary/#abi-change">ABI change</a> to build logic</p></div>
+<div class="xdl-proof__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg></span><strong>{{ perf.build-file-assistance.vs-kotlin }}x</strong><p>shorter wait for IDE assistance on a fresh checkout</p></div>
+<div class="xdl-proof__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><path d="M9 14h.01"/><path d="M15 14h.01"/></svg></span><strong>94–99%</strong><p>agent edits correct, up from 85–94% with the Kotlin DSL</p></div>
+</div>
+
+<p class="xdl-caption" markdown="span">Benchmarked on a build of {{ perf.build.projects }} projects. Graded on three Claude models. [See the benchmarks&nbsp;→](gradle/performance.md)</p>
 
 </div>
 </section>
@@ -116,45 +90,35 @@ hide:
 
 -   <span class="xdl-why__pillar">Comprehensibility</span>
 
-    ### Understand your build at a glance
+    ### Read your build at a glance
 
-    An XDL build file holds only data, in the concepts of your domain, such as an application and its dependencies.
-    You and your coding agent find where each value comes from.
+    Just data, in the terms of your domain. Your editor shows where every value comes from.
 
-    [Configure a Gradle build&nbsp;→](gradle/builds.md)
     [Where values come from&nbsp;→](tools/editors/features.md#where-values-come-from)
-
--   <span class="xdl-why__pillar">Scalability</span>
-
-    ### Spend less time on configuration
-
-    You share values between projects in [defaults rules](glossary.md#defaults-rule) and [presets](glossary.md#preset), not in [convention plugins](glossary.md#convention-plugin).
-    Gradle compiles no script for an XDL file, so it configures a build faster than in the Kotlin DSL:
-
-    <span class="xdl-stat"><strong>{{ perf.first-use.vs-kotlin }}x</strong> on first use</span> <span class="xdl-stat"><strong>{{ perf.build-logic-change.vs-kotlin }}x</strong> after an [ABI change](glossary.md#abi-change) to build logic</span>
-
-    [Performance&nbsp;→](gradle/performance.md)
-    [Migrate an existing build&nbsp;→](get-started/existing-build.md#convention-plugins)
 
 -   <span class="xdl-why__pillar">Reliability</span>
 
-    ### Editor assistance you can trust
+    ### Edits that never break silently
 
-    Your editor uses the schemas that Gradle validates against.
-    When your coding agent edits through the [language server](glossary.md#language-server), the server refuses a change with a new error.
+    Gradle, your editor and your agent validate against the same schemas. Edits that add an error are refused.
 
     [Editor features&nbsp;→](tools/editors/features.md)
-    [Start with a coding agent&nbsp;→](get-started/coding-agent.md)
+
+-   <span class="xdl-why__pillar">Scalability</span>
+
+    ### Conventions without convention plugins
+
+    Share values across projects with [defaults](glossary.md#defaults-rule) and [presets](glossary.md#preset). No scripts to compile, so large builds configure fast.
+
+    [Configure a Gradle build&nbsp;→](gradle/builds.md)
 
 -   <span class="xdl-why__pillar">Adaptability</span>
 
     ### Shape the language to your domain
 
-    A plugin declares the concepts of your domain in a schema.
-    It can extend the model of another plugin, or wrap an existing plugin.
+    Plugins declare your build's concepts in a schema and wrap the plugins you use today.
 
     [Write declarative plugins&nbsp;→](gradle/plugins.md)
-    [Wrap existing plugins&nbsp;→](gradle/other-plugins.md#wrap)
 
 </div>
 
@@ -164,192 +128,107 @@ hide:
 <section class="xdl-band" markdown>
 <div class="xdl-wrap" markdown>
 
-## Start in three steps { .xdl-center }
+## Data in build files. Logic in plugins. { .xdl-center }
 
-<p class="xdl-lead xdl-center" markdown="span">[Try both languages in your browser, with nothing to install&nbsp;→](playground.md)</p>
+<p class="xdl-lead xdl-center">A plugin declares the schema. Your project file holds the values. Gradle merges in the defaults and records where each value comes from.</p>
 
-<div class="xdl-steps" markdown>
+<div class="xdl-trio" markdown>
 
-1. **Start with a build**
+<div class="xdl-step" markdown>
 
-    Run `gradle init` to create a new build with XDL. You can also [explore a sample build](get-started/sample-build.md), [migrate an existing build](get-started/existing-build.md) one project at a time, or [start with a coding agent](get-started/coding-agent.md).
+<p class="xdl-step__label"><span class="xdl-step__num">1</span>The plugin declares</p>
 
-    [Create new builds&nbsp;→](get-started/new-builds.md)
+```xdls title="Schema of the plugin"
+--8<-- "init/starter/build-logic/src/main/xdl/demo-plugin.xdls"
+```
 
-2. **Set up your editor and your coding agent**
+</div>
 
-    Install the editor package for [IntelliJ IDEA](tools/editors/intellij.md), [VS Code](tools/editors/vscode.md), [Neovim](tools/editors/neovim.md) or [Emacs](tools/editors/emacs.md). Give your coding agent a [request](get-started/coding-agent.md), and it installs the agent skills of the distribution.
+<div class="xdl-step" markdown>
 
-    [Tools in the distribution&nbsp;→](tools/distribution.md)
+<p class="xdl-step__label"><span class="xdl-step__num">2</span>You write</p>
 
-3. **Learn how the pieces fit**
+``` { .xdl .xdl-project title="app/build.gradle.xdl" }
+--8<-- "init/starter/app/build.gradle.xdl"
+```
 
-    Read how plugins and build files fit together, then the pages for build authors and for plugin authors.
+</div>
 
-    [How XDL works in Gradle&nbsp;→](gradle/integration.md)
+<div class="xdl-step" markdown>
 
+<p class="xdl-step__label"><span class="xdl-step__num">3</span>Gradle merges</p>
+
+``` { .text .xdl-effective title="Effective definition" }
+--8<-- "playground/starter-app.effective.txt"
+```
+
+</div>
+
+<div class="xdl-step xdl-step--run" markdown>
+
+<p class="xdl-step__label"><span class="xdl-step__num">4</span>You run</p>
+
+``` { .console title="Terminal" }
+$ ./gradlew -q :app:greet
+--8<-- "init/output/greet.txt"
+```
+
+</div>
+
+</div>
+
+<p class="xdl-caption" markdown="span">[Follow a run of this build, from the settings file to the task&nbsp;→](gradle/integration.md#starter-run)</p>
+
+</div>
+</section>
+
+<section class="xdl-band xdl-band--navy xdl-band--gradle" markdown>
+<div class="xdl-wrap" markdown>
+
+## Still Gradle underneath { .xdl-center }
+
+<p class="xdl-lead xdl-center">XDL changes how you describe a build, not the engine that runs it.</p>
+
+<div class="xdl-engine">
+<div class="xdl-engine__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19A9 9 0 1 1 19.1 19"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1.5"/><path d="M12 5v1.5M6.5 9.5l1 .8M17.5 9.5l-1 .8"/></svg></span><strong>The same engine</strong><p>Your tasks, incremental builds, the build cache, the configuration cache and isolated projects work as before.</p></div>
+<div class="xdl-engine__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg></span><strong>The plugins you use</strong><p>Declarative plugins wrap the plugins of the Gradle ecosystem, so your build keeps them.</p></div>
+<div class="xdl-engine__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg></span><strong>Code when you need it</strong><p>When a build needs logic, you write it in a plugin, in Java or Kotlin.</p></div>
 </div>
 
 </div>
 </section>
 
 <section class="xdl-band xdl-band--subtle" markdown>
-<div class="xdl-wrap" markdown>
-
-<div class="xdl-panel" markdown>
-
-<div class="xdl-panel__text" markdown>
-
-<p class="xdl-panel__pill">Experimental</p>
-
-## Status of XDL
-
-XDL is experimental.
-If you use XDL today, be ready to update your build at each Gradle release.
-There are no published declarative plugins for Java, Kotlin or Android projects yet.
-
-The declarative plugins of a build are usually local to it.
-They can [wrap existing plugins](gradle/other-plugins.md#wrap).
-
-[Project status&nbsp;→](resources/status.md){ .md-button }
-[Roadmap&nbsp;→](resources/roadmap.md){ .md-button }
-
-</div>
-
-<div class="xdl-panel__card" markdown>
-
-| Projects | Declarative plugins from | Status |
-| --- | --- | --- |
-| Java | Gradle | <span class="xdl-tag xdl-tag--wait">Planned</span> |
-| Kotlin | JetBrains | <span class="xdl-tag xdl-tag--wait">Planned</span> |
-| Android | Google | <span class="xdl-tag xdl-tag--wait">Planned</span> |
-| Your build | You | <span class="xdl-tag xdl-tag--ok">Local plugins</span> |
-
-</div>
-
-</div>
-
-</div>
-</section>
-
-<section class="xdl-band" markdown>
-<div class="xdl-wrap" markdown>
-
-## Documentation { .xdl-center }
-
-<div class="grid cards xdl-docs" markdown>
-
--   <span class="xdl-docs__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-
-    ### Gradle
-
-    Configure builds, and write declarative plugins.
-
-    - [How XDL works in Gradle](gradle/integration.md)
-      <span>How plugins and build files fit together</span>
-    - [Configure a Gradle build](gradle/builds.md)
-      <span>The settings file, project files and layers of defaults</span>
-    - [Write declarative plugins](gradle/plugins.md)
-      <span>The schema, the plugin descriptor and the reactions</span>
-
--   <span class="xdl-docs__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-1 2.5-2 3 1 .5 2 1.5 2 3v2c0 2 1 3 3 3"/><path d="M16 4c2 0 3 1 3 3v2c0 1.5 1 2.5 2 3-1 .5-2 1.5-2 3v2c0 2-1 3-3 3"/></svg></span>
-
-    ### Language
-
-    The two languages, and how defaults compose.
-
-    - [Language basics](language/basics.md)
-      <span>Roots, properties and comments in `.xdls` and `.xdl` files</span>
-    - [Types and values](language/types.md)
-      <span>Lists, maps, records, unions and refinement types</span>
-    - [Defaults and presets](language/defaults.md)
-      <span>Rules, layers, composition and presets</span>
-
--   <span class="xdl-docs__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2"/><path d="M12 15h5"/></svg></span>
-
-    ### Tools
-
-    Your editor, your coding agent, and the programs.
-
-    - [Editors](tools/editors/intellij.md)
-      <span>IntelliJ IDEA, VS Code, Neovim and Emacs</span>
-    - [Agent skills](tools/agents/skills.md)
-      <span>Skills for coding agents, from the Gradle distribution</span>
-    - [Programs](tools/xdl-fmt.md)
-      <span>`xdl-fmt`, `xdl-gradle-sync`, `xdl-lsp` and `xdl-lsp-client`</span>
-
-</div>
-
-</div>
-</section>
-
-<section class="xdl-band xdl-band--navy" markdown>
-<div class="xdl-wrap" markdown>
-
-## Get involved { .xdl-center }
-
-<p class="xdl-lead xdl-center">XDL is open source, under the Apache License 2.0. The Gradle team uses your feedback to develop it.</p>
-
-<div class="grid cards xdl-tiles" markdown>
-
--   ### Talk with the Gradle team
-
-    Join [`#declarative-gradle`](https://gradle.org/slack-invite) on the Gradle community Slack, or open an issue. To show a problem, share a playground link.
-
-    [Feedback&nbsp;→](resources/feedback.md)
-
--   ### Contribute
-
-    The code of XDL is in two repositories, gradle/xdl and gradle/gradle. You can build both from source.
-
-    [Contributing&nbsp;→](resources/contributing.md)
-
--   ### Governance
-
-    The Code of Conduct, the security policy and the brand guidelines of Gradle, the open source project, hold for XDL.
-
-    [Governance&nbsp;→](resources/governance.md)
-
-</div>
-
-</div>
-</section>
-
-<section class="xdl-band xdl-band--slim" markdown>
-<div class="xdl-wrap" markdown>
-
-<div class="xdl-note-card" markdown>
-
-<div markdown>
-
-## Coming from DCL?
-
-XDL replaces the Declarative Configuration Language (DCL) prototype.
-It is a new language, not a new version of DCL.
-DCL works in Gradle 9.
-On the [Roadmap](resources/roadmap.md#incubating), Gradle 10.0 removes it.
-
-</div>
-
-[DCL prototype&nbsp;→](resources/dcl-prototype.md){ .md-button }
-
-</div>
-
-</div>
-</section>
-
-<section class="xdl-band xdl-band--gradient xdl-band--cta" markdown>
 <div class="xdl-wrap xdl-split" markdown>
 
 <div markdown>
 
-## Try both languages in your browser
+## Built for coding agents
 
-<p class="xdl-lead">The playground runs the language server and the formatter in your browser. You install nothing. What you type stays in your browser.</p>
+<p class="xdl-lead">The Gradle distribution includes agent skills for XDL. Your agent syncs the build, asks where each value comes from, and edits through the language server, which refuses a change that adds an error.</p>
 
 </div>
 
-[Open the playground&nbsp;→](playground.md){ .md-button }
+[Start with an agent&nbsp;→](get-started/coding-agent.md){ .md-button .md-button--primary }
+
+</div>
+</section>
+
+<section class="xdl-band xdl-band--gradient xdl-band--next" markdown>
+<div class="xdl-wrap" markdown>
+
+## Pick your next step { .xdl-center }
+
+<div class="xdl-next">
+<div class="xdl-next__card"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><span class="xdl-next__who">Software developer</span><strong>Start a new build</strong><p>Get a working build with XDL files from one command.</p><code>gradle init <span>--type</span> basic <span>--dsl</span> xdl</code><a href="get-started/new-builds/">Create a new build&nbsp;<span class="xdl-hero__arrow">→</span></a></div>
+<div class="xdl-next__card"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14l-4-4"/><path d="M20 17H6l4 4"/></svg></span><span class="xdl-next__who">Build engineer</span><strong>Migrate your existing build</strong><p>Update the wrapper, then move one project at a time.</p><code>./gradlew wrapper <span>--gradle-version</span> {{ gradle_version }}</code><a href="get-started/existing-build/">Migrate a build&nbsp;<span class="xdl-hero__arrow">→</span></a></div>
+<div class="xdl-next__card"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5"/><path d="M12 12v10"/></svg></span><span class="xdl-next__who">Plugin author</span><strong>Write a declarative plugin</strong><p>Declare the concepts of your build in an XDL schema.</p><code>gradle init <span>--type</span> <span>java-gradle-plugin</span> <span>--dsl</span> xdl</code><a href="gradle/plugins/">Write a plugin&nbsp;<span class="xdl-hero__arrow">→</span></a></div>
+</div>
+
+<div class="xdl-next__more">
+<div><p><strong>Not sure yet?</strong> Try XDL in your browser, with nothing to install.</p><a class="xdl-next__button" href="playground/">Open the playground&nbsp;<span class="xdl-hero__arrow">→</span></a></div>
+<div><p><strong>Set up your editor</strong></p><span class="xdl-next__chips"><a href="tools/editors/intellij/">IntelliJ IDEA</a><a href="tools/editors/vscode/">VS Code</a><a href="tools/editors/neovim/">Neovim</a><a href="tools/editors/emacs/">Emacs</a></span></div>
+</div>
 
 </div>
 </section>

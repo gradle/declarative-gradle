@@ -54,6 +54,7 @@ extra_css:
 
 extra_javascript:
   - assets/js/tab-links.js
+  - assets/js/story.js
 
 hooks:
   # Reads the Gradle version of snippets/gradle/ for the pill above the page titles, and for the

@@ -111,7 +111,8 @@
    color, so types are plain text. The playground (playground.css) reads the same variables.
    --xdl-code-bar* are the title bar of a block, the head of a playground pane, and what sits on
    them: the file icon, the tabs of requests, and the copy button. */
-[data-md-color-scheme="slate"] {
+[data-md-color-scheme="slate"],
+[data-md-color-scheme] .xdl-ide {
   /* Darcula: the #2b2b2b body of its editor under a title bar in its panel color, #3c3f41. */
   --md-code-bg-color: #2b2b2b;
   --md-code-fg-color: #a9b7c6;
@@ -654,6 +655,25 @@
 .md-typeset .xdl-footer__links a, .xdl-footer__links a { color: rgba(255, 255, 255, 0.7); font-size: 14px; }
 .xdl-footer__links a:hover { color: #fff; }
 .xdl-footer__legal { margin: 0.8rem 0 0; font-size: 13px; line-height: 1.6; }
+/* The community callout, at the right end of the footer row. */
+a.xdl-footer__community {
+  display: flex; align-items: center; gap: 12px; margin-left: auto;
+  padding: 6px 6px 6px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.8); font-size: 14px; text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+a.xdl-footer__community:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(77, 201, 192, 0.6); color: #fff; }
+.xdl-footer__community strong { color: #fff; }
+.xdl-footer .xdl-footer__community code { padding: 1px 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 0.9em; }
+.xdl-footer__community-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--gradle-gradient); color: #fff; flex: none; }
+.xdl-footer__community-icon svg { width: 16px; height: 16px; }
+.xdl-footer__community-cta { padding: 6px 14px; border-radius: 999px; background: #fff; color: #212b54; font-weight: 700; white-space: nowrap; }
+.xdl-footer__community-cta .xdl-hero__arrow { display: inline-block; transition: transform 0.25s ease; }
+a.xdl-footer__community:hover .xdl-hero__arrow { transform: translateX(4px); }
+@media screen and (max-width: 44.984375em) {
+  a.xdl-footer__community { margin-left: 0; flex-wrap: wrap; border-radius: 16px; }
+}
 .md-footer-meta .md-social { display: none; }
 
 /* =====================================================================================
@@ -681,9 +701,8 @@
 .md-typeset .xdl-lead { font-size: 18px; line-height: 1.5; color: var(--xdl-lead); max-width: 680px; margin: 0 0 40px; }
 .md-typeset .xdl-center { text-align: center; }
 .md-typeset .xdl-lead.xdl-center { margin-left: auto; margin-right: auto; }
-.md-typeset .xdl-caption { margin: 24px 0 0; text-align: center; color: var(--xdl-lead); }
+.md-typeset .xdl-caption { margin: 32px 0 0; text-align: center; color: var(--xdl-lead); }
 .xdl-band--subtle { background: var(--xdl-band-subtle); }
-.xdl-band--slim { padding: 56px 0; }
 
 /* Hero: dark navy with a radial wash, as gradle.org, in both schemes. White text.
    The "Get involved" band takes the same navy, so it stands out on the white page and on the
@@ -705,9 +724,9 @@
   color: var(--light-blue);
 }
 [data-md-color-scheme] .md-typeset .xdl-hero h1 {
-  max-width: 900px;
+  max-width: 1020px;
   margin: 12px auto 20px;
-  font-size: clamp(40px, 5vw, 62px);
+  font-size: clamp(46px, 6vw, 76px);
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -721,19 +740,239 @@
   color: transparent;
 }
 /* The benefit on the first line, the audience on the second. fit-content keeps the gradient on the text. */
-.md-typeset .xdl-hero h1 .xdl-gradient-text { display: block; width: fit-content; margin: 0 auto; }
+/* The padding extends the box, and so the gradient, under the descenders of g; the margin takes the space back. */
+.md-typeset .xdl-hero h1 .xdl-gradient-text { display: block; width: fit-content; margin: 0 auto -0.15em; padding-bottom: 0.15em; }
 .md-typeset .xdl-hero .xdl-lead { margin: 0 auto 36px; color: rgba(255, 255, 255, 0.82); }
-.md-typeset .xdl-hero__actions p { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 28px; margin: 0; }
-.md-typeset .xdl-hero__actions .md-button { margin: 0; }
-.md-typeset a.xdl-hero__link { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-.md-typeset a.xdl-hero__link:hover { color: var(--light-blue); }
-.md-typeset .xdl-hero__meta { margin: 40px auto 0; max-width: 680px; font-size: 14px; color: rgba(255, 255, 255, 0.7); }
-/* The notice under the buttons: the documented Gradle version. */
-.md-typeset .xdl-hero__meta p { margin: 0; }
-.md-typeset .xdl-hero__meta code { background: rgba(255, 255, 255, 0.1); color: #fff; }
-.md-typeset .xdl-hero__meta a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.md-typeset .xdl-hero__meta a:hover, .md-typeset .xdl-hero__meta a:hover code { color: var(--light-blue); }
-.md-typeset .xdl-hero__meta a code { color: #fff; }
+.md-typeset .xdl-hero__actions p { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 32px; margin: 0; }
+.md-typeset .xdl-hero__actions .md-button { margin: 0; padding: 13px 30px; font-size: 18px; }
+/* The two calls to action. Get started lifts and glows on hover, a shine crosses it, and it presses in on
+   click. Try the playground has no underline; on hover it turns light blue and its arrow runs ahead. */
+[data-md-color-scheme] .md-typeset .xdl-hero__actions .md-button--primary {
+  position: relative; overflow: hidden;
+  background: linear-gradient(120deg, #209bc4 0%, #4dc9c0 50%, #77def0 100%) 0 0 / 200% 100%;
+  box-shadow: 0 6px 18px rgba(32, 155, 196, 0.3);
+  transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 0.25s ease, background-position 0.5s ease;
+}
+[data-md-color-scheme] .md-typeset .xdl-hero__actions .md-button--primary::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%) -150% 0 / 200% 100% no-repeat;
+  pointer-events: none;
+}
+[data-md-color-scheme] .md-typeset .xdl-hero__actions .md-button--primary:hover,
+[data-md-color-scheme] .md-typeset .xdl-hero__actions .md-button--primary:focus-visible {
+  filter: none;
+  transform: translateY(-3px) scale(1.04);
+  background-position: 100% 0;
+  box-shadow: 0 12px 32px rgba(77, 201, 192, 0.45), 0 0 0 4px rgba(77, 201, 192, 0.18);
+}
+[data-md-color-scheme] .md-typeset .xdl-hero__actions .md-button--primary:hover::after { animation: xdl-shine 0.7s ease; }
+[data-md-color-scheme] .md-typeset .xdl-hero__actions .md-button--primary:active {
+  transform: translateY(0) scale(0.96);
+  box-shadow: 0 4px 12px rgba(77, 201, 192, 0.35);
+  transition-duration: 0.08s;
+}
+@keyframes xdl-shine { to { background-position: 250% 0; } }
+.md-typeset a.xdl-hero__link {
+  display: inline-flex; align-items: center;
+  color: #fff; font-size: 18px; font-weight: 700; text-decoration: none;
+  transition: color 0.2s ease;
+}
+.md-typeset a.xdl-hero__link:hover, .md-typeset a.xdl-hero__link:focus-visible {
+  color: var(--light-blue);
+}
+.md-typeset a.xdl-hero__link:active { transform: scale(0.97); }
+.md-typeset .xdl-hero__migrate { margin: 32px auto 0; text-align: center; font-size: 15px; color: rgba(255, 255, 255, 0.7); }
+.md-typeset .xdl-hero__migrate a { color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; transition: color 0.2s ease; }
+.md-typeset .xdl-hero__migrate a:hover, .md-typeset .xdl-hero__migrate a:focus-visible { color: var(--light-blue); }
+.md-typeset .xdl-hero__migrate a:hover .xdl-hero__arrow, .md-typeset .xdl-hero__migrate a:focus-visible .xdl-hero__arrow { transform: translateX(4px); }
+.md-typeset .xdl-hero__arrow { display: inline-block; transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.md-typeset a.xdl-hero__link:hover .xdl-hero__arrow,
+.md-typeset a.xdl-hero__link:focus-visible .xdl-hero__arrow { transform: translateX(6px); }
+@media (prefers-reduced-motion: reduce) {
+  [data-md-color-scheme] .md-typeset .xdl-hero__actions .md-button--primary,
+  .md-typeset a.xdl-hero__link, .md-typeset .xdl-hero__arrow { transition: none; animation: none; }
+  [data-md-color-scheme] .md-typeset .xdl-hero__actions .md-button--primary:hover::after { animation: none; }
+}
+
+/* Under the hero text: a project file in the Kotlin DSL, then the same project in XDL, as two editor windows. */
+.md-typeset .xdl-hero__shot { max-width: 1112px; margin: 48px auto 0; }
+/* Before and after in the hero: two IDE windows of the same size, the Kotlin DSL file of a project, dimmed,
+   then its XDL file, lit, with an arrow between them. Both files are the tested files of "Existing build".
+   Always dark, whatever the scheme. */
+.md-typeset .xdl-ide {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch; gap: 20px; text-align: left;
+}
+.md-typeset .xdl-ide .highlight {
+  display: flex; flex-direction: column;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  background: var(--md-code-bg-color);
+  overflow: hidden;
+}
+.md-typeset .xdl-ide .highlight span.filename { border-radius: 0; }
+.md-typeset .xdl-ide pre { margin: 0; flex: 1; }
+/* Material lays the lines of a block out as a grid: start them at the top, or they spread over the height. */
+.md-typeset .xdl-ide pre > code { border-radius: 0; font-size: 14px; line-height: 1.6; padding: 18px 20px; height: 100%; align-content: start; }
+.md-typeset .xdl-ide .md-code__nav, .md-typeset .xdl-ide .md-code__button, .md-typeset .xdl-ide .md-clipboard { display: none; }
+/* Before: dimmed. After: lit with the teal of the brand. */
+.md-typeset .xdl-ide .highlight:first-child { opacity: 0.62; filter: saturate(0.3); }
+.md-typeset .xdl-ide .highlight:last-child {
+  border-color: rgba(77, 201, 192, 0.7);
+  box-shadow: 0 0 0 1px rgba(77, 201, 192, 0.35), 0 0 48px rgba(77, 201, 192, 0.28), 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+.md-typeset .xdl-ide .highlight > span.filename::after {
+  margin-left: auto; padding: 0.05rem 0.5rem; border-radius: 999px;
+  font-family: var(--md-text-font-family); font-size: 0.55rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; flex: none;
+  box-shadow: none; position: static;
+}
+.md-typeset .xdl-ide .highlight:first-child > span.filename::after { content: "Kotlin DSL"; color: rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.1); }
+.md-typeset .xdl-ide .highlight:last-child > span.filename::after { content: "XDL"; color: #1f2b56; background: #4dc9c0; }
+.md-typeset .xdl-ide__arrow {
+  align-self: center;
+  display: grid; place-items: center;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--gradle-gradient, #4dc9c0);
+  color: #fff; font-size: 24px; font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+/* The animation, once on load: the Kotlin DSL window starts lit, as the XDL window ends; it then dims while
+   the arrow travels toward the XDL window, which lights up, and the XDL lines appear one by one, as if
+   written. Off for reduced motion, which shows the end state. */
+@media (prefers-reduced-motion: no-preference) {
+  .md-typeset .xdl-ide .highlight:first-child { animation: xdl-ide-dim 0.9s ease 1.4s both; }
+  .md-typeset .xdl-ide__arrow { animation: xdl-ide-travel 0.9s cubic-bezier(0.3, 1.3, 0.5, 1) 1.4s both; }
+  .md-typeset .xdl-ide .highlight:last-child { animation: xdl-ide-light 0.9s ease 1.9s both; }
+  .md-typeset .xdl-ide .highlight:last-child code > span { animation: xdl-ide-line 0.35s ease both; }
+  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(1) { animation-delay: 2.2s; }
+  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(2) { animation-delay: 2.4s; }
+  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(3) { animation-delay: 2.6s; }
+  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(4) { animation-delay: 2.8s; }
+  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(5) { animation-delay: 3.0s; }
+  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(6) { animation-delay: 3.2s; }
+  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(7) { animation-delay: 3.4s; }
+  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(8) { animation-delay: 3.6s; }
+  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(n+9) { animation-delay: 3.8s; }
+}
+/* The lit state of a window: the border and glow of the XDL window. */
+@keyframes xdl-ide-dim {
+  from {
+    opacity: 1; filter: saturate(1);
+    border-color: rgba(77, 201, 192, 0.7);
+    box-shadow: 0 0 0 1px rgba(77, 201, 192, 0.35), 0 0 48px rgba(77, 201, 192, 0.28), 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+  to {
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 0 0 1px rgba(77, 201, 192, 0), 0 0 48px rgba(77, 201, 192, 0), 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+}
+@keyframes xdl-ide-travel { from { opacity: 0; transform: translateX(-60px) scale(0.6); } 40% { opacity: 1; } }
+@keyframes xdl-ide-light {
+  from { border-color: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 1px rgba(77, 201, 192, 0), 0 0 48px rgba(77, 201, 192, 0), 0 24px 64px rgba(0, 0, 0, 0.45); }
+}
+@keyframes xdl-ide-travel-down { from { opacity: 0; transform: translateY(-30px) rotate(90deg) scale(0.6); } 40% { opacity: 1; } }
+@keyframes xdl-ide-line { from { opacity: 0; transform: translateX(-8px); } }
+@media (max-width: 760px) {
+  .md-typeset .xdl-ide { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .md-typeset .xdl-ide__arrow { justify-self: center; transform: rotate(90deg); width: 40px; height: 40px; animation-name: xdl-ide-travel-down; }
+}
+
+/* Proof strip: four numbers, one row on a wide screen, two rows of two below. */
+.xdl-band--proof { padding: 88px 0; }
+.md-typeset .xdl-band--proof h2 { margin: 0 0 40px; }
+.md-typeset .xdl-band--proof h2 + .xdl-lead { margin-top: -24px; }
+.md-typeset .xdl-proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 1000px) { .md-typeset .xdl-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .md-typeset .xdl-proof { grid-template-columns: minmax(0, 1fr); } }
+.md-typeset .xdl-proof__item {
+  padding: 28px 24px;
+  border: 1px solid var(--xdl-border);
+  border-radius: var(--radius-lg);
+  background: var(--xdl-card);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.md-typeset .xdl-proof__item:hover { transform: translateY(-3px); border-color: var(--xdl-border-hover); box-shadow: 0 12px 28px rgba(33, 43, 84, 0.1); }
+.md-typeset .xdl-proof__icon {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; margin-bottom: 20px;
+  border-radius: 12px;
+  background: var(--gradle-gradient);
+  color: #fff;
+}
+.md-typeset .xdl-proof__icon svg { width: 22px; height: 22px; }
+.md-typeset .xdl-proof p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--xdl-lead); }
+.md-typeset .xdl-proof strong { display: block; margin-bottom: 8px; font-size: 44px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: var(--xdl-heading); }
+/* "Data in build files": the schema, the project file and the effective definition, side by side. */
+.md-typeset .xdl-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+@media (max-width: 900px) { .md-typeset .xdl-trio { grid-template-columns: minmax(0, 1fr); } }
+/* Each pane is a step of the story, numbered and named above its code. */
+.md-typeset .xdl-step { display: flex; flex-direction: column; min-width: 0; }
+.md-typeset .xdl-step__label { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 17px; font-weight: 700; line-height: 1.2; color: var(--xdl-heading); }
+.md-typeset .xdl-step__num {
+  display: grid; place-items: center; flex: none;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--gradle-gradient);
+  color: #fff; font-size: 15px; font-weight: 800; line-height: 1;
+  box-shadow: 0 4px 12px rgba(32, 155, 196, 0.3);
+}
+.md-typeset .xdl-step > .highlight { flex: 1; }
+/* The run spans the row under the three files. */
+.md-typeset .xdl-step--run { grid-column: 1 / -1; margin-top: 12px; }
+/* When the row scrolls into view, the boxes and the schema stay, and the code of the other boxes is written
+   line by line, to the output of the run. story.js gives each line its start time, as --delay, and adds xdl-story-ready, so
+   without the script, or with reduced motion, the code simply shows. */
+@property --typed { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .md-typeset .xdl-trio.xdl-story-ready code > span.xdl-line { opacity: 0; transform: translateX(-8px); }
+  .md-typeset .xdl-trio.xdl-story-in code > span.xdl-line { opacity: 1; transform: none; transition: opacity 0.4s ease var(--delay, 0s), transform 0.4s ease var(--delay, 0s); }
+  /* A typed line shows its first --typed characters, counted up from --from to --chars. */
+  .md-typeset .xdl-trio.xdl-story-ready code > span.xdl-type { opacity: 1; transform: none; transition: none; clip-path: inset(0 100% 0 0); }
+  .md-typeset .xdl-trio.xdl-story-in code > span.xdl-type {
+    position: relative;
+    clip-path: inset(0 calc(100% - var(--typed) * 1ch) 0 0);
+    animation: xdl-type var(--duration, 1s) linear var(--delay, 0s) both;
+  }
+  /* The caret: on the right edge of the typed characters, inside the clip, blinking, only while its line types and just after. */
+  .md-typeset .xdl-trio.xdl-story-in code > span.xdl-type::after {
+    content: ""; position: absolute; top: 0.15em; bottom: 0.15em;
+    left: calc(var(--typed) * 1ch - 2px); width: 2px;
+    background: var(--gradle-teal, #4dc9c0);
+    visibility: hidden;
+    animation: xdl-caret-life calc(var(--duration, 1s) + 0.15s) linear var(--delay, 0s), xdl-blink 0.9s step-end infinite;
+  }
+}
+@keyframes xdl-caret-life { from, to { visibility: visible; } }
+@keyframes xdl-blink { 50% { opacity: 0; } }
+
+/* Values that fly into the effective definition of the home page, from story.js. */
+.md-typeset .xdl-trio { position: relative; }
+.md-typeset .xdl-ghost {
+  position: absolute; z-index: 5; pointer-events: none; white-space: pre;
+  padding: 0 0.25em; margin-left: -0.25em; border-radius: 6px;
+  color: #fff; background: var(--gradle-gradient, #02303a);
+  box-shadow: 0 8px 24px rgba(77, 201, 192, 0.45);
+}
+.md-typeset .xdl-trio.xdl-story-ready .xdl-landing { opacity: 0; }
+.md-typeset .xdl-trio .xdl-landing.xdl-landed { opacity: 1; animation: xdl-land 0.9s ease; border-radius: 4px; }
+.md-typeset .xdl-source-pulse { border-radius: 4px; animation: xdl-source 0.9s ease; }
+@keyframes xdl-land {
+  from { background: rgba(77, 201, 192, 0.55); box-shadow: 0 0 0 3px rgba(77, 201, 192, 0.35); }
+  to { background: transparent; box-shadow: 0 0 0 3px transparent; }
+}
+@keyframes xdl-source {
+  0%, 100% { background: transparent; }
+  20% { background: rgba(77, 201, 192, 0.35); }
+}
+@keyframes xdl-type { from { --typed: var(--from, 0); } to { --typed: var(--chars, 0); } }
+.md-typeset .xdl-trio .highlight { margin: 0; display: flex; flex-direction: column; height: 100%; }
+/* The code fills each pane to the height of the tallest, with its lines at the top. */
+.md-typeset .xdl-trio .highlight > pre { flex: 1; margin: 0; display: flex; flex-direction: column; }
+.md-typeset .xdl-trio .highlight > pre > code { flex: 1; align-content: start; }
+.md-typeset .xdl-trio code { font-size: 0.78em; }
+
 /* The pictures of the greeting build: rows of code blocks, side by side where the picture is wide
    enough (the home page, "The starter build" of "How XDL works in Gradle"). The rows follow the width of
    the picture, not of the window, since the column of a page is narrower than the home page.
@@ -896,246 +1135,153 @@
 .md-typeset .xdl-perf-tiles strong { display: block; margin-bottom: 4px; font-size: 2.2rem; font-weight: 700; line-height: 1.1; color: var(--text-heading); }
 [data-md-color-scheme="slate"] .md-typeset .xdl-perf-tiles strong { color: #fff; }
 
-
-/* "What makes a great build language?": the quote of About Gradle, then the four value pillars. */
-.md-typeset .xdl-quote { max-width: 760px; margin: 8px auto 32px; text-align: center; }
-.md-typeset .xdl-quote blockquote { margin: 0; padding: 0; border: 0; color: var(--xdl-heading); }
-.md-typeset .xdl-quote blockquote p { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
-.md-typeset .xdl-quote blockquote p::before { content: "\201C"; }
-.md-typeset .xdl-quote blockquote p::after { content: "\201D"; }
-.md-typeset .xdl-quote figcaption { margin-top: 12px; font-size: 15px; font-style: normal; color: var(--xdl-lead); }
-.md-typeset .xdl-pillars ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin: 0; padding: 0; list-style: none; }
-@media (min-width: 1220px) { .md-typeset .xdl-pillars ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .md-typeset .xdl-pillars ul { grid-template-columns: minmax(0, 1fr); } }
-.md-typeset .xdl-pillars li { margin: 0; padding-top: 16px; background: var(--gradle-gradient) top left / 48px 4px no-repeat; color: var(--xdl-lead); }
-.md-typeset .xdl-pillars strong { display: block; margin-bottom: 6px; font-size: 20px; color: var(--xdl-heading); }
-
-/* "Four audiences" and "Why XDL": four cards, one row on a wide screen, two rows of two below,
+/* "Why XDL": four cards, one row on a wide screen, two rows of two below,
    never a card alone in a row, with their links at the bottom. */
-.md-typeset .grid.cards:is(.xdl-why, .xdl-audiences) { grid-gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 1220px) { .md-typeset .grid.cards:is(.xdl-why, .xdl-audiences) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .md-typeset .grid.cards:is(.xdl-why, .xdl-audiences) { grid-template-columns: minmax(0, 1fr); } }
-.md-typeset :is(.xdl-why, .xdl-audiences).grid.cards > ul > li {
+.md-typeset h2.xdl-center + .xdl-why { margin-top: 40px; }
+.md-typeset .grid.cards.xdl-why { grid-gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1220px) { .md-typeset .grid.cards.xdl-why { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .md-typeset .grid.cards.xdl-why { grid-template-columns: minmax(0, 1fr); } }
+.md-typeset .xdl-why.grid.cards > ul > li {
   display: flex;
   flex-direction: column;
   padding: 32px 28px 28px;
   color: var(--md-typeset-color);
 }
-/* Why XDL: white cards on the gradient band, with a navy accent on top. */
+/* Why XDL: rounded cards on the gradient band, soft shadow, and a lift on hover. */
 .md-typeset .xdl-why.grid.cards > ul > li {
-  border-top: 0;
-  background: linear-gradient(#212b54, #212b54) top / 100% 4px no-repeat, var(--xdl-card);
+  padding: 32px 28px 28px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--xdl-card);
+  box-shadow: 0 20px 48px rgba(20, 40, 90, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.md-typeset :is(.xdl-why, .xdl-audiences) h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.25; color: var(--xdl-heading); }
-.md-typeset :is(.xdl-why, .xdl-audiences) p { margin: 0 0 16px; }
-.md-typeset :is(.xdl-why, .xdl-audiences) p:last-child { margin: auto 0 0; font-weight: 700; }
-.md-typeset :is(.xdl-why, .xdl-audiences) p:last-child a { display: block; }
-.md-typeset :is(.xdl-why, .xdl-audiences) p:last-child a + a { margin-top: 6px; }
-/* The pillar of a card, and the performance figures. */
-.md-typeset .xdl-why p:has(> .xdl-why__pillar) { margin: 0 0 6px; }
+.md-typeset .xdl-why.grid.cards > ul > li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 60px rgba(20, 40, 90, 0.26);
+}
+.md-typeset .xdl-why h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.25; color: var(--xdl-heading); }
+.md-typeset .xdl-why p { margin: 0 0 16px; }
+.md-typeset .xdl-why p:last-child { margin: auto 0 0; font-weight: 700; }
+.md-typeset .xdl-why p:last-child a { display: block; }
+.md-typeset .xdl-why p:last-child a + a { margin-top: 6px; }
+/* The pillar of a card. */
+.md-typeset .xdl-why p:has(> .xdl-why__pillar) { margin: 0 0 8px; }
 .md-typeset .xdl-why__pillar { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--xdl-link); }
 [data-md-color-scheme="slate"] .md-typeset .xdl-why__pillar { color: var(--gradle-teal); }
-.md-typeset .xdl-why p:has(> .xdl-stat) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.md-typeset .xdl-stat { font-size: 14px; line-height: 1.35; color: var(--xdl-lead); }
-.md-typeset .xdl-stat strong { display: block; font-size: 32px; font-weight: 700; line-height: 1.1; color: var(--xdl-heading); }
 
-/* Start: three numbered steps, with the link of each step at the bottom of its card. */
-.md-typeset .xdl-steps ol {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 24px;
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-.md-typeset .xdl-steps ol > li {
-  counter-increment: step;
-  margin: 0;
-  padding: 28px;
-  border: 1px solid var(--xdl-border);
-  border-radius: var(--radius-lg);
-  background: var(--xdl-card);
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
-}
-.md-typeset .xdl-steps ol > li:hover { border-color: var(--xdl-border-hover); box-shadow: var(--shadow-lg); }
-.md-typeset .xdl-steps ol > li::before {
-  content: counter(step);
-  display: grid;
-  place-items: center;
-  width: 40px; height: 40px;
-  margin-bottom: 16px;
-  border-radius: 50%;
-  background: var(--gradle-gradient);
-  color: #fff;
-  font-weight: 900;
-  font-size: 18px;
-}
-.md-typeset .xdl-steps ol > li > p { margin: 0 0 8px; }
-.md-typeset .xdl-steps ol > li > p:last-child { margin: auto 0 0; font-weight: 700; }
-.md-typeset .xdl-steps strong { display: block; color: var(--xdl-heading); font-size: 20px; letter-spacing: -0.01em; margin-bottom: 6px; }
-
-/* Status: a gradient panel, as gradle.org's teams panels, with a white card beside its text. */
-.md-typeset .xdl-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 40px;
-  align-items: center;
-  padding: 48px;
-  border-radius: var(--radius-xl);
-  /* White text stays at 4.6:1 or more: Gradle Blue itself is only 3.2:1 with white. */
-  background: linear-gradient(120deg, #0e4a66 0%, #1d6f9c 60%, #1a7f86 100%);
-  color: #fff;
-  box-shadow: var(--shadow-lg);
-}
-.md-typeset .xdl-panel h2 { color: #fff; }
-.md-typeset .xdl-panel p { margin: 0 0 16px; }
-.md-typeset .xdl-panel a:not(.md-button) { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-[data-md-color-scheme] .md-typeset .xdl-panel .md-button { margin-top: 8px; border-color: #fff; color: #fff; background: transparent; }
-[data-md-color-scheme] .md-typeset .xdl-panel .md-button:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
-/* "Project status" and "Roadmap" side by side, with a gap, and on two lines where they do not fit. */
-.md-typeset .xdl-panel p:has(> .md-button) { display: flex; flex-wrap: wrap; gap: 8px; }
-.md-typeset .xdl-panel__pill {
-  display: inline-block;
-  padding: 2px 12px;
-  border-radius: 999px;
-  background: var(--red-700);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.md-typeset .xdl-panel__card { padding: 8px; border-radius: var(--radius-lg); background: var(--xdl-card); color: var(--md-typeset-color); box-shadow: var(--shadow-md); }
-.md-typeset .xdl-panel__card table:not([class]) { display: table; width: 100%; margin: 0; border: 0; box-shadow: none; font-size: 15px; }
-/* Material wraps a table in a scroll box with negative side margins, and in an inline block with
-   side padding. In the card, both would push the table off centre. */
-.md-typeset .xdl-panel__card .md-typeset__scrollwrap { margin: 0; overflow-x: auto; }
-.md-typeset .xdl-panel__card .md-typeset__table { display: block; margin: 0; padding: 0; }
 .md-typeset .xdl-tag { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .md-typeset .xdl-tag + .xdl-tag { margin-left: 1px; }
-.md-typeset .xdl-tag--wait { background: var(--amber-100); color: #7a4100; }
+
 .md-typeset .xdl-tag--ok { background: rgba(77, 201, 192, 0.2); color: #00655f; }
-[data-md-color-scheme="slate"] .md-typeset .xdl-tag--wait { background: rgba(255, 136, 0, 0.18); color: #ffc27a; }
+
 [data-md-color-scheme="slate"] .md-typeset .xdl-tag--ok { background: rgba(77, 201, 192, 0.18); color: var(--gradle-teal); }
 
-/* Documentation: three cards, one for each part of the nav. Each part takes the hue of a code tag:
-   Gradle the blue of "Config", Language the teal of "Schema", Tools the violet of "Reaction",
-   in shades that hold a white glyph. A link row highlights on hover, and its arrow moves. */
-.md-typeset .grid.cards.xdl-docs { grid-gap: 24px; margin-top: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-.md-typeset .xdl-docs.grid.cards > ul > li { --xdl-area: #1d8ab3; padding: 28px; border-top: 4px solid var(--xdl-area); }
-.md-typeset .xdl-docs.grid.cards > ul > li:nth-child(2) { --xdl-area: #179e94; }
-.md-typeset .xdl-docs.grid.cards > ul > li:nth-child(3) { --xdl-area: #7c5cd6; }
-.md-typeset .xdl-docs.grid.cards > ul > li:hover { border-color: var(--xdl-border); border-top-color: var(--xdl-area); box-shadow: var(--shadow-sm); }
-.md-typeset .xdl-docs__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--xdl-area); color: #fff; }
-.md-typeset .xdl-docs__icon svg { width: 26px; height: 26px; }
-.md-typeset .xdl-docs.grid.cards > ul > li > p { margin: 0 0 16px; color: var(--xdl-lead); }
-.md-typeset .xdl-docs h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; color: var(--xdl-heading); }
-.md-typeset .xdl-docs.grid.cards > ul > li > ul { margin: 0 -12px; padding: 0; list-style: none; }
-.md-typeset .xdl-docs.grid.cards > ul > li > ul > li {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: var(--radius-md);
-  transition: background var(--dur-base) var(--ease-out);
-}
-.md-typeset .xdl-docs.grid.cards > ul > li > ul > li:hover { background: var(--xdl-band-subtle); }
-.md-typeset .xdl-docs li li > a { display: block; font-size: 17px; font-weight: 700; }
-.md-typeset .xdl-docs li li > a::after { content: "→"; display: inline-block; margin-left: 6px; transition: transform var(--dur-base) var(--ease-out); }
-.md-typeset .xdl-docs li li:hover > a::after { transform: translateX(4px); }
-.md-typeset .xdl-docs li li > span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.4; color: var(--xdl-lead); }
-
-/* Get involved: the navy band, with translucent tiles, as gradle.org's tiles on dark panels. */
+/* Navy bands: "Still Gradle underneath", with translucent cards for the engine, the plugins and the code. */
 .md-typeset .xdl-band--navy h2 { color: #fff; }
 .md-typeset .xdl-band--navy .xdl-lead { color: rgba(255, 255, 255, 0.82); }
-.md-typeset .grid.cards.xdl-tiles { grid-gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
-.md-typeset .xdl-tiles.grid.cards > ul > li {
-  display: flex;
-  flex-direction: column;
-  padding: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: none;
+.md-typeset .xdl-band--gradle .xdl-lead { margin-bottom: 40px; }
+.md-typeset .xdl-engine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
+.md-typeset .xdl-engine__item {
+  padding: 26px 24px; border-radius: 20px; text-align: left;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px); transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
 }
-.md-typeset .xdl-tiles.grid.cards > ul > li:hover { border-color: rgba(255, 255, 255, 0.32); box-shadow: none; }
-.md-typeset .xdl-tiles h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.25; color: #fff; }
-.md-typeset .xdl-tiles p { margin: 0 0 16px; color: rgba(255, 255, 255, 0.82); }
-.md-typeset .xdl-tiles p:last-child { margin: auto 0 0; font-weight: 700; }
-.md-typeset .xdl-tiles a { color: var(--light-blue); }
-.md-typeset .xdl-tiles a:hover { color: #fff; }
-.md-typeset .xdl-tiles :not(pre) > code { background: rgba(255, 255, 255, 0.1); color: #fff; }
-/* A link in the text of a tile, such as the Slack channel: underlined, and its code in the link color. */
-.md-typeset .xdl-tiles p:not(:last-child) a { text-decoration: underline; text-underline-offset: 3px; }
-.md-typeset .xdl-tiles a code { color: var(--light-blue); }
-.md-typeset .xdl-tiles a:hover code { color: #fff; }
+.md-typeset .xdl-engine__item:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.1); border-color: rgba(77, 201, 192, 0.5); }
+.md-typeset .xdl-engine__item strong { display: block; color: #fff; font-size: 19px; margin-bottom: 8px; }
+.md-typeset .xdl-engine__item p { margin: 0; color: rgba(255, 255, 255, 0.75); font-size: 15px; line-height: 1.55; }
+@media (max-width: 860px) { .md-typeset .xdl-engine { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .md-typeset .xdl-engine__item { transition: none; } }
 
-/* A slim card, for a short note with one link. */
-.md-typeset .xdl-note-card {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 40px;
-  padding: 32px 40px;
-  border: 1px solid var(--xdl-border);
-  border-radius: var(--radius-lg);
-  background: var(--xdl-card);
-}
-.md-typeset .xdl-note-card h2 { font-size: 24px; margin: 0 0 8px; }
-.md-typeset .xdl-note-card p { margin: 0; }
-.md-typeset .xdl-note-card > div { flex: 1 1 420px; }
-.md-typeset .xdl-note-card .md-button { margin: 0; }
-
-/* Gradient bands: "Why XDL?", and the closing call to action, with its text on the left and its
-   button on the right. White text. */
+/* Gradient bands: "Why XDL?" and "Pick your next step". White text. */
 .xdl-band--gradient { background: var(--gradle-gradient); color: #fff; }
 .md-typeset .xdl-band--gradient h2 { color: #fff; }
 .md-typeset .xdl-band--gradient .xdl-lead { color: #fff; }
-.xdl-band--cta { padding: 72px 0; }
-.md-typeset .xdl-band--cta .xdl-lead { margin: 0; }
+/* The next steps at the end of the home page: three paths as cards, then the playground and the editors. */
+.md-typeset .xdl-band--next h2 { margin: 0 0 40px; }
+.md-typeset .xdl-next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.md-typeset .xdl-next__card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 28px 26px; border-radius: 20px;
+  background: #fff; color: var(--xdl-lead, #3b4566);
+  box-shadow: 0 20px 48px rgba(20, 40, 90, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.md-typeset .xdl-next__card:hover { transform: translateY(-4px); box-shadow: 0 26px 56px rgba(20, 40, 90, 0.24); }
+.md-typeset .xdl-next__card strong { font-size: 21px; color: #212b54; }
+.md-typeset .xdl-next__who { margin-bottom: -6px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0f8f86; }
+.md-typeset .xdl-next__card p { margin: 0; font-size: 15px; line-height: 1.5; }
+.md-typeset .xdl-next__card .xdl-proof__icon { margin-bottom: 4px; }
+.md-typeset .xdl-next__card code {
+  display: block; padding: 10px 12px; border-radius: 10px;
+  background: #0f2533; color: #e6f4f2; font-size: 12.5px; line-height: 1.55;
+  white-space: pre-wrap; word-break: normal; overflow-wrap: normal;
+}
+.md-typeset .xdl-next__card code span { white-space: nowrap; }
+.md-typeset .xdl-next__card code::before { content: "$ "; color: #6fe0d7; }
+.md-typeset .xdl-next__card a {
+  margin-top: auto; padding-top: 6px;
+  font-weight: 700; color: #0f8f86; text-decoration: none;
+}
+.md-typeset .xdl-next__card a:hover .xdl-hero__arrow { transform: translateX(5px); }
+.md-typeset .xdl-next__more {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px;
+  padding: 22px 26px; border-radius: 20px;
+  background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.md-typeset .xdl-next__more > div { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.md-typeset .xdl-next__more > div + div { padding-left: 20px; border-left: 1px solid rgba(255, 255, 255, 0.3); }
+.md-typeset .xdl-next__more p { margin: 0; color: rgba(255, 255, 255, 0.92); font-size: 16px; }
+.md-typeset .xdl-next__more strong { color: #fff; }
+.md-typeset a.xdl-next__button {
+  padding: 9px 18px; border-radius: 999px; background: #fff; color: #212b54;
+  font-weight: 700; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.md-typeset a.xdl-next__button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(33, 43, 84, 0.22); }
+.md-typeset a.xdl-next__button:hover .xdl-hero__arrow { transform: translateX(5px); }
+.md-typeset .xdl-next__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.md-typeset .xdl-next__chips a {
+  padding: 7px 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; transition: background 0.2s ease;
+}
+.md-typeset .xdl-next__chips a:hover { background: rgba(255, 255, 255, 0.3); }
+@media (max-width: 860px) {
+  .md-typeset .xdl-next__more { grid-template-columns: 1fr; }
+  .md-typeset .xdl-next__more > div + div { padding-left: 0; border-left: 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+}
+@media (max-width: 860px) { .md-typeset .xdl-next { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .md-typeset .xdl-next__card { transition: none; } }
+
 .md-typeset .xdl-split { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
 .md-typeset .xdl-split > div { flex: 1 1 520px; }
 .md-typeset .xdl-split > p { margin: 0; }
-[data-md-color-scheme] .md-typeset .xdl-band--gradient .md-button {
-  min-height: 52px;
-  margin: 0;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: #fff;
-  color: #212b54;
-  font-size: 17px;
-  transition: background var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
-}
-[data-md-color-scheme] .md-typeset .xdl-band--gradient .md-button:hover { background: #eef1f7; color: #212b54; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(33, 43, 84, 0.22); }
 
 @media (prefers-reduced-motion: reduce) {
   .md-typeset .highlight span.filename { transition: none; }
-  .md-typeset .grid.cards > ul > li, .md-typeset .md-button, .md-typeset .xdl-docs li li, .md-typeset .xdl-docs li li > a::after { transition: none; }
-  .md-typeset .xdl-docs li li:hover > a::after { transform: none; }
-  .md-typeset .xdl-band--gradient .md-button:hover { transform: none; }
+  .md-typeset .grid.cards > ul > li, .md-typeset .md-button { transition: none; }
+  
+  
 }
-@media (max-width: 900px) {
-  .md-typeset .xdl-panel { grid-template-columns: minmax(0, 1fr); }
-  .md-typeset .xdl-panel { padding: 32px 24px; }
-}
+
 @media (max-width: 600px) {
   .xdl-band { padding: 64px 0; }
-  .xdl-band--slim { padding: 40px 0; }
+  
   .md-typeset .xdl-band h2 { font-size: 28px; }
-  .md-typeset .xdl-note-card { padding: 24px; }
-  .md-typeset .xdl-panel { padding: 28px 16px; gap: 28px; }
-  .md-typeset .xdl-panel__card { padding: 0; }
-  .md-typeset .xdl-panel__card table:not([class]) { font-size: 14px; }
-  .md-typeset .xdl-panel__card table:not([class]) { font-size: 13px; }
-  .md-typeset .xdl-panel__card table:not([class]) :is(th, td) { min-width: 0; padding: 8px 6px; }
+  
+  
+  
+  
+  
+  
   .md-typeset .xdl-tag { white-space: normal; }
 }
 
 /* ---------- Experimental ribbon (DERIVED) ---------- */
-/* A red band across the top right corner of every page (overrides/main.html). Clicks go
-   through the band to the page. White on --red-700 is 5.9:1.
+/* A red band across the top right corner of every page (overrides/main.html). The band is a
+   link to the project status page; clicks on the rest of the corner go through to the page.
+   It names the Gradle version on a second line, which a phone or a tablet hides.
+   White on --red-700 is 5.9:1.
    On a phone or a tablet, the band is smaller, and hangs below the header bar: in the
    header, it would cut the site title to half its length. On a wider screen, the band is
    in the header, which keeps its right end free for it, so the band covers no control. */
@@ -1149,11 +1295,11 @@
 @media screen and (min-width: 60em) {
   :root {
     --xdl-ribbon-top: 0px;
-    --xdl-ribbon-box: 140px;
-    --xdl-ribbon-inset: 48px;
-    --xdl-ribbon-font: 12px;
-    --xdl-ribbon-pad: 6px;
-    --xdl-ribbon-clear: 120px; /* the right end of the header that the band crosses */
+    --xdl-ribbon-box: 170px;
+    --xdl-ribbon-inset: 58px;
+    --xdl-ribbon-font: 14px;
+    --xdl-ribbon-pad: 7px;
+    --xdl-ribbon-clear: 140px; /* the right end of the header that the band crosses */
   }
   .md-header__inner { padding-right: var(--xdl-ribbon-clear); }
 }
@@ -1167,7 +1313,10 @@
   overflow: hidden;
   pointer-events: none;
 }
-.xdl-ribbon span {
+.xdl-ribbon a {
+  display: flex; flex-direction: column; align-items: center;
+  pointer-events: auto;
+  text-decoration: none;
   position: absolute;
   top: var(--xdl-ribbon-inset);
   right: var(--xdl-ribbon-inset);
@@ -1184,6 +1333,16 @@
   letter-spacing: 0.06em;
   text-align: center;
   text-transform: uppercase;
+  transition: background 0.2s ease;
+}
+.xdl-ribbon a:hover, .xdl-ribbon a:focus-visible { background: #b3261e; color: #fff; }
+.xdl-ribbon__version {
+  margin-top: 2px;
+  font-size: 0.72em; font-weight: 600; letter-spacing: 0.02em; text-transform: none;
+  opacity: 0.9;
+}
+@media screen and (max-width: 59.984375em) {
+  .xdl-ribbon__version { display: none; }
 }
 @media screen and (max-width: 59.984375em) {
   /* On a phone or a tablet, the open search covers the page. */
