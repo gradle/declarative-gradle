@@ -198,7 +198,7 @@ The project file of `app` holds the block of its root:
 
 The reaction of the root applies `application`, sets its main class, and passes the recipient to the `run` task.
 It also adds a project dependency for each entry of `implementation`.
-You list the plugin in the settings file:
+You declare the plugin in the settings file:
 
 ``` { .xdl .xdl-settings title="settings.gradle.xdl (excerpt)" }
 --8<-- "existing-build/variants/app/excerpts/greeting-plugin.gradle.xdl"
