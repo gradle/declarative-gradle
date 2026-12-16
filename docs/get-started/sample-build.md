@@ -188,7 +188,7 @@ There, you apply the plugins, include the projects, and write the defaults rules
 ### Plugins
 
 With `pluginManagement`, Gradle finds the plugins in the included build `build-logic`.
-With `plugins`, Gradle applies the three plugins of the build: `local.jvm-ecosystem`, `local.kmp-ecosystem` and `local.android-ecosystem`.
+With `plugins`, you declare the three plugins of the build: `local.jvm-ecosystem`, `local.kmp-ecosystem` and `local.android-ecosystem`.
 The `local.` prefix means that these plugins belong to this build.
 They are not published.
 
@@ -196,10 +196,10 @@ They are not published.
 
     You declare plugins only in the settings file, and a project file cannot have a `plugins` block.
     Gradle applies these plugins to the whole build, and validates every project file against their schemas.
-    See [Can I apply a plugin, or configure other projects, in a project file?](../resources/faq.md#project-files)
+    See [Can I declare a plugin, or configure other projects, in a project file?](../resources/faq.md#project-files)
 
 In a build script in Kotlin or Groovy, you apply a plugin to a project, and the plugin runs its code on it.
-In XDL, you apply a plugin once, in the settings file, and every project file can use what its schemas declare:
+In XDL, you declare a plugin once, in the settings file, and every project file can use what its schemas declare:
 
 - **Roots**, such as `JavaLibrary`, `KotlinJvmApplication` or `AndroidApplication`, are [project roots](../glossary.md#root), the kinds of project files of the build.
   A project file starts with the [block name](../glossary.md#block-name) of one root, such as `javaLibrary`.

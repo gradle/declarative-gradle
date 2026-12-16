@@ -123,13 +123,36 @@ The steps of the migration are in [Migrate an existing build](../get-started/exi
 A coding agent with the agent skills of the distribution can help you write the settings file, the schemas and the project files.
 To start, give it the [request to migrate a build](../get-started/coding-agent.md#migrate).
 
-### Can I apply a plugin, or configure other projects, in a project file? { #project-files }
+### Can I declare a plugin, or configure other projects, in a project file? { #project-files }
 
 No.
 You declare plugins only in `settings.gradle.xdl`, and a `build.gradle.xdl` file has no `plugins` block.
 A project file holds only the values of its project, not of other projects.
 For values that several projects share, use the [defaults](../gradle/builds.md#defaults-and-their-layers) of the settings file or of a plugin.
 For a rule that you invoke by its name in a project file, use a [preset](../language/defaults.md#presets).
+
+### How do I declare dependencies in XDL files? { #dependencies }
+
+With the properties that the schema of a declarative plugin declares for them, such as an `implementation` list.
+Gradle ships no shared schema for dependencies, so each declarative plugin declares its own.
+A reaction of the plugin reads them, and adds them to the configurations of the project.
+For an example, see [Migrate projects to XDL](../get-started/existing-build.md#projects).
+
+On the [Roadmap](roadmap.md#incubating), base schemas for dependencies are among the foundations of Gradle 10.0.
+With them, in your declarative plugins, you use the dependency types that Gradle ships, in place of a schema of your own.
+
+### Can I use my version catalog? { #version-catalogs }
+
+Yes.
+Gradle generates the `libs` accessors for the Kotlin and Groovy scripts of your build, because it reads `gradle/libs.versions.toml` whatever the language of the settings file.
+A [settings plugin](../get-started/existing-build.md#settings-plugin) can add more catalogs, as in any Gradle build.
+
+In XDL files, you declare dependencies with the schemas of your declarative plugins, as in [How do I declare dependencies in XDL files?](#dependencies).
+Such a schema can accept a symbol, such as `:libs.groovy.api`, as a dependency.
+The reaction of the plugin then resolves the symbol with the version catalog API of Gradle.
+
+On the [Roadmap](roadmap.md#incubating), support for version catalogs in XDL files is among the foundations of Gradle 10.0.
+With it, an entry of your version catalog is a dependency in any XDL file.
 
 ### How do I make a value depend on the operating system, on CI, or on an environment variable? { #environment }
 
@@ -138,18 +161,6 @@ Model the choice in the schema of the plugin, with a [union type](../language/ty
 See [Values from the environment](../gradle/patterns.md#environment).
 
 On the [Roadmap](roadmap.md#2027), Gradle adds the init layer of defaults in 2027, for the defaults of the machine owner.
-
-### Can I use my version catalog? { #version-catalogs }
-
-Yes.
-Gradle generates the `libs` accessors for the Kotlin and Groovy scripts of your build, because it reads `gradle/libs.versions.toml` whatever the language of the settings file.
-A [settings plugin](../get-started/existing-build.md#settings-plugin) can add more catalogs, as in any Gradle build.
-
-In XDL files, you declare dependencies with properties from the schemas of your declarative plugins, because Gradle ships no shared schema for dependencies.
-Such a schema can accept a symbol, such as `:libs.groovy.api`, as a dependency.
-The reaction of the plugin then resolves the symbol with the version catalog API of Gradle.
-
-On the [Roadmap](roadmap.md#incubating), base schemas for dependencies, and support for version catalogs in XDL files, are among the foundations of Gradle 10.0.
 
 ### Where does a one-off piece of build logic go? { #one-off }
 

@@ -7,4 +7,4 @@ build-logic/
 │       ├── com.example.greeting.xdl   # the descriptor, named after the plugin id
 │       └── demo-plugin.xdls           # the schema: roots, traits, extensions
 ├── build.gradle.xdl                   # declarativePlugins { }, the whole build setup
-└── settings.gradle.xdl                # applies the built-in declarative-plugins plugin
+└── settings.gradle.xdl                # declares the built-in declarative-plugins plugin

@@ -152,6 +152,7 @@ For the steps of a migration, see [Migrate an existing build](../get-started/exi
 - **The repositories:** these repositories of the Gradle team are archived:
     - the samples, `gradle/declarative-samples-java-app`, `-kotlin-app`, `-android-app` and `-agp-app`;
     - the language server of DCL, `gradle/declarative-lsp`, and its extension for VS Code, `gradle/declarative-vscode-extension`.
+- **The issues:** the Gradle team closed the DCL issues on 2026-12-15. For a problem of DCL that XDL also has, [open a new issue](feedback.md#issues).
 - **Eclipse:** the Gradle team will remove the support for DCL from Buildship.
 - **Android Studio and IntelliJ IDEA:** Google and JetBrains will remove the support for DCL from these IDEs, at a time that is up to them.
 - **The Kotlin ecosystem plugin:** JetBrains [showed this plugin for DCL](https://youtu.be/25Ngfn9Bhqc) at KotlinConf 2026. JetBrains will adapt it to XDL.

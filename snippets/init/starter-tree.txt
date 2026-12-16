@@ -14,4 +14,4 @@ greeting-demo/
 ├── gradle.properties
 ├── gradlew
 ├── gradlew.bat
-└── settings.gradle.xdl                    # applies the plugin, includes the project
+└── settings.gradle.xdl                    # declares the plugin, includes the project

@@ -41,7 +41,8 @@ The foundations are:
 - the two languages, with defaults and presets;
 - the settings files and the project files;
 - the Gradle API for declarative plugins;
-- base schemas for dependencies, and version catalogs;
+- base schemas for dependencies;
+- version catalogs in XDL files;
 - the language server and the tools for editors;
 - the tools and the skills for coding agents;
 - this documentation.
@@ -58,6 +59,9 @@ What to expect:
 What you can do:
 
 - Keep wrapping existing plugins in your build.
+- In your declarative plugins, use the dependency types that Gradle ships, in place of a schema of your own.
+  Today, Gradle ships no shared schema for dependencies, so each declarative plugin declares its own.
+- Use an entry of your version catalog as a dependency in any XDL file.
 - As a [plugin author](../glossary.md#plugin-author), start to publish declarative plugins, so that other builds can use them.
 
 ## In 2027 { #2027 }
@@ -77,6 +81,7 @@ The Gradle team adds XDL features to all the supported editors, and supports mor
 What you can do:
 
 - Try the declarative plugins for Java, Kotlin and Android projects, and replace your local declarative plugins with them.
+  Where their schemas differ from the schemas of your local plugins, update your project files.
 - Move more data of your build to XDL, such as dependency verification, dependency locking and build options.
 - As a machine owner, such as the owner of CI agents, set your defaults in the init layer.
 - As a plugin author, use the common types in your schemas.

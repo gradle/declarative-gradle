@@ -109,7 +109,7 @@ It is a regular `Plugin<Settings>`, in an included build:
 ```
 
 Its build also has a settings script, with `rootProject.name = "settings-plugin"`.
-Then include this build, and apply the plugin, in `settings.gradle.xdl`:
+Then include this build, and declare the plugin, in `settings.gradle.xdl`:
 
 ``` { .xdl .xdl-settings title="settings.gradle.xdl (excerpt)" }
 --8<-- "existing-build/variants/settings/excerpts/settings-plugin.gradle.xdl"
@@ -161,7 +161,7 @@ For such a project, write a declarative plugin in your build that wraps the exis
    See [Write declarative plugins](../gradle/plugins.md).
    The reactions apply the existing plugins.
    See [Wrap existing plugins](../gradle/other-plugins.md#wrap).
-3. Include its build, and apply the plugin, in `settings.gradle.xdl`.
+3. Include its build, and declare the plugin, in `settings.gradle.xdl`.
 4. Replace the build script of the project with a `build.gradle.xdl`, which holds the block of the root of the plugin.
 
 In the sample, `app` has this build script:
@@ -198,7 +198,7 @@ The project file of `app` holds the block of its root:
 
 The reaction of the root applies `application`, sets its main class, and passes the recipient to the `run` task.
 It also adds a project dependency for each entry of `implementation`.
-You list the plugin in the settings file:
+You declare the plugin in the settings file:
 
 ``` { .xdl .xdl-settings title="settings.gradle.xdl (excerpt)" }
 --8<-- "existing-build/variants/app/excerpts/greeting-plugin.gradle.xdl"
@@ -284,7 +284,7 @@ The output stays the same:
 --8<-- "existing-build/variants/wrapped/output.txt"
 ```
 
-When your convention plugins are in `buildSrc`, write the declarative plugin in an included build, because Gradle applies it from the settings file.
+When your convention plugins are in `buildSrc`, write the declarative plugin in an included build, because you declare it in the settings file.
 Its reaction can apply a convention plugin of `buildSrc` by its id too.
 A reaction cannot use the classes of `buildSrc`, at compile time or at run time.
 To reuse code of `buildSrc` in a reaction, move this code to `build-logic` first.
