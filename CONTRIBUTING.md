@@ -349,6 +349,8 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   In a Kotlin or Groovy script, you *apply* a plugin to the settings or to a project.
   Gradle applies each declared plugin that has no `apply false`, and a reaction can apply other plugins.
   Do not write "apply" for what you do in an XDL file.
+- Write *Configuration Cache* and *Isolated Projects* with capital letters, as the Gradle user manual does.
+  Do not change the case of an identifier, an anchor or a URL, such as `#configuration-cache`.
 - A *schema universe* is a set of schemas that a group of files resolves against.
   A sync finds several universes in a build.
   Do not write "schema catalog" for a universe.
@@ -595,7 +597,7 @@ Write "when" or "after", not "once", as a conjunction.
 The terms of XDL (root, trait, preset), of Gradle (settings, plugin, task) and of programming (classpath, cache) are not jargon.
 The reader understands an everyday word on the first reading.
 
-**6.2** Write an abbreviation in full at its first use on a page, such as "the configuration cache (CC)".
+**6.2** Write an abbreviation in full at its first use on a page, such as "the Configuration Cache (CC)".
 These abbreviations require no full form: JVM, JDK, JSON, JSON-RPC, ABI, API, ID, IDE, CI, CLI, CPU, SDK, LSP, URL, URI, DSL, FAQ and SHA-256.
 Neither do the names of languages, such as XDL, YAML and CSS.
 

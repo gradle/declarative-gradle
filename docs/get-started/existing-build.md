@@ -20,7 +20,7 @@ For a new build, see [Create new builds](new-builds.md).
     Gradle still runs the build scripts of the [projects that you keep](#mixed) in Kotlin or Groovy, with their plugins.
     A [declarative plugin](../glossary.md#declarative-plugin) of your build can [wrap](../gradle/other-plugins.md#wrap) the plugins of Gradle, published plugins and local plugins.
     Gradle runs the tasks of your projects as in any Gradle build, with [incremental builds](https://docs.gradle.org/current/userguide/incremental_build.html) and the [build cache](https://docs.gradle.org/current/userguide/build_cache.html).
-    A build with XDL works with the [configuration cache and isolated projects](../gradle/integration.md#configuration-cache).
+    A build with XDL works with the [Configuration Cache and Isolated Projects](../gradle/integration.md#configuration-cache).
 
 [Download sample](../samples/existing-build.zip){ .md-button .md-button--primary .xdl-download .xdl-sample download="existing-build.zip" }
 
