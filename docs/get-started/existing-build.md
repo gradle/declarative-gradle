@@ -11,8 +11,10 @@ You install the editor package for your editor separately, from the page of [Int
 To migrate an existing build to XDL:
 
 1. [Update the Gradle wrapper](#wrapper).
-2. [Migrate the settings file to XDL](#settings).
-3. [Migrate the projects to XDL](#projects), one at a time, and [keep the other projects](#mixed) in Kotlin or Groovy.
+2. [Migrate the settings file to XDL](#settings), and move any code of the settings script to a [settings plugin](#settings-plugin).
+3. Write a [declarative plugin](../glossary.md#declarative-plugin) in your build, which wraps the existing plugins of your projects.
+4. [Migrate the projects to XDL](#projects), one at a time, and [keep the other projects](#mixed) in Kotlin or Groovy.
+5. For each [convention plugin](../glossary.md#convention-plugin), [wrap it](#wrap-convention-plugins) while you migrate its projects, then [replace it](#replace-convention-plugins) when all of them are in XDL.
 
 For a new build, see [Create new builds](new-builds.md).
 
