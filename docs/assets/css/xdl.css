@@ -862,7 +862,8 @@ a.xdl-footer__community:hover .xdl-hero__arrow { transform: translateX(4px); }
   .md-typeset .xdl-ide .highlight:first-child, .md-typeset .xdl-ide__arrow { display: none; }
 }
 
-/* Proof strip: three numbers in one row, and in one column on a narrow screen. */
+/* Proof strip: three numbers in one row, and in one column on a narrow screen. "Performance" has the same cards
+   (.xdl-proof--page). A number in the text of a card is a block above it, as on the home page. */
 .xdl-band--proof { padding: 88px 0; }
 .md-typeset .xdl-band--proof h2 { margin: 0 0 40px; }
 .md-typeset .xdl-band--proof h2 + .xdl-lead { margin-top: -24px; }
@@ -1109,12 +1110,13 @@ a.xdl-footer__community:hover .xdl-hero__arrow { transform: translateX(4px); }
 @media screen and (max-width: 30em) {
   .md-typeset .xdl-perf__table table:not([class]) :is(th, td) { padding-left: 0.5em; padding-right: 0.5em; }
 }
-/* The headline multiples above the chart: two columns, as a column is at least half the grid, and one column when
-   two of 260px do not fit. */
-.md-typeset .xdl-perf-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(260px, calc((100% - 16px) / 2))), 1fr)); gap: 16px; margin: 1.5em 0; }
-.md-typeset .xdl-perf-tiles p { margin: 0; padding: 16px 20px; border: 1px solid var(--md-default-fg-color--lightest); border-radius: var(--radius-md); font-size: 0.8rem; line-height: 1.4; }
-.md-typeset .xdl-perf-tiles strong { display: block; margin-bottom: 4px; font-size: 2.2rem; font-weight: 700; line-height: 1.1; color: var(--text-heading); }
-[data-md-color-scheme="slate"] .md-typeset .xdl-perf-tiles strong { color: #fff; }
+/* The headline figures above the chart of "Performance", as the cards of the proof strip of the home page: two
+   columns, as a column is at least half the grid, and one column when two of 260px do not fit. */
+.md-typeset .xdl-proof--page { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(260px, calc((100% - 24px) / 2))), 1fr)); margin: 1.5em 0; }
+/* The table of the parts of a plugin, on "Write declarative plugins": on a wide screen, each part on one line. */
+@media screen and (min-width: 60em) {
+  .md-typeset .xdl-parts td:first-child { white-space: nowrap; }
+}
 
 /* "Why XDL": four cards, one row on a wide screen, two rows of two below,
    never a card alone in a row, with their links at the bottom. */

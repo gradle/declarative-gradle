@@ -31,8 +31,8 @@
     },
     {
       "id": "build-logic-change-ip",
-      "name": "Build logic change, isolated projects",
-      "detail": "The same change, with isolated projects on",
+      "name": "Build logic change, Isolated Projects",
+      "detail": "The same change, with Isolated Projects on",
       "report": "buildLogicChangeIP"
     },
     {
@@ -43,8 +43,8 @@
     },
     {
       "id": "warm-daemon",
-      "name": "Warm daemon, isolated projects",
-      "detail": "A configuration cache miss",
+      "name": "Warm daemon, Isolated Projects",
+      "detail": "A Configuration Cache miss",
       "report": "warmDaemonIP"
     },
     {
@@ -58,7 +58,7 @@
       "id": "build-file-assistance-warm",
       "chart": "ide-sync",
       "name": "Warm daemon",
-      "detail": "A configuration cache miss",
+      "detail": "A Configuration Cache miss",
       "report": { "kotlin": "buildFileSyncIPMiss", "xdl": "buildFileSyncIPMiss" }
     },
     {

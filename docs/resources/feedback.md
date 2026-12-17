@@ -6,6 +6,12 @@ description: "Where to talk with the Gradle team, how to report a problem, and h
 
 XDL is [experimental](status.md){ .xdl-experimental }, and the Gradle team uses your feedback to develop it.
 Tell the Gradle team what works for you, what does not, and what you miss.
+The Gradle team looks for answers to these questions in particular:
+
+- As a [build author](../glossary.md#build-author), what stops you from migrating a project to XDL?
+- As a [plugin author](../glossary.md#plugin-author), could you ship a declarative plugin with the API of `org.gradle.api.xdl`?
+- Whatever your role, do the editors and the tools work in your environment?
+
 The answers to common questions are in [Frequently asked questions](faq.md).
 
 ## Talk with the Gradle team { #slack }

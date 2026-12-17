@@ -11,10 +11,18 @@ You install the editor package for your editor separately, from the page of [Int
 To migrate an existing build to XDL:
 
 1. [Update the Gradle wrapper](#wrapper).
-2. [Migrate the settings file to XDL](#settings).
-3. [Migrate the projects to XDL](#projects), one at a time, and [keep the other projects](#mixed) in Kotlin or Groovy.
+2. [Migrate the settings file to XDL](#settings), and move any code of the settings script to a [settings plugin](#settings-plugin).
+3. Write a [declarative plugin](../glossary.md#declarative-plugin) in your build, which wraps the existing plugins of your projects.
+4. [Migrate the projects to XDL](#projects), one at a time, and [keep the other projects](#mixed) in Kotlin or Groovy.
+5. For each [convention plugin](../glossary.md#convention-plugin), [wrap it](#wrap-convention-plugins) while you migrate its projects, then [replace it](#replace-convention-plugins) when all of them are in XDL.
 
 For a new build, see [Create new builds](new-builds.md).
+
+!!! note "What stays the same"
+    Gradle still runs the build scripts of the [projects that you keep](#mixed) in Kotlin or Groovy, with their plugins.
+    A [declarative plugin](../glossary.md#declarative-plugin) of your build can [wrap](../gradle/other-plugins.md#wrap) the plugins of Gradle, published plugins and local plugins.
+    Gradle runs the tasks of your projects as in any Gradle build, with [incremental builds](https://docs.gradle.org/current/userguide/incremental_build.html) and the [build cache](https://docs.gradle.org/current/userguide/build_cache.html).
+    A build with XDL works with the [Configuration Cache and Isolated Projects](../gradle/integration.md#configuration-cache).
 
 [Download sample](../samples/existing-build.zip){ .md-button .md-button--primary .xdl-download .xdl-sample download="existing-build.zip" }
 
@@ -143,6 +151,19 @@ In the sample, `lib` keeps its Kotlin build script, with the convention plugin `
 ``` { .kotlin title="lib/build.gradle.kts" }
 --8<-- "existing-build/lib/build.gradle.kts"
 ```
+
+## Where the code of your scripts goes { #script-code }
+
+For each kind of code of a Kotlin or Groovy script, here is its place in a build with XDL:
+
+| In a Kotlin or Groovy script | In a build with XDL |
+| --- | --- |
+| A `plugins { }` block in a project | The `plugins` list of `settings.gradle.xdl`. The project file starts with the block of a [root](../glossary.md#root) of the plugin. |
+| Values that several projects share | [Defaults](../gradle/builds.md#defaults-and-their-layers) of the settings file, or a [preset](../gradle/builds.md#presets) that the projects invoke. See [When projects use convention plugins](#convention-plugins). |
+| An `if`, or other logic for a project | A [reaction](../gradle/plugins.md#reactions) of a declarative plugin of your build. |
+| A value from the environment | A reaction, which reads the environment with the Gradle API. See [Values from the environment](../gradle/patterns.md#environment). |
+| A one-off task | An [extension](../glossary.md#extension) of the schema of your plugin, with its reaction. You activate it in the project files that need it. See [One-off build logic](../gradle/patterns.md#one-off). |
+| Code of the settings script | A [settings plugin](#settings-plugin) of your build. |
 
 ## Migrate projects to XDL { #projects }
 

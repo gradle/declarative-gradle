@@ -28,15 +28,20 @@ Its project, `build-logic`, has one schema and one descriptor, and its build is 
 
 Each part has its role:
 
-- **The schema,** a `.xdls` file, declares what build authors can configure: the root for project files, and [traits](../glossary.md#trait), [extensions](../glossary.md#extension) and [records](../glossary.md#record).
-  You write it in the [schema language](../language/basics.md#two-languages).
-  Gradle has no roots of its own for project files, so every root of a project file comes from a plugin.
-- **The descriptor,** `<plugin-id>.xdl`, is a small [configuration file](../language/basics.md#two-languages).
-  The code generator reads it to register the plugin and bind its reactions.
-  It also holds the defaults and presets that the plugin ships in the plugin layer of the [layers of defaults](builds.md#defaults-and-their-layers).
-- **Reactions** are [stateless](#stateless) Java or Kotlin classes.
-  They read the effective definition, and configure Gradle through its public API, for example with tasks.
-  XDL is the language of the configuration, not the language of the plugin's code.
+<div class="xdl-parts" markdown>
+
+| Part | In the sample | What it holds |
+| --- | --- | --- |
+| [Schema](#the-schema) | `demo-plugin.xdls`, with the root `GreetingApp`, in the [schema language](../language/basics.md#two-languages) | What build authors can configure: the root for project files, and [traits](../glossary.md#trait), [extensions](../glossary.md#extension) and [records](../glossary.md#record) |
+| [Plugin descriptor](#the-descriptor) | `com.example.greeting.xdl`, named after the plugin id, in the [configuration language](../language/basics.md#two-languages) | The name and the description of the plugin, its reactions, its defaults and presets, and the plugins that it depends on |
+| [Reactions](#reactions) | `GreetingReaction`, in Java. A reaction can also be in Kotlin. | The build logic, with [no state](#stateless) |
+
+</div>
+
+Gradle has no roots of its own for project files, so every root of a project file comes from a plugin.
+The code generator reads the descriptor to register the plugin and bind its reactions.
+A reaction reads the effective definition, and configures Gradle through its public API, for example with tasks.
+XDL is the language of the configuration, not the language of the plugin's code.
 
 To use the plugin in a build, you declare it once, in the `settings.gradle.xdl` file of the build.
 See [Structure of settings.gradle.xdl](builds.md#settings-structure).
