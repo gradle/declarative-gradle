@@ -58,7 +58,7 @@ Gradle and your editor validate the project file against the schema.
 
 ### Plugin descriptor
 
-The plugin descriptor holds the name and the description of the plugin, and lists its reaction.
+The plugin descriptor contains the name and the description of the plugin, and lists its reaction.
 
 </div>
 

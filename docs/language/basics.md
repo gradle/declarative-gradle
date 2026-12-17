@@ -19,8 +19,8 @@ The definitions of the terms of XDL are in one place, in the [glossary](../gloss
 
 XDL, the eXtensible Data Language, has two languages.
 The *schema language* is the language of `.xdls` files, which declare roots, [records](types.md#records), [traits](extensions.md#traits), [extensions](extensions.md#extensions) and [type aliases](types.md#type-aliases).
-The *configuration language* is the language of `.xdl` files, which hold values for the roots of these schemas.
-A configuration file holds only data, with no expressions and no functions.
+The *configuration language* is the language of `.xdl` files, which contain values for the roots of these schemas.
+A configuration file contains only data, with no expressions and no functions.
 
 A configuration holds only what a schema declares, because the evaluator validates each of its values against the schemas.
 In a configuration file, you cannot add a property or [activate](extensions.md#activation) an extension that no schema declares.
@@ -72,13 +72,13 @@ A root has a *declared name*, such as `JavaApplication`, and a *block name*, suc
 </div>
 
 - In a schema, the body of a root is one block, named by its block name, and never a bare list of properties.
-- A configuration file holds one *top-level body*, the block name of a root followed by a block of values.
+- A configuration file contains one *top-level body*, the block name of a root followed by a block of values.
   The body can also start with the name of a [preset](defaults.md#invoke-preset) of the root.
   This body is a *definition* of the root.
   Here, the top-level body of `app.xdl` has the block name `javaApp`, so it is a definition of `JavaApplication`.
 - A configuration has no import.
   The evaluator finds the root by its block name in the *validation environment*, the schemas that the host program gives it.
-- A schema file can hold many declarations: roots, records, traits, extensions and [type aliases](types.md#type-aliases).
+- A schema file can contain many declarations: roots, records, traits, extensions and [type aliases](types.md#type-aliases).
 - A record and a trait have only a declared name.
   An extension has a declared name and a block name, as a root has.
 - When roots of two [packages](packages.md#packages) share a block name, you [qualify the block name](packages.md#qualified-names) with the package of the root, as in `org.gradle.jvm.dsl.javaLib { … }`.
@@ -91,7 +91,7 @@ When the block name has a typo, as in `javaLibrary {}`, the evaluator reports it
 
 ### One top-level body for each file { #one-body }
 
-A configuration file holds one top-level body, so it holds the definition of one root.
+A configuration file contains one top-level body, so it contains the definition of one root.
 A second top-level body is an error, even with the same block name:
 
 ``` { .text .xdl-message title="Diagnostics" }
@@ -148,13 +148,14 @@ The three states differ when you leave the property out of a definition.
 
 </div>
 
-The [effective definition](evaluation.md#effective-definition) of `server.xdl` holds the final value of each property that has one, with its [provenance](evaluation.md#provenance), where the value comes from:
+The [effective definition](evaluation.md#effective-definition) of `server.xdl` holds the final value of each property, with its [provenance](evaluation.md#provenance), where the value comes from:
 
 ``` { .text .xdl-effective title="Effective definition of server.xdl" }
 --8<-- "language/basics/server/server.xdl.effective.txt"
 ```
 
-`host` has the value that you wrote, and `port` has its *schema default*, the value after `=` in its declaration.
+The value of `host` is the one that you wrote.
+The value of `port` is its *schema default*, the value after `=` in its declaration.
 `banner` has no line, because it has no value.
 
 When you leave a property out, and no [defaults rule](defaults.md#rules) or [preset](defaults.md#presets) holds a value for it, the result depends on its state:
@@ -186,7 +187,7 @@ With the schema `server.xdls`, `server {}` is an error, because it has no value 
 !!! warning "Optional and defaulted exclude each other"
 
     `port: Int? = 3` is a schema error, with the diagnostic `optional property 'port' cannot have a default value`.
-    With a schema default, the property still has a value when you leave it out of a definition.
+    With a schema default, the value of the property is this default when you leave it out of a definition.
     An optional property has no value when you leave it out of a definition, and no defaults rule or preset holds a value for it.
     Choose one.
 

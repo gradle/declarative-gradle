@@ -44,7 +44,7 @@ The lines of an effective definition have these forms:
 
 - The first line is `<block name> (root <declared name>)`, the [root](basics.md#roots) of the definition.
 - Below it, each property is `name: Type = value (provenance)`, one level deeper than the block that holds it.
-- A property that holds a [record](types.md#records), a list or a map is `name: Type (provenance)`.
+- A property whose value is a [record](types.md#records), a list or a map is `name: Type (provenance)`.
   Its properties, elements or entries are on the lines below it, one level deeper.
 - An [active extension](extensions.md#activation) is `<block name> (extension <declared name>)`, with its properties below it.
 

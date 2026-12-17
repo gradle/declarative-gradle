@@ -62,7 +62,7 @@ The schema of the sample plugin holds five declarations:
 - the root for project files, `GreetingApp`;
 - an extension for the settings, `SiteInfo`.
 
-Beside it is a project file that holds values for the root.
+Beside it is a project file that contains values for the root.
 Up to [Shipping defaults and presets](#defaults-and-presets), the files on this page are files of the greeting sample, a complete build.
 The exceptions are the two files of the Kotlin plugin project from `gradle init`, and the excerpt of `Reaction.java`.
 

@@ -148,7 +148,7 @@ The symbol `:env` stands for the environment, and a string is the value itself.
 With a [refinement](../language/types.md#refinements), `:env` is the only symbol of the type, so the evaluator rejects a mistyped symbol.
 Explain both cases in the [doc comment](../language/basics.md#comments) of the property, because your editor shows the doc comment where you write the value.
 
-In the environment sample, `greeting` has the default `:env`, and `app/build.gradle.xdl` holds no word:
+In the environment sample, `greeting` has the default `:env`, and `app/build.gradle.xdl` contains no word:
 
 <div class="grid pair xdl-playground" markdown>
 

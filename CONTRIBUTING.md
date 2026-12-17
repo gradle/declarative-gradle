@@ -304,10 +304,14 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   These are roles, and a software developer or a build engineer can have either.
   Use these terms for the work, everywhere else.
 - The *build definition* is what to build, and the *build logic* is how to build it.
-  In a build with XDL, the build files hold the build definition, and the plugins hold the build logic.
-- The *data* of an XDL file is what the file holds, and a *value* is what one property holds.
+  In a build with XDL, the build files contain the build definition, and the plugins hold the build logic.
+- The *data* of an XDL file is what the file contains, and a *value* is the content of one property.
   The data of a file is made of its values, such as a version or a list of dependencies.
   Write "data" for the content of a file, and "value" for the content of one property.
+  Write that a file *contains* its data, and that the value of a property *is* something, as in "the value of `port` is `8080`".
+  Do not write that a property holds or has a value, and do not write "`port` is `8080`".
+  For the absence of a value, write that the property has no value, as in "`banner` has no value".
+  A property has what the schema declares for it, such as its type, its schema default and its doc comment.
 - Defaults come in *layers*.
   The tools use this word in their diagnostics and their JSON, so do not use a synonym.
   Write "the layers of defaults", not "the layers ladder".
@@ -378,7 +382,7 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   The *tools* are these programs and the agent skills.
 - In prose, the skills of XDL are the *agent skills*.
   "XDL skills" stays only in the text of a request.
-- A *self-describing build* is a Gradle build whose build files are in XDL, and whose declarative plugins declare what these files can hold.
+- A *self-describing build* is a Gradle build whose build files are in XDL, and whose declarative plugins declare what these files can contain.
   The editors and coding agents read the schemas of these plugins, and the provenance of each value, with the tools of the Gradle distribution.
   Use the term for why coding agents work on a build that they were never trained on.
   Do not write "self-documenting build", because the description is more than the doc comments.

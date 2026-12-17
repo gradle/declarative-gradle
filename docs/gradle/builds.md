@@ -163,7 +163,7 @@ When the block is there, `name` is required, so an empty `rootProject {}` is a v
 
 `include` lists the paths of the subprojects, for example `include ["app", "greeter"]`.
 
-A settings file can also hold two more things:
+A settings file can also contain two more things:
 
 - The `defaults [ … ]` list and the `presets [ … ]` map, which are the topics of [Defaults and their layers](#defaults-and-their-layers) and [Presets](#presets).
 - Blocks that plugins contribute.
@@ -227,7 +227,7 @@ With `strict true`, `./gradlew :app:lint` fails on a tag such as `Release`:
 ## Defaults and their layers { #defaults-and-their-layers }
 
 Conventions in XDL are declarative too.
-A settings file can hold defaults for the build, in a `defaults [ … ]` list of [defaults rules](../language/defaults.md#rules):
+A settings file can contain defaults for the build, in a `defaults [ … ]` list of [defaults rules](../language/defaults.md#rules):
 
 ``` { .xdl .xdl-settings title="settings.gradle.xdl (excerpt)" }
 

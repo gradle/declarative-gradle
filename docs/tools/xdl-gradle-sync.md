@@ -123,7 +123,7 @@ This layout has useful properties:
   Nothing deletes them automatically.
 - The sync names a universe file after a hash of its content, so a universe with the same content keeps the same file name.
   After a sync that finds nothing new, the server loads the new manifest, and rebuilds no universe.
-- The universe files hold absolute paths, so you sync again after you move or rename the build.
+- The universe files contain absolute paths, so you sync again after you move or rename the build.
 
 ### Check your files after a sync
 

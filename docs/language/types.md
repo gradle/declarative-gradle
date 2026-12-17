@@ -183,7 +183,7 @@ A map value is `[k: v, …]`, and you write each key in the literal form of the 
 
 A *record* is a named group of properties, like a data class in Kotlin.
 Unlike a [root](basics.md#roots), a record has no block name, and its body is a list of properties.
-A property can hold one record, a list of records or a map with records as values:
+The value of a property can be one record, a list of records or a map with records as values:
 
 <div class="grid pair xdl-playground" markdown>
 
@@ -252,7 +252,7 @@ You declare it only as a [type alias](#type-aliases), with `|` between its branc
 - The evaluator selects the branch of a primitive value by its literal form, such as `String` for `"a string"` and `Symbol` for `:a-symbol`.
 - It selects the list branch for a list literal, and the map branch for a map literal.
 - It selects a record branch by [structural inference](#structural-inference), or by a [typed record definition](#typed-record-definitions).
-- `withDefault` has its schema default, `:default`, and `optional` has no value.
+- The value of `withDefault` is its schema default, `:default`, and `optional` has no value.
 - A `|` in the type of a property is a syntax error: `unexpected '|'; union types must be declared via 'type' alias`.
 - A branch is a primitive type, a list type, a map type, or the name of a record, a refinement or another union.
   A branch can be a transparent alias of one of these types too.

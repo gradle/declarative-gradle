@@ -32,12 +32,12 @@ Build author { #build-author }
 
 Build definition { #build-definition }
 :   What to build, such as the kind of software, its dependencies and its checks.
-    In a build with XDL, the build files hold the build definition, as data, with one [definition](#definition) in each file.
+    In a build with XDL, the build files contain the build definition, as data, with one [definition](#definition) in each file.
     See [Two roles](gradle/integration.md#roles).
 
 Build logic { #build-logic }
 :   How to build: the tasks to register, the tools to run and the conventions to apply.
-    In a build with XDL, the plugins hold the build logic, such as in their [reactions](#reaction), and the build files hold none.
+    In a build with XDL, the plugins hold the build logic, such as in their [reactions](#reaction), and the build files contain none.
     See [Two roles](gradle/integration.md#roles).
 
 Carrier { #carrier }
@@ -51,7 +51,7 @@ Closed body { #closed-body }
     See [Closed bodies](language/extensions.md#closed).
 
 Configuration language { #configuration-language }
-:   The language of `.xdl` files, which hold values for the roots of a schema.
+:   The language of `.xdl` files, which contain values for the roots of a schema.
     See [Two languages](language/basics.md#two-languages).
 
 Convention plugin { #convention-plugin }
@@ -156,7 +156,7 @@ Reaction { #reaction }
 
 Record { #record }
 :   A named group of properties, like a data class in Kotlin.
-    A property can hold one record, a list of records, or a map with records as values.
+    The value of a property can be one record, a list of records, or a map with records as values.
     See [Records](language/types.md#records).
 
 Refinement type { #refinement-type }
@@ -165,7 +165,7 @@ Refinement type { #refinement-type }
 
 Root { #root }
 :   The [schema type](#schema-type) of a top-level body of a configuration file, with the properties of this body.
-    A configuration file holds values for one root.
+    A configuration file contains values for one root.
     See [Roots and block names](language/basics.md#roots).
 
 Schema default { #schema-default }

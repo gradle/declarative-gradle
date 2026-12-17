@@ -126,7 +126,7 @@ dependencies {
 
 ## Data in build files. Logic in plugins. { .xdl-center }
 
-<p class="xdl-lead xdl-center">A plugin declares the schema. Your project file holds the values. Gradle merges in the defaults and records where each value comes from.</p>
+<p class="xdl-lead xdl-center">A plugin declares the schema. Your project file contains the values. Gradle merges in the defaults and records where each value comes from.</p>
 
 <div class="xdl-trio" markdown>
 

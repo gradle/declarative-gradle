@@ -95,9 +95,9 @@ For each block, see [Structure of `settings.gradle.xdl`](../gradle/builds.md#set
 Then delete the settings script.
 If both files are present, Gradle uses `settings.gradle.xdl`, and reports a warning in its problems report.
 
-### When the settings script holds more { #settings-plugin }
+### When the settings script contains more { #settings-plugin }
 
-A `settings.gradle.xdl` file holds:
+A `settings.gradle.xdl` file contains:
 
 - the name of the root project, and the included projects;
 - the plugin management, and the settings plugins;
@@ -105,7 +105,7 @@ A `settings.gradle.xdl` file holds:
 - defaults and [presets](../glossary.md#preset).
 
 It holds no code.
-When your settings script holds other code, such as the configuration of the build cache, move this code to a settings plugin of your build.
+When your settings script contains other code, such as the configuration of the build cache, move this code to a settings plugin of your build.
 It is a regular `Plugin<Settings>`, in an included build:
 
 ``` { .java title="settings-plugin/src/main/java/com/example/settings/SettingsPlugin.java (excerpt)" }
@@ -169,10 +169,10 @@ For each kind of code of a Kotlin or Groovy script, here is its place in a build
 
 [Download the result](../samples/existing-build-app.zip){ .md-button .md-button--primary .xdl-download .xdl-sample download="existing-build-app.zip" }
 
-A build script often holds both the [build definition](../glossary.md#build-definition) of the project and [build logic](../glossary.md#build-logic).
-In XDL, the project file holds the build definition, and the [reactions](../glossary.md#reaction) of a declarative plugin hold the build logic.
+A build script often contains both the [build definition](../glossary.md#build-definition) of the project and [build logic](../glossary.md#build-logic).
+In XDL, the project file contains the build definition, and the [reactions](../glossary.md#reaction) of a declarative plugin hold the build logic.
 
-A project file holds one [top-level body](../language/basics.md#one-body), the block of a [root](../glossary.md#root) that a [declarative plugin](../glossary.md#declarative-plugin) declares.
+A project file contains one [top-level body](../language/basics.md#one-body), the block of a [root](../glossary.md#root) that a [declarative plugin](../glossary.md#declarative-plugin) declares.
 There are no published declarative plugins for Java, Kotlin or Android projects.
 For such a project, write a declarative plugin in your build that wraps the existing plugins of the project:
 
@@ -183,7 +183,7 @@ For such a project, write a declarative plugin in your build that wraps the exis
    The reactions apply the existing plugins.
    See [Wrap existing plugins](../gradle/other-plugins.md#wrap).
 3. Include its build, and declare the plugin, in `settings.gradle.xdl`.
-4. Replace the build script of the project with a `build.gradle.xdl`, which holds the block of the root of the plugin.
+4. Replace the build script of the project with a `build.gradle.xdl`, which contains the block of the root of the plugin.
 
 In the sample, `app` has this build script:
 
@@ -199,7 +199,7 @@ In the build script of `build-logic`, you apply `xdl-gradle-plugin`, beside `kot
 
 In `build-logic`, a greeting plugin wraps the `application` plugin.
 Its schema declares a property for the main class, the recipient of the greeting and the dependencies of the app.
-The project file of `app` holds the block of its root:
+The project file of `app` contains the block of its root:
 
 <div class="grid pair" markdown>
 
@@ -286,7 +286,7 @@ Its reaction applies `strict-java-conventions`:
 ```
 
 You list `com.example.library` in the settings file, like `com.example.greeting`.
-The root has no properties yet, so the project file of `lib` holds an empty block:
+The root has no properties yet, so the project file of `lib` contains an empty block:
 
 ``` { .xdl .xdl-project title="lib/build.gradle.xdl" }
 --8<-- "existing-build/variants/wrapped/lib/build.gradle.xdl"

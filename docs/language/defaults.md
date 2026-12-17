@@ -33,8 +33,8 @@ In this pair, the [root](basics.md#roots) `Workspace` declares both, and the con
 
 </div>
 
-- A `[default]` property holds *ambient* defaults rules, which the evaluator uses wherever their head matches.
-- A `[String: default]` property holds [presets](#presets), which are rules with a name that you invoke by name.
+- The value of a `[default]` property is a list of *ambient* defaults rules, which the evaluator uses wherever their head matches.
+- The value of a `[String: default]` property is a map of [presets](#presets), which are rules with a name that you invoke by name.
 - Only a root declares a `[default]` or a `[String: default]` property, directly or through a [trait](extensions.md#traits) that it carries.
   Such a property in a [record](types.md#records) or an [extension](extensions.md#extensions) is an error.
 - `[default]` and `[String: default]` are the only valid uses of `default`.
@@ -327,7 +327,7 @@ The Gradle plugin `com.acme.jvm` ships this rule in its descriptor:
 --8<-- "language/defaults/merge/com.acme.jvm.xdl"
 ```
 
-The settings file of the Gradle build holds this rule:
+The settings file of the Gradle build contains this rule:
 
 ``` { .xdl .xdl-settings title="settings.gradle.xdl (excerpt)" }
 --8<-- "language/defaults/merge/settings.gradle.xdl"
@@ -432,7 +432,7 @@ With `workspace.xdl` of [Presets](#presets), you invoke `java17Lib` at the top l
 --8<-- "language/defaults/workspace/invoke/app.xdl"
 ```
 
-This file holds a `library` definition, with the same schema and the same validation as a plain `library` definition.
+This file contains a `library` definition, with the same schema and the same validation as a plain `library` definition.
 The evaluator uses the preset for this definition only.
 This example requires a host program that puts `workspace.xdl` in a layer, named `settings` here:
 

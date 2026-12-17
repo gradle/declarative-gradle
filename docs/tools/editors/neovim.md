@@ -165,7 +165,7 @@ vim.lsp.buf_request(0, "workspace/executeCommand", {
   When `xdl-lsp` is not in the list, run `:messages` to read the reason, such as `No xdl-lsp language server found`.
 - **The server sends no diagnostics.**
   Run `:lua vim.print(vim.lsp.get_clients())`, and make sure that Neovim prints a client with `name = "xdl-lsp"`.
-  Then read the log at `:lua vim.print(vim.lsp.log.get_filename())`, which holds the standard error of the server.
+  Then read the log at `:lua vim.print(vim.lsp.log.get_filename())`, which contains the standard error of the server.
 - **A file has no colors.**
   Run `:checkhealth vim.treesitter`, and look for the parsers `xdls` and `xdl` in the list.
   When a parser is missing, make sure that you built the grammars.
