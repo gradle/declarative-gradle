@@ -21,6 +21,7 @@ theme:
     text: Lato
     code: JetBrains Mono
   features:
+    - announce.dismiss
     - navigation.tabs
     - navigation.expand
     - navigation.indexes

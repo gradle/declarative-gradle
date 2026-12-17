@@ -676,6 +676,20 @@ a.xdl-footer__community:hover .xdl-hero__arrow { transform: translateX(4px); }
 }
 .md-footer-meta .md-social { display: none; }
 
+/* ---------- Announcement banner (overrides/main.html), as gradle.org's ----------
+   The design system's gradient, centred white text, a bold white link whose arrow runs ahead
+   on hover, as on the home page, and the close button at the right. On a wide screen, the
+   right end stays free for the ribbon, as in the header. */
+.md-banner { background: var(--gradle-gradient); color: #fff; }
+.md-banner__inner, .md-typeset.md-banner__inner { margin: 0 auto; padding: 0.55rem 0.8rem; color: #fff; font-size: 0.8rem; line-height: 1.4; text-align: center; }
+.md-banner__inner a, .md-banner__inner a:is(:hover, :focus) { color: #fff; font-weight: 700; text-decoration: none; }
+.md-banner__inner a:hover .xdl-hero__arrow, .md-banner__inner a:focus-visible .xdl-hero__arrow { transform: translateX(4px); }
+.md-banner__button { color: #fff; }
+.md-banner__button:hover { color: rgba(255, 255, 255, 0.8); }
+@media screen and (min-width: 60em) {
+  .md-banner__inner { padding-left: var(--xdl-ribbon-clear); padding-right: var(--xdl-ribbon-clear); }
+}
+
 /* =====================================================================================
    Landing page (template: home.html). Its look follows the home page of gradle.org: a dark
    navy hero with a soft radial wash, centred section heads, white and surface-grey bands in

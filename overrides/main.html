@@ -8,6 +8,9 @@
     - the pill of the Gradle version, above the title of each page (partials/gradle-version.html).
       home.html and playground.html replace the container block, so this block does not reach
       them: playground.html includes the pill itself, and the home page has none;
+    - the announcement banner above the header, styled as the one of gradle.org. A reader can
+      close it (the feature announce.dismiss in mkdocs.yml), and Material then hides it until
+      its text changes;
     - the links of the head to the Markdown copy of the page and to /llms.txt, for coding
       agents (hooks/markdown_copies.py);
     - the Open Graph and Twitter tags of link previews, with the title and the description of
@@ -39,6 +42,10 @@
     <link rel="alternate" type="text/markdown" href="index.md">
   {% endif %}
   <link rel="describedby" href="{{ 'llms.txt' | url }}">
+{% endblock %}
+
+{% block announce %}
+  On the Gradle blog: <a href="https://blog.gradle.org/declarative-gradle-xdl">Introducing XDL&nbsp;<span class="xdl-hero__arrow">→</span></a>
 {% endblock %}
 
 {% block header %}
