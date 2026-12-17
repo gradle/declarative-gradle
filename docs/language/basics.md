@@ -22,7 +22,7 @@ The *schema language* is the language of `.xdls` files, which declare roots, [re
 The *configuration language* is the language of `.xdl` files, which contain values for the roots of these schemas.
 A configuration file contains only data, with no expressions and no functions.
 
-A configuration holds only what a schema declares, because the evaluator validates each of its values against the schemas.
+A configuration contains only what a schema declares, because the evaluator validates each of its values against the schemas.
 In a configuration file, you cannot add a property or [activate](extensions.md#activation) an extension that no schema declares.
 You cannot change the type of a property either.
 
@@ -148,7 +148,7 @@ The three states differ when you leave the property out of a definition.
 
 </div>
 
-The [effective definition](evaluation.md#effective-definition) of `server.xdl` holds the final value of each property, with its [provenance](evaluation.md#provenance), where the value comes from:
+The [effective definition](evaluation.md#effective-definition) of `server.xdl` contains the final value of each property, with its [provenance](evaluation.md#provenance), where the value comes from:
 
 ``` { .text .xdl-effective title="Effective definition of server.xdl" }
 --8<-- "language/basics/server/server.xdl.effective.txt"
@@ -158,17 +158,17 @@ The value of `host` is the one that you wrote.
 The value of `port` is its *schema default*, the value after `=` in its declaration.
 `banner` has no line, because it has no value.
 
-When you leave a property out, and no [defaults rule](defaults.md#rules) or [preset](defaults.md#presets) holds a value for it, the result depends on its state:
+When you leave a property out, and no [defaults rule](defaults.md#rules) or [preset](defaults.md#presets) contains a value for it, the result depends on its state:
 
 | Form | State | Result |
 | --- | --- | --- |
 | `name: Type` | Required. | The evaluator reports an error. |
-| `name: Type = value` | Defaulted. | The effective definition holds the schema default, with the provenance `default`. |
+| `name: Type = value` | Defaulted. | The value of the property is the schema default, with the provenance `default`. |
 | `name: Type?` | Optional. | The property has no value, and no provenance. |
 
-- **Required.** The effective definition must hold a value for each required property.
+- **Required.** The effective definition must contain a value for each required property.
   This value can come from the configuration, a defaults rule or a preset.
-  The evaluator reports an error only when none of them holds a value for the property.
+  The evaluator reports an error only when none of them contains a value for the property.
 - **Defaulted.** A value that you write wins over the schema default.
 - **Optional.** `?` does not mark a type as nullable, as it does in Kotlin.
   The configuration language has no `null` value.
@@ -188,7 +188,7 @@ With the schema `server.xdls`, `server {}` is an error, because it has no value 
 
     `port: Int? = 3` is a schema error, with the diagnostic `optional property 'port' cannot have a default value`.
     With a schema default, the value of the property is this default when you leave it out of a definition.
-    An optional property has no value when you leave it out of a definition, and no defaults rule or preset holds a value for it.
+    An optional property has no value when you leave it out of a definition, and no defaults rule or preset contains a value for it.
     Choose one.
 
 You cannot see in your configuration file whether a property is required, defaulted or optional, because its declaration is in the schema.
@@ -311,7 +311,7 @@ A doc comment, written in Markdown, is the documentation of the item that follow
 
 </div>
 
-- A line comment holds the rest of its line, and may stand wherever a newline may stand.
+- A line comment contains the rest of its line, and may stand wherever a newline may stand.
 - Neither language has a block comment.
 - Inside a string, `//` is text, not a comment.
 - A run of `///` lines is one doc comment, and belongs to the next item.

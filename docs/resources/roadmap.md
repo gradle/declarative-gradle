@@ -7,7 +7,7 @@ description: "The direction of XDL in Gradle, step by step, with what you can ex
 On this page, you find the direction of XDL in Gradle, and what you can expect and do at each step.
 It is not a promise.
 The content of each step, and its Gradle version, can change.
-For what holds today, see [Project status](status.md).
+For what works today, see [Project status](status.md).
 
 ## Today: experimental { #today }
 

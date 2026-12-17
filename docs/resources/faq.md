@@ -32,7 +32,7 @@ See [Talk with the Gradle team](feedback.md#slack).
 A build requires extension points between plugins, and [layers](../language/defaults.md#layers) of defaults with provenance.
 TOML and YAML, with JSON Schema, have neither.
 
-Like a TOML or YAML file, a [configuration file](../language/basics.md#two-languages) holds only data, with no expressions, no functions and no imports.
+Like a TOML or YAML file, a [configuration file](../language/basics.md#two-languages) contains only data, with no expressions, no functions and no imports.
 A TOML or YAML file can have a schema, written in JSON Schema.
 Editors use this schema to complete and validate the file.
 XDL differs in three ways:
@@ -180,7 +180,7 @@ See [Keep your build scripts](../get-started/existing-build.md#mixed).
 ### How do I model named elements, such as source sets? { #named-elements }
 
 With a [map](../language/types.md#maps) keyed by the name, and [records](../language/types.md#records) as values.
-Bind a reaction to the root or the record that holds the map.
+Bind a reaction to the root or the record that declares the map.
 The reaction reads each name with its value, and can register a task for each.
 See [Named elements](../gradle/patterns.md#named-elements).
 

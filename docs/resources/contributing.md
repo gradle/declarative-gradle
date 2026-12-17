@@ -13,7 +13,7 @@ Its code is in two repositories:
 | [gradle/gradle](https://github.com/gradle/gradle), under `platforms/dsl` | The Gradle integration: the evaluation of `.gradle.xdl` files, the Gradle API for declarative plugins, `org.gradle.api.xdl`, the code generator, `xdl-gradle-sync`, and the agent skills `xdl-gradle-authoring` and `xdl-gradle-plugin-authoring`. |
 
 There are two more repositories.
-[gradle/xdl-sample-build](https://github.com/gradle/xdl-sample-build) holds Acme Store, the sample build, and [gradle/declarative-gradle](https://github.com/gradle/declarative-gradle) holds this website.
+[gradle/xdl-sample-build](https://github.com/gradle/xdl-sample-build) contains Acme Store, the sample build, and [gradle/declarative-gradle](https://github.com/gradle/declarative-gradle) contains this website.
 
 Before you start a large change, talk about it with the Gradle team in an issue or on [Slack](feedback.md#slack).
 

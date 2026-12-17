@@ -81,7 +81,7 @@ For the file that contains the explanation, see [Commands](../xdl-lsp.md#command
 
 Run *Show Effective Definition* in a configuration, and the editor opens its effective view.
 The effective view is a `.xdl` file in the canonical format.
-It holds the [effective definition](../../language/evaluation.md#effective-definition) of the configuration, defaults included.
+It contains the [effective definition](../../language/evaluation.md#effective-definition) of the configuration, defaults included.
 For the files that contain the view, see [Commands](../xdl-lsp.md#commands).
 
 - **Chips:** next to each value, the editor shows a chip with the provenance of the value.

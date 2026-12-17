@@ -37,12 +37,12 @@ Build definition { #build-definition }
 
 Build logic { #build-logic }
 :   How to build: the tasks to register, the tools to run and the conventions to apply.
-    In a build with XDL, the plugins hold the build logic, such as in their [reactions](#reaction), and the build files contain none.
+    In a build with XDL, the plugins contain the build logic, such as in their [reactions](#reaction), and the build files contain none.
     See [Two roles](gradle/integration.md#roles).
 
 Carrier { #carrier }
 :   The plugin class that the code generator generates for a declarative plugin.
-    It holds the reaction bindings, and the defaults and presets of the plugin descriptor.
+    It contains the reaction bindings, and the defaults and presets of the plugin descriptor.
     See [Plugin descriptor](gradle/plugins.md#the-descriptor).
 
 Closed body { #closed-body }
@@ -57,7 +57,7 @@ Configuration language { #configuration-language }
 Convention plugin { #convention-plugin }
 :   A plugin of a build with Kotlin or Groovy scripts, often in `buildSrc` or `build-logic`, that applies plugins and sets values that several projects share.
     Convention plugins are a pattern of Gradle builds, not a concept of XDL.
-    In a build with XDL, the defaults rules and presets of the settings file hold these values.
+    In a build with XDL, the defaults rules and presets of the settings file contain these values.
     The reactions of a declarative plugin apply the plugins.
     See [When projects use convention plugins](get-started/existing-build.md#convention-plugins), and the pattern in the [Gradle user manual](https://docs.gradle.org/current/userguide/sharing_build_logic_between_subprojects.html#sec:sharing_logic_via_convention_plugins).
 
@@ -68,12 +68,12 @@ Declarative plugin { #declarative-plugin }
 Defaults rule { #defaults-rule }
 :   An element of a `[default]` list, such as the `defaults [ … ]` list of a settings file.
     Its head names a root, a trait, a record, an extension, or an intersection of traits.
-    Its body holds default values for everything that matches the head.
+    Its body contains default values for everything that matches the head.
     See [Defaults rules](language/defaults.md#rules).
 
 Definition { #definition }
 :   The values that you set in a configuration for one root.
-    It is the top-level body of a configuration file, and all that it holds.
+    It is the top-level body of a configuration file, and all that it contains.
     See [Roots and block names](language/basics.md#roots).
 
 Edit planner { #edit-planner }
@@ -135,13 +135,13 @@ Plugin author { #plugin-author }
 Plugin descriptor { #plugin-descriptor }
 :   The configuration file `<plugin-id>.xdl` of a declarative plugin.
     The code generator reads it to register the plugin.
-    It can hold defaults and presets.
+    It can contain defaults and presets.
     See [Plugin descriptor](gradle/plugins.md#the-descriptor).
 
 Preset { #preset }
 :   A rule with a name, which you invoke in a configuration when you write its name before a block.
     It has a head and a body, as a defaults rule has.
-    A root holds presets in a property of type `[String: default]`, such as the `presets [ … ]` map of a settings file.
+    Presets are the value of a property of type `[String: default]` of a root, such as the `presets [ … ]` map of a settings file.
     See [Presets](language/defaults.md#presets).
 
 Provenance { #provenance }
@@ -149,7 +149,7 @@ Provenance { #provenance }
     See [Provenance](language/evaluation.md#provenance).
 
 Reaction { #reaction }
-:   The JVM code of a declarative plugin, which holds its [build logic](#build-logic).
+:   The JVM code of a declarative plugin, which contains its [build logic](#build-logic).
     It reads the effective definition through facades, and configures the Gradle settings or project.
     A reaction is [stateless](gradle/plugins.md#stateless).
     See [Reactions](gradle/plugins.md#reactions).
@@ -196,7 +196,7 @@ Schema universe { #schema-universe }
 
 Self-describing build { #self-describing-build }
 :   A Gradle build whose build files are in XDL, and whose [declarative plugins](#declarative-plugin) declare in their schemas what these files can contain.
-    The schemas define the structure of the build files and the type of each property, and their [doc comments](language/basics.md#comments) hold its meaning.
+    The schemas define the structure of the build files and the type of each property, and their [doc comments](language/basics.md#comments) contain its meaning.
     Editors and coding agents both use the [tools](tools/distribution.md) of the Gradle distribution.
 
     Editors use the [language server](#language-server) to get the schemas of the build, and complete and validate the build files with them.
@@ -208,7 +208,7 @@ Self-describing build { #self-describing-build }
     See [Start with a coding agent](get-started/coding-agent.md).
 
 Structural inference { #structural-inference }
-:   How the type of a record value with no type name follows from the properties that it holds.
+:   How the type of a record value with no type name follows from the properties that it contains.
     With it, the evaluator selects the branch of a union, for example.
     See [Structural inference](language/types.md#structural-inference).
 

@@ -9,7 +9,7 @@ Your agent still works on it, because the build is [self-describing](../../gloss
 The skills describe XDL, its Gradle integration and its tools.
 With the [tools](../distribution.md), your agent reads the schemas of the plugins of the build, and where each value comes from.
 
-A Gradle distribution that includes XDL holds skills for coding agents, in the `skills/` folder of its [tools](../distribution.md).
+A Gradle distribution that includes XDL contains skills for coding agents, in the `skills/` folder of its [tools](../distribution.md).
 With the skills, an agent can read and write XDL files, and use the XDL tools.
 
 To set up a build with your agent, see [Start with a coding agent](../../get-started/coding-agent.md).
@@ -25,7 +25,7 @@ When they differ, the agent offers to install the skills again.
 
 ## What the skills are for { #skills }
 
-The distribution holds three skills, each a folder with a `SKILL.md` file:
+The distribution contains three skills, each a folder with a `SKILL.md` file:
 
 | Skill | What an agent does with it |
 | --- | --- |

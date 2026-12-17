@@ -104,7 +104,7 @@ A `settings.gradle.xdl` file contains:
 - the repositories;
 - defaults and [presets](../glossary.md#preset).
 
-It holds no code.
+It contains no code.
 When your settings script contains other code, such as the configuration of the build cache, move this code to a settings plugin of your build.
 It is a regular `Plugin<Settings>`, in an included build:
 
@@ -170,7 +170,7 @@ For each kind of code of a Kotlin or Groovy script, here is its place in a build
 [Download the result](../samples/existing-build-app.zip){ .md-button .md-button--primary .xdl-download .xdl-sample download="existing-build-app.zip" }
 
 A build script often contains both the [build definition](../glossary.md#build-definition) of the project and [build logic](../glossary.md#build-logic).
-In XDL, the project file contains the build definition, and the [reactions](../glossary.md#reaction) of a declarative plugin hold the build logic.
+In XDL, the project file contains the build definition, and the [reactions](../glossary.md#reaction) of a declarative plugin contain the build logic.
 
 A project file contains one [top-level body](../language/basics.md#one-body), the block of a [root](../glossary.md#root) that a [declarative plugin](../glossary.md#declarative-plugin) declares.
 There are no published declarative plugins for Java, Kotlin or Android projects.
@@ -244,7 +244,7 @@ The greeting plugin configures `app`, and the output stays the same:
 
 ### When projects use convention plugins { #convention-plugins }
 
-A convention plugin applies plugins, sets values that several projects share, and can hold [build logic](../glossary.md#build-logic).
+A convention plugin applies plugins, sets values that several projects share, and can contain [build logic](../glossary.md#build-logic).
 In the sample, `java-conventions` applies `java-library`, sets the group and the Java release, and writes the name of the project in the jar manifest.
 `strict-java-conventions` applies it, and adds options of the Java compiler:
 
@@ -265,7 +265,7 @@ In the sample, `java-conventions` applies `java-library`, sets the group and the
 </div>
 
 In a build with XDL, you write the values that projects share in the [defaults rules](../glossary.md#defaults-rule) and presets of `settings.gradle.xdl`.
-The reactions of a declarative plugin apply the plugins, and hold the build logic.
+The reactions of a declarative plugin apply the plugins, and contain the build logic.
 Migrate in two steps:
 
 1. While you migrate the projects of a convention plugin, wrap it.
@@ -323,7 +323,7 @@ When all the projects of the convention plugin are in XDL, replace it:
 5. Delete the convention plugin.
 
 In the sample, `library.xdls` declares a property of the root `Library` for each of these values.
-In the settings file, the defaults rule holds the group and the Java release of every `library`, and the preset `strict` holds the compiler options:
+In the settings file, the defaults rule contains the group and the Java release of every `library`, and the preset `strict` contains the compiler options:
 
 <div class="grid pair" markdown>
 
@@ -341,7 +341,7 @@ In the settings file, the defaults rule holds the group and the Java release of 
 
 </div>
 
-The reaction applies `java-library`, configures the project and its tasks with these values, and holds the build logic of the convention plugins:
+The reaction applies `java-library`, configures the project and its tasks with these values, and contains the build logic of the convention plugins:
 
 ``` { .java title="build-logic/src/main/java/com/example/library/LibraryReaction.java" }
 --8<-- "existing-build/variants/replaced/build-logic/src/main/java/com/example/library/LibraryReaction.java"
@@ -353,7 +353,7 @@ In the project file of `lib`, you invoke the preset in place of the block of the
 --8<-- "existing-build/variants/replaced/lib/build.gradle.xdl"
 ```
 
-`build-logic` then holds only declarative plugins, so you write its build files in XDL, with the `declarativePlugins` root of a [plugin project](../gradle/plugins.md#build-setup).
+`build-logic` then contains only declarative plugins, so you write its build files in XDL, with the `declarativePlugins` root of a [plugin project](../gradle/plugins.md#build-setup).
 Run the application again:
 
 ```bash title="Terminal"

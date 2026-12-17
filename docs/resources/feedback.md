@@ -37,7 +37,7 @@ Open an issue in the repository of the part that has the problem:
 - The smallest XDL files with the problem.
   For a problem in the languages, a playground link is the easiest.
   Enter the schema and the configuration in the [playground](../playground.md), click *Share*, and paste the link in the issue.
-  The link holds the two texts.
+  The link contains the two texts.
 - For a problem in an editor: the editor, the version of the editor package, and the [log file of the language server](../tools/xdl-lsp.md#language-server-log).
 - What you expected, and what happened.
 

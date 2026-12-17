@@ -1,5 +1,5 @@
 ---
-description: "How a schema declares a package and imports packages, how names resolve, where a configuration holds a qualified name, and how doc comments reference declarations."
+description: "How a schema declares a package and imports packages, how names resolve, where a configuration contains a qualified name, and how doc comments reference declarations."
 ---
 
 # Packages and doc references
@@ -13,12 +13,12 @@ A configuration has no import.
 In a configuration, you write a qualified name or a qualified block name only in the places of [Qualified names in a configuration](#qualified-names).
 You write one when the bare name matches several roots or declarations.
 
-The [playground](../playground.md) holds one schema, so it holds at most one package.
+The [playground](../playground.md) contains one schema, so it contains at most one package.
 The examples of this page with two packages require a [host program](basics.md#two-languages), such as Gradle, that gives the evaluator both schemas.
 
 ## Packages and imports { #packages }
 
-A schema file can declare a *package*, such as `org.gradle.jvm.dsl`, which holds its declarations.
+A schema file can declare a *package*, such as `org.gradle.jvm.dsl`, which contains its declarations.
 With an *import*, you use the declarations of another package in the file by their simple names.
 
 In this pair, a root and an extension are in two packages, as when they come from two modules:
@@ -70,7 +70,7 @@ Each declaration of a schema has a *simple name*, such as `JavaComponent`.
 Its *qualified name* is its package and its simple name, joined by a dot.
 For example, the qualified name of the [trait](extensions.md#traits) `JavaComponent` of `jvm.xdls` is `org.gradle.jvm.dsl.JavaComponent`.
 
-These rules hold for each name in a schema that names a declaration.
+These rules apply to each name in a schema that names a declaration.
 Examples are the type of a property, and a name in a `with` or `for` clause.
 
 - A qualified name names the declaration with that qualified name, with or without an import of its package.
@@ -122,11 +122,11 @@ The qualified block name of the configuration names the root of `jvm.xdls`:
 </div>
 
 - The *qualified block name* of a root is its package and its block name, joined by a dot.
-  It holds the whole package, as in `org.gradle.jvm.dsl.javaLib`, and never a part of it, such as `dsl.javaLib`.
+  It contains the whole package, as in `org.gradle.jvm.dsl.javaLib`, and never a part of it, such as `dsl.javaLib`.
 - When roots of two packages declare one block name, each of these roots has a schema warning.
   Both roots stay valid.
 - At the top level, a bare block name that several roots declare, such as `javaLib { … }`, is an error.
-  Its message holds the qualified block name of each root.
+  Its message contains the qualified block name of each root.
 - A qualified block name is valid also when no other root declares the block name.
 - At the top level, you name a root by its block name, and never by its [declared name](basics.md#roots).
   The evaluator rejects `org.gradle.jvm.dsl.JavaLibrary { … }`, and suggests `org.gradle.jvm.dsl.javaLib`.

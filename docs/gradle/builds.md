@@ -20,7 +20,7 @@ The settings file is `settings.gradle.xdl`, at the root of the build.
 Each project has a project file, `build.gradle.xdl`.
 
 Both are XDL configuration files: one top-level block, properties written `name value`, and no imperative code.
-The rules of the [configuration language](../language/basics.md#two-languages) hold for them, with no change.
+The rules of the [configuration language](../language/basics.md#two-languages) apply to them, with no change.
 
 Unless the text names another source, the examples on this page are files of the greeting sample.
 In its root build, `greeting-demo`, Gradle applies the `com.example.greeting` plugin from an included build, `build-logic`.
@@ -53,7 +53,7 @@ Gradle validates it against the built-in bootstrap schema, in the package `xdl.g
 All the nested blocks are optional:
 
 - `pluginManagement`, `plugins`, `dependencyResolutionManagement`, `rootProject` and `include`;
-- `defaults` and `presets`, which hold the defaults and the presets of the [schema types](../glossary.md#schema-type) and the traits of the plugins.
+- `defaults` and `presets`, which contain the defaults and the presets of the [schema types](../glossary.md#schema-type) and the traits of the plugins.
 
 An empty `settings { }` block is valid.
 
@@ -78,7 +78,7 @@ These are the schema types of the entries of `plugins`, of `pluginManagement` an
 A value of `BuiltinRepository` is one of two symbols, `:gradlePluginPortal` and `:mavenCentral`.
 
 This is the full settings file of the sample.
-It also holds defaults for the build.
+It also contains defaults for the build.
 See [Defaults and their layers](#defaults-and-their-layers).
 It is a file of the greeting sample, which is a complete build.
 
@@ -93,8 +93,8 @@ It is a file of the greeting sample, which is a complete build.
 In `pluginManagement`, you declare where the plugins of the settings come from.
 
 - Each entry of `repositories` is a built-in symbol, `:gradlePluginPortal` or `:mavenCentral`, or a Maven URL as a string.
-  A list can hold both kinds.
-- `includedBuilds` holds the directories of the included builds that contain plugins, as `includeBuild(path)` of Gradle accepts them.
+  A list can contain both kinds.
+- The value of `includedBuilds` is a list of the directories of the included builds that contain plugins, as `includeBuild(path)` of Gradle accepts them.
   In the sample, `build-logic` is in this list, as in a Gradle build with [convention plugins](../glossary.md#convention-plugin).
 
 ### `plugins`
@@ -376,7 +376,7 @@ See the [order of presets](../language/defaults.md#preset-priority).
 A preset whose head is a record goes where a value goes.
 A preset whose head is an extension goes where you activate the extension.
 To use both kinds, make three changes in the greeting sample.
-The zip of this section holds the sample with these changes.
+The zip of this section contains the sample with these changes.
 
 First, add two presets to the descriptor, beside `friendlyGreeting`.
 The head of `shouting` is the record `case`, and the head of `strictLinting` is `linting`, the block name of the extension `Linting`:

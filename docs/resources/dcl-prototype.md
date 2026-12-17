@@ -14,7 +14,7 @@ There is no converter from DCL to XDL.
 
 !!! tip "Archive"
 
-    The [`dcl-archive` tag](https://github.com/gradle/declarative-gradle/tree/dcl-archive) of gradle/declarative-gradle holds the documentation of DCL and its prototype plugins.
+    The [`dcl-archive` tag](https://github.com/gradle/declarative-gradle/tree/dcl-archive) of gradle/declarative-gradle contains the documentation of DCL and its prototype plugins.
     For reference, the source of DCL is in the `declarative-dsl-*` and `project-features*` modules of Gradle 9.9, under [`platforms/core-configuration/`](https://github.com/gradle/gradle/tree/v9.9.3/platforms/core-configuration) of gradle/gradle.
 
 ## What DCL was { #what-dcl-was }

@@ -8,7 +8,7 @@ As a [plugin author](../glossary.md#plugin-author), you write the [build logic](
 A declarative Gradle plugin ships a schema, a descriptor and stateless reactions.
 [Build authors](../glossary.md#build-author) configure its [roots](../glossary.md#root) in XDL.
 The plugin reads the [effective definition](../glossary.md#effective-definition) through generated, typed facades.
-Its reactions hold the build logic, as ordinary JVM code that uses the ordinary Gradle API.
+Its reactions contain the build logic, as ordinary JVM code that uses the ordinary Gradle API.
 For patterns of schemas and reactions, such as named elements, see [Patterns for declarative plugins](patterns.md).
 
 ## What a declarative plugin is { #what-a-plugin-is }
@@ -30,7 +30,7 @@ Each part has its role:
 
 <div class="xdl-parts" markdown>
 
-| Part | In the sample | What it holds |
+| Part | In the sample | What it contains |
 | --- | --- | --- |
 | [Schema](#the-schema) | `demo-plugin.xdls`, with the root `GreetingApp`, in the [schema language](../language/basics.md#two-languages) | What build authors can configure: the root for project files, and [traits](../glossary.md#trait), [extensions](../glossary.md#extension) and [records](../glossary.md#record) |
 | [Plugin descriptor](#the-descriptor) | `com.example.greeting.xdl`, named after the plugin id, in the [configuration language](../language/basics.md#two-languages) | The name and the description of the plugin, its reactions, its defaults and presets, and the plugins that it depends on |
@@ -53,7 +53,7 @@ Then the schemas of the plugin are available to the files of that build.
 
 ## Schema: `demo-plugin.xdls` { #the-schema }
 
-The schema of the sample plugin holds five declarations:
+The schema of the sample plugin contains five declarations:
 
 - a trait, `Documented`;
 - an extension for this trait, `Linting`;
@@ -95,7 +95,7 @@ Some points to note:
 - **Lists compose.**
   `tags: [String]?` is a list property.
   A list cannot have a default in the schema, because the literals of the schema language are scalars only.
-  Instead, a `defaults` rule of the settings file holds the value of the list for each project whose root matches its head.
+  Instead, a `defaults` rule of the settings file contains the value of the list for each project whose root matches its head.
   In the sample, you seed `tags ["demo"]` in the settings file, and append to it in `app/build.gradle.xdl`.
   The reaction reads the composed list.
   See [Lists and maps compose](builds.md#lists-maps-compose).
@@ -134,10 +134,10 @@ The descriptor has four roles:
     Each entry is the fully qualified name of a Java class, after a colon, such as `:a.b.C`.
     A nested class is `:a.b.Outer.Inner`, not its binary name with `$`.
 3. **Defaults and presets of the plugin layer.**
-    The `defaults [ … ]` list and the `presets [ … ]` map hold conventions for every build where Gradle applies the plugin.
+    The `defaults [ … ]` list and the `presets [ … ]` map contain conventions for every build where Gradle applies the plugin.
     See [Shipping defaults and presets](#defaults-and-presets).
 4. **Plugin dependencies.**
-    An optional `plugins [ "com.example.base", … ]` list holds the ids of the plugins that this plugin depends on.
+    An optional `plugins [ "com.example.base", … ]` list contains the ids of the plugins that this plugin depends on.
     The sample plugin depends on no other plugin, so its descriptor has no such list.
     For each plugin of the list:
 
@@ -146,7 +146,7 @@ The descriptor has four roles:
       This is the authority of your plugin.
       Your defaults also win over the defaults of the plugins of their lists.
     - Your presets can reference or refine its presets.
-      This holds only for the plugins of your own list, not for the plugins of their lists.
+      This applies only to the plugins of your own list, not to the plugins of their lists.
     - Its reactions run before yours.
 
     Between two plugins in a cycle of dependencies, there is no order of authority and no order of reactions.
@@ -330,7 +330,7 @@ These are the conventions:
 Through the `defaults [ … ]` list of the descriptor, the plugin contributes conventions in the plugin layer of the [layers of defaults](builds.md#defaults-and-their-layers).
 Gradle uses these defaults only in the builds where it applies the plugin.
 For a property with one value, the value that a build author writes always wins over them.
-In the plugin layer, the defaults of a plugin win over the defaults of the plugins that its `plugins [ … ]` list holds.
+In the plugin layer, the defaults of a plugin win over the defaults of the plugins that its `plugins [ … ]` list contains.
 
 Through the `presets [ … ]` map, the plugin ships presets, which are rules with a name that build authors invoke.
 

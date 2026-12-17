@@ -107,7 +107,7 @@ This is the project file of the `:shared:util` library:
 
 - `javaLibrary` is the [block name](../glossary.md#block-name) of the [project root](../glossary.md#root) `JavaLibrary`.
   The root comes from the `local.jvm-ecosystem` plugin, whose reaction `JavaLibraryReaction` applies Gradle's `java-library` plugin.
-- `dependencies` holds the dependencies in `api` and `implementation`, as in other Gradle builds.
+- `dependencies` contains the dependencies in `api` and `implementation`, as in other Gradle builds.
 - With `checkstyle {}`, you activate the Checkstyle [extension](../glossary.md#extension).
   With an empty block, Gradle uses `config/checkstyle.xml` and the Checkstyle version from the settings defaults.
 
@@ -246,7 +246,7 @@ A [preset](../glossary.md#preset) is a defaults rule with a name, which you writ
 To use a preset in a project, you write its name in place of a block name.
 The build has two presets, `composeFeature` and `jupiterSuite`.
 
-`composeFeature` has the root `AndroidLibrary` as its head, and its [body](../language/defaults.md#rule-bodies) holds the `compose` extension and two Compose dependencies.
+`composeFeature` has the root `AndroidLibrary` as its head, and its [body](../language/defaults.md#rule-bodies) contains the `compose` extension and two Compose dependencies.
 The project files of the feature projects in `mobile/feature/` start with `composeFeature` in place of `androidLibrary`.
 These are the `composeFeature` preset in the settings file, and the project file of `:mobile:feature:catalog`:
 

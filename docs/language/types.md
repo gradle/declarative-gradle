@@ -4,7 +4,7 @@ description: "The types of the schema language, with the literal forms of their 
 
 # Types and values
 
-This page holds the types of the [schema language](basics.md#two-languages), each with the literal form of its values in the [configuration language](basics.md#two-languages).
+This page contains the types of the [schema language](basics.md#two-languages), each with the literal form of its values in the [configuration language](basics.md#two-languages).
 In a schema, each [property](basics.md#properties) has a type.
 In a configuration, you write the value of a property in the literal form of its type.
 A configuration has no type expression, such as `[Int]`, `?` or `|`.
@@ -56,7 +56,7 @@ A `Float` literal has digits on both sides of a decimal point, such as `1.0` or 
 - A number has no exponent, no hexadecimal form and no digit separator.
 - The evaluator does not widen an `Int` to a `Float`.
   For example, it rejects `float 42` with `type mismatch: expected Float, got Int`.
-- The same rule holds for a schema default.
+- The same rule applies to a schema default.
   For example, `ratio: Float = 1` is a schema error: `default value of type Int does not match declared type Float`.
   Write the default as `1.0`.
 - An `Int` literal fits in 64 bits.
@@ -85,8 +85,8 @@ For a value with many backslashes, such as a regular expression or a Windows pat
   With a newline in it, the parser reports the literal as unterminated.
 - In a raw string, no space stands between the `r` and the opening `"`.
 - A raw string has no escapes, so its backslashes stay as you write them.
-- A raw string can hold newlines.
-- The first `"` after the opening `"` ends a raw string, so a raw string cannot hold a `"`.
+- A raw string can contain newlines.
+- The first `"` after the opening `"` ends a raw string, so a raw string cannot contain a `"`.
 - The raw form belongs to the literal, not to the type.
   In the schema, `semver` and `windowsPath` are ordinary `String` properties.
 - Both languages have raw strings.
@@ -104,7 +104,7 @@ A *symbol* is a name that stands for itself, such as `:info`, with no quotes.
 You write a symbol in this form:
 
 - A symbol starts with a colon, then a letter or an underscore.
-- Then it holds letters, digits, underscores, dots and hyphens, as in `:libs.groovy.api`, `:a-very-long-symbol` or `:meat_lover`.
+- Then it contains letters, digits, underscores, dots and hyphens, as in `:libs.groovy.api`, `:a-very-long-symbol` or `:meat_lover`.
 - No space stands after the colon.
 - A symbol has no quotes and no escapes, and the text after the colon is its value.
 - A bare [identifier](basics.md#names-keywords), with no colon and no quotes, is not a value, except as a [map key](#maps).
@@ -135,7 +135,7 @@ A list value is `[a, b, …]`, with a comma or a newline between two elements:
 - `ints` is not in the configuration, because the schema declares it [optional](basics.md#required-defaulted-optional), with `[Int]?`.
 - The `?` of an optional list follows the list type.
   An element type has no `?`, so `[Int?]` is not a type.
-- When a [defaults rule](defaults.md#rules) or a [preset](defaults.md#presets) also holds a value for a list, the list that you write composes with it as a `seed`.
+- When a [defaults rule](defaults.md#rules) or a [preset](defaults.md#presets) also contains a value for a list, the list that you write composes with it as a `seed`.
   An empty `[]` is then an empty seed, and the elements of a `prepend` or an `append` of the rule or the preset stay.
   See [Composing lists and maps](defaults.md#lists-maps).
 
@@ -159,7 +159,7 @@ A map value is `[k: v, …]`, and you write each key in the literal form of the 
 </div>
 
 - A bare identifier key is short for the string of the same spelling, so `baz: "gazonk"` means `"baz": "gazonk"`.
-- An [identifier](basics.md#names-keywords) of the configuration language can hold hyphens, so a key such as `groovy-core` requires no quotes.
+- An [identifier](basics.md#names-keywords) of the configuration language can contain hyphens, so a key such as `groovy-core` requires no quotes.
   A string key that is not an identifier requires quotes.
 - A key can be a literal of any primitive type, such as `[true: "on", false: "off"]`, `[0.5: :half, 1.0: :whole]` or `[:cold: 1]`.
   A map accepts only the keys of its key type.
@@ -177,7 +177,7 @@ A map value is `[k: v, …]`, and you write each key in the literal form of the 
   For `[a: 1, b 2]`, the parser reports `expected ':' after map key 'b'`.
 - The entries of a map that you write keep the order in which you write them.
 - The value of a map entry can be a record, as in the [version catalog](#version-catalog).
-- When a defaults rule or a preset also holds a value for a map, your map composes with it, as a list does.
+- When a defaults rule or a preset also contains a value for a map, your map composes with it, as a list does.
 
 ## Records { #records }
 
@@ -316,12 +316,12 @@ It selects the only record branch that accepts all these names:
 
 </div>
 
-- The first element of `what` holds `this`, which only `This` declares, so the element is a `This`.
-  The second element holds `that`, so it is a `That`.
+- The first element of `what` contains `this`, which only `This` declares, so the element is a `This`.
+  The second element contains `that`, so it is a `That`.
 - A record branch accepts the names of its properties, and the block names of the [extensions](extensions.md#block-names) that the record accepts.
-  A block that holds the block of such an extension matches the record.
+  A block that contains the block of such an extension matches the record.
 - When several record branches accept all the names of a block, you name its branch with a [typed record definition](#typed-record-definitions).
-- An empty block, `{}`, holds no name.
+- An empty block, `{}`, contains no name.
   At a union with one record branch, the evaluator selects that branch.
   At a union with two or more record branches, `{}` is an error.
 
@@ -369,7 +369,7 @@ You write a typed record definition where several record branches accept the nam
   See [Qualified names in a configuration](packages.md#qualified-names).
 - The type name names the record, and not a transparent [alias](#type-aliases) of it.
 - At a value position, no newline stands between the type name and its `{`.
-- A union with ambiguous record branches is legal, but the [definitions](basics.md#roots) that hold its values are longer.
+- A union with ambiguous record branches is legal, but the [definitions](basics.md#roots) that contain its values are longer.
   When you write a schema, give the record branches of a union different structures.
 
 When an element matches several branches and has no type name, or when its type name names no branch, the evaluator rejects it:
@@ -447,7 +447,7 @@ It has maps, lists, records and unions:
 - Each union has one record branch, or record branches of different structures.
   The evaluator selects each record branch by [structural inference](#structural-inference), and the configuration has no typed record definition.
 - Several branches of the unions have a doc comment.
-- Keys such as `groovy-core` hold hyphens, with no quotes.
+- Keys such as `groovy-core` contain hyphens, with no quotes.
 - `VersionRef` is an ordinary record.
   The evaluator does not resolve `ref "groovy"` to the `groovy` entry of `versions`.
 

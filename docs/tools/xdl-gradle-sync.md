@@ -54,7 +54,7 @@ From the root of the build, add the tools of its Gradle installation to your `PA
 xdl-gradle-sync sync .
 ```
 
-By default, the sync configures the build with the Gradle installation that holds `xdl-gradle-sync`, so the sync and the build use the same Gradle.
+By default, the sync configures the build with the Gradle installation that contains `xdl-gradle-sync`, so the sync and the build use the same Gradle.
 In the examples below, `xdl-gradle-sync` has no path.
 
 ### Commands
@@ -69,8 +69,8 @@ xdl-gradle-sync help
 
 | Command | Options | What it does |
 | --- | --- | --- |
-| `sync <build-dir>` | `--gradle-installation <dir>` | Configures the build through the Tooling API, and writes the universes and a new generation of the manifest. With its only option, `--gradle-installation`, the sync configures the build with another Gradle installation. By default, the sync uses the Gradle installation that holds it. |
-| `skills <project-dir>` | `--gradle-installation <dir>` | Installs the agent skills of the distribution into the build. It copies them into `<project-dir>/.agents/skills`, and links each from `<project-dir>/.claude/skills` with a relative symbolic link. It runs no Gradle. With `--gradle-installation`, it takes the skills from another Gradle installation. By default, it takes them from the installation that holds it, so they match the wrapper of the build. See [Install the agent skills](#install-skills). |
+| `sync <build-dir>` | `--gradle-installation <dir>` | Configures the build through the Tooling API, and writes the universes and a new generation of the manifest. With its only option, `--gradle-installation`, the sync configures the build with another Gradle installation. By default, the sync uses the Gradle installation that contains it. |
+| `skills <project-dir>` | `--gradle-installation <dir>` | Installs the agent skills of the distribution into the build. It copies them into `<project-dir>/.agents/skills`, and links each from `<project-dir>/.claude/skills` with a relative symbolic link. It runs no Gradle. With `--gradle-installation`, it takes the skills from another Gradle installation. By default, it takes them from the installation that contains it, so they match the wrapper of the build. See [Install the agent skills](#install-skills). |
 | `show <build-dir>` | `--format tree` or `--format html`, and `-o` or `--output <file>` for the HTML page | Shows what the last sync found. By default, it prints a text tree on standard output. It only reads files, and runs no Gradle. |
 | `gc <build-dir>` | `--keep <N>`, 1 by default and at least 1, and `-n` or `--dry-run` | Deletes the generations of older syncs. It only works on files, and runs no Gradle. |
 | `help`, also `-h` or `--help` | None. | Prints the usage. |
@@ -184,7 +184,7 @@ How to read it:
 - Each `●` block is one universe.
     - The language server resolves the `*.gradle.xdl` files of a build against its `build-scripts` universe.
       The included build `build-logic` has a separate `build-scripts` universe, for its `.gradle.xdl` files.
-    - A `plugin-sources` universe holds the schema and descriptor sources of a plugin project.
+    - A `plugin-sources` universe contains the schema and descriptor sources of a plugin project.
 - `selector` lines are the selectors of the note above, the rules on folders.
 - `member` lines are documents that Gradle resolved for the build, such as the bootstrap schema of Gradle, or the schemas of the plugins of `build-logic`.
   They are read-only.
@@ -227,7 +227,7 @@ xdl-gradle-sync gc . --keep 2 --dry-run
 ```
 
 It reports on one line.
-After three syncs, the line holds the number of files that `gc` would delete, by kind:
+After three syncs, the line contains the number of files that `gc` would delete, by kind:
 
 ``` { .text .xdl-output title="Output" }
 --8<-- "greeting/output/sync-gc.txt"
@@ -248,7 +248,7 @@ xdl-gradle-sync skills .
 ```
 
 It installs every skill of the distribution: `xdl-authoring`, `xdl-gradle-authoring` and `xdl-gradle-plugin-authoring`.
-It takes them from the `skills/` folder of the tools of the installation that holds it.
+It takes them from the `skills/` folder of the tools of the installation that contains it.
 With the program of the wrapper's installation, the skills match the wrapper of the build.
 With `--gradle-installation <dir>`, it takes them from another installation instead.
 
