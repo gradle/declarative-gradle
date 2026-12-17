@@ -127,7 +127,7 @@ With a refactor, the editor changes code that has no diagnostic.
 
 ### Write a schema and a plugin { #plugin-actions }
 
-- **Add import &lt;package&gt;:** for the name of a type of another package, the editor adds the `import` of that package.
+- **Add import &lt;package&gt;:** for a name that another package declares, the editor adds the `import` of that package.
 - **Remove duplicate import:** when the schema has the same `import` twice, the editor deletes the second `import`.
 - **Add Reaction** <span class="xdl-tag xdl-tag--ok">IntelliJ IDEA</span> <span class="xdl-tag xdl-tag--ok">VS Code</span> <span class="xdl-tag xdl-tag--ok">Emacs</span>: on a declaration of a plugin schema, the editor writes a [reaction](../../gradle/plugins.md#reactions) class.
   The editor offers it on a root, an extension, a trait or a record.

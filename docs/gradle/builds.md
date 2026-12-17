@@ -53,7 +53,7 @@ Gradle validates it against the built-in bootstrap schema, in the package `xdl.g
 All the nested blocks are optional:
 
 - `pluginManagement`, `plugins`, `dependencyResolutionManagement`, `rootProject` and `include`;
-- `defaults` and `presets`, which hold the defaults and the presets of the types from the schemas of the plugins.
+- `defaults` and `presets`, which hold the defaults and the presets of the [schema types](../glossary.md#schema-type) and the traits of the plugins.
 
 An empty `settings { }` block is valid.
 
@@ -67,7 +67,7 @@ The root `Settings` carries the traits `Defaults` and `Presets`, so `settings` a
 
 ```
 
-These are the types of the entries of `plugins`, of `pluginManagement` and of `rootProject`:
+These are the schema types of the entries of `plugins`, of `pluginManagement` and of `rootProject`:
 
 ```xdls title="settings-bootstrap.xdls (excerpt)"
 

@@ -18,7 +18,7 @@ The definitions of the terms of XDL are in one place, in the [glossary](../gloss
 ## Two languages { #two-languages }
 
 XDL, the eXtensible Data Language, has two languages.
-The *schema language* is the language of `.xdls` files, which declare roots, [records](types.md#records), [traits](extensions.md#traits), [extensions](extensions.md#extensions) and [types](types.md).
+The *schema language* is the language of `.xdls` files, which declare roots, [records](types.md#records), [traits](extensions.md#traits), [extensions](extensions.md#extensions) and [type aliases](types.md#type-aliases).
 The *configuration language* is the language of `.xdl` files, which hold values for the roots of these schemas.
 A configuration file holds only data, with no expressions and no functions.
 

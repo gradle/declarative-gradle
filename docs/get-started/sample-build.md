@@ -216,7 +216,7 @@ The reactions of each plugin then configure the projects from what their project
 ### Defaults
 
 With `defaults`, you set values for all projects that match a rule.
-The [head](../language/defaults.md#heads) of each rule names a type of the plugin schemas:
+The [head](../language/defaults.md#heads) of each rule names a trait or an extension of the plugin schemas:
 
 | Rule | Matches | Values |
 | --- | --- | --- |

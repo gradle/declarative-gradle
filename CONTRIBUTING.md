@@ -54,7 +54,7 @@ The facts of these pages, and the documented Gradle version, come from these sou
 | The sample of "Work with other plugins", except in "Wrap existing plugins" | `samples/other-plugins/`, a complete build, and its variants in `samples/other-plugins-variants/`. `./gradlew updateSnippets` writes the files and the outputs for the page into `snippets/other-plugins/`. |
 | "Wrap existing plugins" on "Work with other plugins" | `samples/wrap-plugins/`, a complete build. `./gradlew updateSnippets` writes the files and the output for the section into `snippets/wrap-plugins/`. |
 | "Migrate an existing build" | `samples/existing-build/`, the build before the migration, and its variants in `samples/existing-build-variants/`, one for each step. `./gradlew updateSnippets` writes the files, the excerpts and the output for the page into `snippets/existing-build/`. |
-| "Create new builds", and the starter build on "How XDL works in Gradle" and on the home page | The files in `snippets/init/`, which `./gradlew updateSnippets` copies from runs of `gradle init` of this version, and from a run of the starter build after the change of its `init` entry in `automation/snippets/build.gradle.xdl`. The effective definition of its project file, `snippets/playground/starter-app.effective.txt`, comes from the playground bundle. The story of a run of the build, with its prose, is in `snippets/starter-story.md`, and both pages hold the line `--8<-- "starter-story.md"`. Write the links of the story from `docs/`, as in `/glossary.md#facade`, so that they work on both pages. The templates and the tests of `gradle init` are in gradle/gradle, under `platforms/software/build-init`. |
+| "Create new builds", and the starter build on "How XDL works in Gradle" and on the home page | The files in `snippets/init/`, which `./gradlew updateSnippets` copies from runs of `gradle init` of this version, and from a run of the starter build after the change of its `init` entry in `automation/snippets/build.gradle.xdl`. The effective definition of its project file, `snippets/playground/starter-app.effective.txt`, comes from the playground bundle. The story of a run of the build, with its prose, is in `snippets/starter-story.md`, which "How XDL works in Gradle" includes with the line `--8<-- "starter-story.md"`. Write the links of the story from `docs/`, as in `/glossary.md#facade`, so that they work from any page that includes it. The templates and the tests of `gradle init` are in gradle/gradle, under `platforms/software/build-init`. |
 | "Explore a sample build" | The files in `snippets/acme/`, which `./gradlew updateSnippets` copies or renders from [Acme Store](https://github.com/gradle/xdl-sample-build), the sample build. `snippets/sources.properties` names the tag of its release and the commit of the tag. |
 | "Start with a coding agent" | The files in `snippets/` that its requests include. The snippet build does not run the requests. After you change a request, run it with Claude Code on the starter build and on Acme Store. |
 | "Performance", and the numbers on the home page and on "xdl-gradle-sync" | `snippets/performance/report.json`, the copy of a report of `perf/gradle-configuration/measure.py` in gradle/xdl, which measures the test builds of [gradle/bt-performance-templates](https://github.com/gradle/bt-performance-templates). `./gradlew updateSnippets` writes the copy, and `snippets/performance/source.properties` names the commit and the path of the report. `snippets/performance.json` names the scenarios of the report that the site shows, and holds the size of the test build. |
@@ -319,7 +319,7 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   Write "priority" for this order, not "rank".
 - A property is *required*, *defaulted* or *optional*.
   A defaulted property has a schema default, written `= value` in its declaration.
-- A defaults rule and a preset have a *head*, which names their *targets*, the types that they hold defaults for.
+- A defaults rule and a preset have a *head*, which names their *targets*, the schema types and the traits that they hold defaults for.
   An extension has targets too, which its `for` clause names.
   Do not write "head" for an extension, for the block name of a top-level body, or for the type name of a typed record definition.
 - A *preset* is a rule with a name, which the evaluator uses only where you invoke it.
@@ -327,6 +327,11 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   A preset whose head names another preset is a *refining preset*.
 - A *refinement type* is a primitive type with a constraint, such as `type Port = Int where it in 1..65535`.
   Do not write "refinement" for a refining preset.
+- A type that a schema declares is a *schema type*: a root, a record, an extension, or a union type or refinement type that a type alias declares.
+  Traits, transparent type aliases, primitive types, list types, map types and `default` are not schema types.
+  Write "schema type" where a reader can take it for a Java type, such as a facade.
+  Bare "type" is fine where the sentence already says "the schema language", or names the kind, as in "a record type".
+  Where "root", "record" or "extension" is the precise word, write that word.
 - The top-level body of a configuration file is a *definition* of its root.
   Do not call it a configuration.
 - A root has a declared name, such as `DeclarativePlugins`, and a block name, such as `declarativePlugins`.
@@ -633,8 +638,6 @@ Italics mark a term at its definition, and the name of an editor command.
 It is bold and red, as the "Experimental" ribbon of the site is, so that no reader misses it.
 Write `{ .xdl-experimental }` after the word in bold, or after the link: `**experimental**{ .xdl-experimental }`.
 Its color in each scheme is in `docs/assets/css/xdl.css`.
-Where a red "Experimental" pill is next to the sentence, as in the status panel of the home page, write the word without emphasis.
-With the pill, no reader misses the status.
 
 ### 8. Use no dash, and no colon between two clauses
 
@@ -721,7 +724,7 @@ Keep the article in a heading or a title that is a sentence, such as "The playgr
   When you change a color, look at it in the light scheme (`default`) and in the dark scheme (`slate`).
   Text must have a contrast of 4.5 to 1 or more on its background, in both schemes, with two exceptions:
     - the code blocks and the playground, which have the colors of XDL in IntelliJ IDEA, with its Darcula theme;
-    - the white text on the gradient of gradle.org, in two bands of the home page, as on gradle.org.
+    - the white text on the gradient of gradle.org, in the announcement banner and in two bands of the home page, as on gradle.org.
 - `docs/assets/brand/social-card.png` is the image of the link previews of every page, on Slack and on social sites.
   It has the title of the home page.
   When you change that title, change it in `social-card.svg` too, next to the image.

@@ -92,14 +92,14 @@ Effective view { #effective-view }
     See [Where values come from](tools/editors/features.md#where-values-come-from).
 
 Extension { #extension }
-:   An optional block that a schema declares for the types that its `for` clause names.
+:   An optional block that a schema declares for the roots, records, extensions and traits that its `for` clause names.
     With a trait as its target, each body that carries the trait and is not closed accepts the extension.
     You activate it when you write its block in a configuration.
     You also activate it when you write its block in the body of a defaults rule.
     See [Extensions](language/extensions.md#extensions).
 
 Facade { #facade }
-:   The Java interface that the code generator generates for a type of the schema of a plugin.
+:   The Java interface that the code generator generates for a root, a record, an extension or a trait of the schema of a plugin.
     A reaction reads the effective definition through it.
     See [Generated facades](gradle/plugins.md#generated-facades).
 
@@ -164,7 +164,7 @@ Refinement type { #refinement-type }
     See [Refinement types](language/types.md#refinements).
 
 Root { #root }
-:   The type of a top-level body of a configuration file, with the properties of this body.
+:   The [schema type](#schema-type) of a top-level body of a configuration file, with the properties of this body.
     A configuration file holds values for one root.
     See [Roots and block names](language/basics.md#roots).
 
@@ -174,13 +174,20 @@ Schema default { #schema-default }
     See [Required, defaulted and optional properties](language/basics.md#required-defaulted-optional).
 
 Schema language { #schema-language }
-:   The language of `.xdls` files, which declare roots, records, traits, extensions and types.
+:   The language of `.xdls` files, which declare roots, records, traits, extensions and type aliases.
     See [Two languages](language/basics.md#two-languages).
 
 Schema manifest { #schema-manifest }
 :   The file that `xdl-gradle-sync` writes under `.gradle/xdl/lsp/`, which lists the schema universes of a build.
     The language server reads it.
     See [What it does](tools/xdl-gradle-sync.md#what-it-does).
+
+Schema type { #schema-type }
+:   A type that a schema declares: a root, a record, an extension, or a union type or refinement type that a type alias declares.
+    It is not a Java type.
+    The code generator generates Java types from it, such as the facade `GreetingApp` of the root `GreetingApp`.
+    Traits, transparent type aliases, primitive types, list types, map types and `default` are not schema types.
+    See [Types and values](language/types.md).
 
 Schema universe { #schema-universe }
 :   A set of schemas that a group of files resolves against, such as the schemas of the build files of one build.

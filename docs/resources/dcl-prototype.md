@@ -170,6 +170,7 @@ For the steps of a migration, see [Migrate an existing build](../get-started/exi
 | November 2024 | [Second early access preview](https://blog.gradle.org/declarative-gradle-november-2024-update) |
 | April 2025 | [Third early access preview](https://blog.gradle.org/declarative-gradle-april-2025-update) |
 | May 2026 | [A Tale of the Gradle DSLs](https://www.youtube.com/watch?v=k8T9IOnXPao), a talk at KotlinConf 2026, with a first look at the new language |
+| December 2026 | [Introducing XDL for Declarative Gradle](https://blog.gradle.org/declarative-gradle-xdl), the announcement of XDL |
 
 ## Read more { #read-more }
 
