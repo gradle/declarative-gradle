@@ -95,11 +95,11 @@ dependencies {
 
 -   <span class="xdl-why__pillar">Reliability</span>
 
-    ### Edits that never break silently
+    ### Self-describing builds
 
-    Gradle, your editor and your agent validate against the same schemas. Edits that add an error are refused.
+    Your plugins declare every property in a schema, with its type, its allowed values and a doc comment. Gradle, your editor and your agent validate against the same schemas.
 
-    [Editor features&nbsp;→](tools/editors/features.md)
+    [Tools in the distribution&nbsp;→](tools/distribution.md)
 
 -   <span class="xdl-why__pillar">Scalability</span>
 
@@ -202,7 +202,7 @@ $ ./gradlew -q :app:greet
 
 ## Built for coding agents
 
-<p class="xdl-lead">The Gradle distribution includes agent skills for XDL. Your agent syncs the build, asks where each value comes from, and edits through the language server, which refuses a change that adds an error.</p>
+<p class="xdl-lead">Your build is unique, with its own plugins and defaults, and your agent was never trained on it. That does not matter, because your build is self-describing. Your agent reads the schemas of its plugins, and where each value comes from. The Gradle distribution includes agent skills and tools for XDL.</p>
 
 </div>
 
