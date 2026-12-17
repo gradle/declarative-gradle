@@ -344,6 +344,13 @@ A *preset* is a [defaults rule with a name](../language/defaults.md#presets).
 Gradle uses a preset only where you invoke it.
 In a Gradle build, presets are entries `name: Head { body }` of a `presets [ … ]` map, beside `defaults`, in a settings file or in the descriptor of a plugin.
 
+A defaults rule and a preset differ in where Gradle uses them:
+
+| | Defaults rule | Preset |
+| --- | --- | --- |
+| Where Gradle uses it | Wherever it matches | Only where you invoke it |
+| Use it for | Values that all the matching projects share | Values that only some projects share |
+
 The sample plugin ships one preset, in its descriptor.
 The whole descriptor, not only its presets, is in [Write declarative plugins](plugins.md).
 
