@@ -59,7 +59,7 @@ What to expect:
 What you can do:
 
 - Keep wrapping existing plugins in your build.
-- In your declarative plugins, use the dependency types that Gradle ships, in place of a schema of your own.
+- In your declarative plugins, use the [schema types](../glossary.md#schema-type) for dependencies that Gradle ships, in place of a schema of your own.
   Today, Gradle ships no shared schema for dependencies, so each declarative plugin declares its own.
 - Use an entry of your version catalog as a dependency in any XDL file.
 - As a [plugin author](../glossary.md#plugin-author), start to publish declarative plugins, so that other builds can use them.
@@ -71,7 +71,7 @@ After the foundations, Gradle adds what most builds use:
 - declarative plugins for Java projects, such as a Java library, a Java application and Checkstyle;
 - versions for schemas, with annotations to mark a part of a schema as incubating, deprecated or replaced;
 - more data in XDL, such as dependency verification, dependency locking and build options;
-- common types for the schemas of plugins;
+- common schema types for the schemas of plugins;
 - the init [layer](../language/defaults.md#layers) of defaults, for the defaults of the machine owner.
 
 The Gradle team works with key ecosystems, such as Kotlin and Android, on their declarative plugins.
@@ -84,7 +84,7 @@ What you can do:
   Where their schemas differ from the schemas of your local plugins, update your project files.
 - Move more data of your build to XDL, such as dependency verification, dependency locking and build options.
 - As a machine owner, such as the owner of CI agents, set your defaults in the init layer.
-- As a plugin author, use the common types in your schemas.
+- As a plugin author, use the common schema types in your schemas.
   Give your schemas versions, and mark their parts as incubating, deprecated or replaced.
 - Edit XDL files in more editors, such as Eclipse.
 

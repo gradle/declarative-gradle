@@ -139,7 +139,7 @@ A reaction of the plugin reads them, and adds them to the configurations of the 
 For an example, see [Migrate projects to XDL](../get-started/existing-build.md#projects).
 
 On the [Roadmap](roadmap.md#incubating), base schemas for dependencies are among the foundations of Gradle 10.0.
-With them, in your declarative plugins, you use the dependency types that Gradle ships, in place of a schema of your own.
+With them, in your declarative plugins, you use the [schema types](../glossary.md#schema-type) for dependencies that Gradle ships, in place of a schema of your own.
 
 ### Can I use my version catalog? { #version-catalogs }
 

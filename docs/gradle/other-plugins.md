@@ -87,10 +87,10 @@ Declare it in the `dependencies { }` block of the `declarativePlugins` root, as 
 
 ```
 
-Use `api` when your types carry the [traits](../language/extensions.md#traits) of the other plugin, because your [generated facades](plugins.md#generated-facades) then extend its facades.
+Use `api` when your [schema types](../glossary.md#schema-type) carry the [traits](../language/extensions.md#traits) of the other plugin, because your [generated facades](plugins.md#generated-facades) then extend its facades.
 Otherwise, `implementation` is enough.
 The root `DocsSite` carries the trait `Documented` of the library `greeting-common`, so the library is an `api` dependency.
-No type of `com.example.docs` carries a trait of the greeting plugin, so the greeting plugin is an `implementation` dependency.
+No schema type of `com.example.docs` carries a trait of the greeting plugin, so the greeting plugin is an `implementation` dependency.
 Without the dependency on the other plugin, the code generator rejects the descriptor.
 For example, take a version of `com.example.docs` that has no dependency on the greeting plugin, and whose schema imports nothing from it.
 With this version, `./gradlew :docs:site` fails:
@@ -108,7 +108,7 @@ When you declare both plugins, they have no dependency, and Gradle runs their re
 
 ### Share a schema and its reactions { #shared-schema }
 
-Plugins can share types, and the reactions for these types.
+Plugins can share schema types and traits, and the reactions for them.
 Put the shared schema and its reactions in a library project that has no descriptor.
 In its project file, use the `declarativePlugins` root too.
 The library `greeting-common` holds the trait `Documented`, and a reaction that registers a `docs` task:
@@ -176,7 +176,7 @@ Here, both descriptors list `DocumentedReaction`, but it registers only one `doc
 
 ### Extend the model of another plugin { #extend }
 
-A schema can declare an [extension](../language/extensions.md#extensions) for a type of another plugin, such as a root or a trait.
+A schema can declare an [extension](../language/extensions.md#extensions) for a root, a record, an extension or a trait of another plugin.
 The schema of `com.example.docs` imports the package of the greeting plugin, and declares the extension `Mention` for the root `GreetingApp`:
 
 ```xdls title="build-logic/docs/src/main/xdl/docs.xdls (excerpt)"
@@ -333,7 +333,7 @@ See [Build of the plugin project](plugins.md#build-setup).
 
 ### Use the plugin in a reaction for a trait { #wrap-trait }
 
-For one value, Gradle runs the reactions of a plugin for the traits before its reactions for the type, such as a root.
+For one value, Gradle runs the reactions of a plugin for the traits before its reactions for the schema type, such as a root.
 When a reaction for a trait runs, the reaction of the root has not applied the plugin yet.
 Two ways work:
 

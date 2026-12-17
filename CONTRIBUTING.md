@@ -319,7 +319,7 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   Write "priority" for this order, not "rank".
 - A property is *required*, *defaulted* or *optional*.
   A defaulted property has a schema default, written `= value` in its declaration.
-- A defaults rule and a preset have a *head*, which names their *targets*, the types that they hold defaults for.
+- A defaults rule and a preset have a *head*, which names their *targets*, the schema types and the traits that they hold defaults for.
   An extension has targets too, which its `for` clause names.
   Do not write "head" for an extension, for the block name of a top-level body, or for the type name of a typed record definition.
 - A *preset* is a rule with a name, which the evaluator uses only where you invoke it.
@@ -327,6 +327,11 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   A preset whose head names another preset is a *refining preset*.
 - A *refinement type* is a primitive type with a constraint, such as `type Port = Int where it in 1..65535`.
   Do not write "refinement" for a refining preset.
+- A type that a schema declares is a *schema type*: a root, a record, an extension, or a union type or refinement type that a type alias declares.
+  Traits, transparent type aliases, primitive types, list types, map types and `default` are not schema types.
+  Write "schema type" where a reader can take it for a Java type, such as a facade.
+  Bare "type" is fine where the sentence already says "the schema language", or names the kind, as in "a record type".
+  Where "root", "record" or "extension" is the precise word, write that word.
 - The top-level body of a configuration file is a *definition* of its root.
   Do not call it a configuration.
 - A root has a declared name, such as `DeclarativePlugins`, and a block name, such as `declarativePlugins`.

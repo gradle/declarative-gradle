@@ -38,7 +38,7 @@ The one-off sample has a greeting plugin, whose reaction registers a `greet` tas
 </div>
 
 Now you add one-off build logic to this build, a `farewell` task in `app`.
-Gradle runs a reaction for each value of the type that you bind it to.
+Gradle runs a reaction for each value of the [schema type](../glossary.md#schema-type) that you bind it to.
 Such a value can be a [root](../glossary.md#root), or an [extension](../glossary.md#extension) that you activate in a project file.
 The logic goes in a new reaction, bound to an extension that you declare in the schema and activate in `app`:
 

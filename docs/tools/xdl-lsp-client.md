@@ -169,7 +169,7 @@ It works only while the file is still the result of that edit, and requires no s
 | `own` | `node` (a list or a map) | Writes `reset [<current content>]`, so that the value stays the same and is local to the file. |
 | `addRule`, `removeRule`, `moveRule` | `node` (a `defaults` list or one of its rules), `head`, `at` or `index` | Changes the rules of a `defaults` list. |
 | `addPreset`, `removePreset` | `node` (a `presets` map or one of its presets), `key`, `head` | Changes the named presets. |
-| `setHead` | `node` (a rule or a preset), `head` | Changes the head of a rule or a preset, and keeps the properties that the types of the new head have. |
+| `setHead` | `node` (a rule or a preset), `head` | Changes the head of a rule or a preset, and keeps the properties that the declarations of the new head have. |
 | `addOp`, `removeOp`, `moveOp` | `node` (a list or a map in a rule), `opName` (such as `append` or `put`), `index` | Changes the operations on a list or a map inside a rule. |
 | `applyPreset` | `node` (`""` for the top-level root, or a property or an extension), `preset` | Applies a preset there. |
 | `clearPreset` | `node` | Stops using a preset, and writes the values of the preset as values of the file. |

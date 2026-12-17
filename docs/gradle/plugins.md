@@ -48,7 +48,7 @@ Then the schemas of the plugin are available to the files of that build.
 
 ## Schema: `demo-plugin.xdls` { #the-schema }
 
-The schema of the sample plugin declares five types:
+The schema of the sample plugin holds five declarations:
 
 - a trait, `Documented`;
 - an extension for this trait, `Linting`;
@@ -216,7 +216,7 @@ At each build, this task:
 
 - reads each `.xdls` file directly under `src/main/xdl/`, not in subfolders, with the bootstrap schema, so that `extension … for Settings` resolves;
 - generates the read-side Java types of the schema, the [generated facades](#generated-facades), into `build/generated/xdl/java/`, which the `main` source set includes;
-- puts the source schemas in the jar, under `META-INF/xdl/`, so that Gradle finds them for the builds and plugins that use your types;
+- puts the source schemas in the jar, under `META-INF/xdl/`, so that Gradle finds them for the builds and plugins that use your [schema types](../glossary.md#schema-type);
 - reads the `<plugin-id>.xdl` descriptor to register the plugin, and generates its carrier;
 - validates the schema and the descriptor, and fails the build with diagnostics located as `file:line:column`.
 
@@ -292,7 +292,7 @@ A reaction must be *stateless*, and Gradle checks it:
 
 ## Generated facades { #generated-facades }
 
-You do not write the `GreetingApp` type that `GreetingReaction` reads.
+You do not write the `GreetingApp` interface that `GreetingReaction` reads.
 `xdlCodegen` generates read-side Java types for the schema, such as this interface for the root:
 
 ``` { .java .xdl-facade title="build-logic/build/generated/xdl/java/com/example/greeting/GreetingApp.java" }
@@ -308,17 +308,17 @@ These are the conventions:
 
 | Schema construct | Generated shape |
 | --- | --- |
-| `root GreetingApp` | `interface GreetingApp extends RootFacade`, named after the type, not after the block name `greetingApp`. |
+| `root GreetingApp` | `interface GreetingApp extends RootFacade`, named after the root, not after its block name `greetingApp`. |
 | `extension Linting` | `interface Linting extends ExtensionFacade` |
 | `record` | `interface … extends Facade`. A record declared `with` a trait extends the trait in place of `Facade`. A record that is a branch of a union also extends the union. |
-| `trait Documented` | A plain `interface Documented extends Facade`. Each type declared `with` the trait extends it too, so a trait intersection is several `extends`. |
+| `trait Documented` | A plain `interface Documented extends Facade`. The facade of each schema type declared `with` the trait extends it too, so a trait intersection is several `extends`. |
 | A leaf property, such as `greeting: String = "Hello"` | A method that returns a `Provider`, such as `Provider<String> greeting()`, not `getGreeting()`. Lists and maps are `Provider<List<E>>` and `Provider<Map<K,V>>`. |
 | A property of a record type | The type of the sub-facade, with no `Provider` around it. For an optional property, the accessor returns a `Provider<R>`, as for an optional leaf, because a `Provider` can already have no value. |
 | A property of a union or refinement type | A method that returns a `Provider`, such as `Provider<Sink> sink()`, also when the property is required. |
 | A union alias | A `sealed interface … permits …`, which does not extend `Facade`. Its record branches extend it, and its primitive branch is a nested Java record, such as `Sink.StringValue`. Dispatch on the resolved branch. |
 | A name that Java cannot spell, such as `for: String` or `record case` | A trailing underscore, as in `Provider<String> for_()` and `interface case_`, with a doc line that names the XDL name, `` /// xdl property `for`. ``. The code generator adds `_` to a name that Java reserves, or that already ends with `_`. With this rule, no two names map to the same Java name, and no check for collisions is necessary. Where you address data by name, as in `node.field("for")`, you use the XDL name. In a project file, you always write `for "…"`. The code generator does not escape Kotlin keywords, because in Kotlin code you write them in backticks. |
 | A refinement type, such as `type Port = Int where …` | A Java record with one component, such as `record Port(int value)`. Two `Port` values with the same `value` are equal, but a `Port` is never equal to a `Timeout`. `toString` returns `Port[value=8080]`. Two facades are equal only when they are the same instance. A `Symbol` refinement to a set of symbols is a Java `enum`. |
-| A transparent alias, such as `type Tags = [Symbol]` | No type. A property of this type has the type that the alias stands for. |
+| A transparent alias, such as `type Tags = [Symbol]` | No Java type. A property of this type has the type that the alias stands for. |
 
 ## Shipping defaults and presets { #defaults-and-presets }
 
