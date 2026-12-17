@@ -24,7 +24,7 @@ Then Gradle applies the plugin `com.example.greeting`, from the included build `
 ### Project file
 
 Next, Gradle reads the project file of `app`, a configuration in the [configuration language](/language/basics.md#two-languages).
-It holds only data, in the concepts of the domain: a greeting app, and who it greets.
+It contains only data, in the concepts of the domain: a greeting app, and who it greets.
 
 </div>
 
@@ -58,7 +58,7 @@ Gradle and your editor validate the project file against the schema.
 
 ### Plugin descriptor
 
-The plugin descriptor holds the name and the description of the plugin, and lists its reaction.
+The plugin descriptor contains the name and the description of the plugin, and lists its reaction.
 
 </div>
 
@@ -75,7 +75,7 @@ The plugin descriptor holds the name and the description of the plugin, and list
 ### Effective definition
 
 Gradle merges the project file with the defaults into its [effective definition](/glossary.md#effective-definition).
-It holds the value of each property and, in parentheses, its [provenance](/glossary.md#provenance), where the value comes from.
+It contains the value of each property and, in parentheses, its [provenance](/glossary.md#provenance), where the value comes from.
 
 </div>
 

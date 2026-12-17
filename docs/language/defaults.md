@@ -17,9 +17,9 @@ The examples with several files require a [host program](basics.md#two-languages
 
 ## Properties for defaults rules and presets { #defaults-presets }
 
-The built-in type `default` holds a [defaults rule](#rules), not a value.
+The built-in type `default` is the type of a [defaults rule](#rules), not of a value.
 In a schema, you use it only in two property types: `[default]`, a list of rules, and `[String: default]`, a map of presets by name.
-In this pair, the [root](basics.md#roots) `Workspace` declares both, and the configuration holds one rule and one preset:
+In this pair, the [root](basics.md#roots) `Workspace` declares both, and the configuration contains one rule and one preset:
 
 <div class="grid pair xdl-playground" markdown>
 
@@ -33,8 +33,8 @@ In this pair, the [root](basics.md#roots) `Workspace` declares both, and the con
 
 </div>
 
-- A `[default]` property holds *ambient* defaults rules, which the evaluator uses wherever their head matches.
-- A `[String: default]` property holds [presets](#presets), which are rules with a name that you invoke by name.
+- The value of a `[default]` property is a list of *ambient* defaults rules, which the evaluator uses wherever their head matches.
+- The value of a `[String: default]` property is a map of [presets](#presets), which are rules with a name that you invoke by name.
 - Only a root declares a `[default]` or a `[String: default]` property, directly or through a [trait](extensions.md#traits) that it carries.
   Such a property in a [record](types.md#records) or an [extension](extensions.md#extensions) is an error.
 - `[default]` and `[String: default]` are the only valid uses of `default`.
@@ -52,7 +52,7 @@ For example, a `defaults: [default]?` property in a record `Options` is an error
 
 A *defaults rule* is an element of a `[default]` list.
 It has a [head](#heads) and a body, as a block of a configuration has.
-The head names what the rule matches, and the body holds default values.
+The head names what the rule matches, and the body contains default values.
 The evaluator uses the assignments of the body as defaults for everything that the head matches.
 
 <div class="grid pair" markdown>
@@ -129,7 +129,7 @@ When the first line of `workspace.xdls` is `package tools`, a head with a qualif
 
 In the body, you assign the properties that the definitions of the head accept.
 A nested block of the body, for a record or an extension, is one step of a *path* from the head.
-The rule holds defaults only for the values at the end of its paths.
+The rule contains defaults only for the values at the end of its paths.
 
 <div class="grid pair xdl-playground" markdown>
 
@@ -144,19 +144,19 @@ The rule holds defaults only for the values at the end of its paths.
 </div>
 
 In the playground, the rules of the configuration pane are in the layer `playground`.
-The effective definition of `deps.xdl` holds these values:
+The effective definition of `deps.xdl` contains these values:
 
 ``` { .text .xdl-effective title="Effective definition of deps.xdl (excerpt)" }
 --8<-- "language/defaults/deps/deps.xdl.effective.excerpt.txt"
 ```
 
-- The rule `service { dep { … } }` matches the `dep` of `service`, and not its `tool`, though both hold a `Dep`.
+- The rule `service { dep { … } }` matches the `dep` of `service`, and not its `tool`, though both have the type `Dep`.
 - The rule `Dep { … }` matches every value of `Dep`, wherever it is, here `dep` and `tool`.
 - At `dep.version`, both rules match, and the `service` rule wins by [specificity](#specificity).
-- The provenance names the head of the rule that wins, and not the record that holds the property.
+- The provenance names the head of the rule that wins, and not the record that contains the property.
 - At a union-typed property, a [typed record definition](types.md#typed-record-definitions) names the branch.
   Without it, the evaluator infers the branch from the keys of the body, as in [structural inference](types.md#structural-inference).
-- When the body holds the block of an extension, the extension is active in everything that the rule matches.
+- When the body contains the block of an extension, the extension is active in everything that the rule matches.
 - You cannot assign a `[default]` or a `[String: default]` property in a rule, at any depth.
 - You cannot invoke a [preset](#presets) in a defaults rule.
 
@@ -278,10 +278,10 @@ Maps have six operations too, with `put` and `sort` in place of `prepend` and `a
 
 - A bare literal is a `seed`, so `tags ["a"]` is `tags { seed ["a"] }`.
 - `seed` seals nothing, `reset` seals below, and `restrict` seals above.
-- An op record holds at most one of `seed`, `reset` and `restrict`.
+- An op record contains at most one of `seed`, `reset` and `restrict`.
   An empty op record, `{}`, is an error.
 - In the value of an operation, such as a `put`, the order of the entries is as written.
-  A `sort` holds an order too, for the keys that it names.
+  A `sort` contains an order too, for the keys that it names.
   When two contributors of one layer order the same keys differently, with no authority between them, the two orders [conflict](#conflicts).
   With an authority between them, the order of the higher authority wins.
 - In a [preset](#presets), a `remove` means "remove if present".
@@ -290,7 +290,7 @@ Maps have six operations too, with `put` and `sort` in place of `prepend` and `a
 !!! warning "An empty seed is not an empty value"
 
     A bare `[]` or `[:]` is an empty seed.
-    The sticky contributions of the other layers stay, so the value can still hold elements.
+    The sticky contributions of the other layers stay, so the value can still contain elements.
     The evaluator warns when elements remain.
     To empty the value in the configuration, write `{ reset [] }`, or `{ reset [:] }` for a map.
 
@@ -298,7 +298,7 @@ The evaluator warns in these cases, with no error:
 
 - in a defaults rule, a `sort` that names a key that no contribution puts;
 - in a defaults rule, a `remove` that matches nothing;
-- an empty seed, when the value still holds elements.
+- an empty seed, when the value still contains elements.
 
 ## Records and extensions merge { #deep-merge }
 
@@ -327,7 +327,7 @@ The Gradle plugin `com.acme.jvm` ships this rule in its descriptor:
 --8<-- "language/defaults/merge/com.acme.jvm.xdl"
 ```
 
-The settings file of the Gradle build holds this rule:
+The settings file of the Gradle build contains this rule:
 
 ``` { .xdl .xdl-settings title="settings.gradle.xdl (excerpt)" }
 --8<-- "language/defaults/merge/settings.gradle.xdl"
@@ -342,7 +342,7 @@ The evaluator merges the values of the three sources:
 - The block of a record or an extension that you write in the configuration merges into the composed default, and does not replace it.
   Here, `cpu` comes from the configuration, and `memory` from the plugin.
 - A list or a map inside a record or an extension composes with the [operations](#lists-maps), as `args` does.
-- When the body of a rule holds the block of an extension, the extension is active.
+- When the body of a rule contains the block of an extension, the extension is active.
   See [Activation](extensions.md#activation).
 - When a rule has a body for a record-typed property, the evaluator builds the record, also where you do not write it in the configuration.
 - In a map of records, the values of one key merge leaf by leaf too.
@@ -396,7 +396,7 @@ Any other value composes with the poisoned value.
 
 The rules of a `[default]` list are ambient, because the evaluator uses them wherever they match.
 A *preset* is a rule with a name, which the evaluator uses only where you [invoke](#invoke-preset) it.
-A root holds presets in a `[String: default]` property, beside its `[default]` rules:
+Presets are the value of a `[String: default]` property of a root, beside its `[default]` rules:
 
 <div class="grid pair xdl-playground" markdown>
 
@@ -432,7 +432,7 @@ With `workspace.xdl` of [Presets](#presets), you invoke `java17Lib` at the top l
 --8<-- "language/defaults/workspace/invoke/app.xdl"
 ```
 
-This file holds a `library` definition, with the same schema and the same validation as a plain `library` definition.
+This file contains a `library` definition, with the same schema and the same validation as a plain `library` definition.
 The evaluator uses the preset for this definition only.
 This example requires a host program that puts `workspace.xdl` in a layer, named `settings` here:
 
@@ -464,7 +464,7 @@ In this pair, the root `WebApp` declares a `presets` property, and you invoke th
 - `fast` has the extension `hotReload` as its head.
   With `fast {}`, you activate `hotReload` with the values of the preset.
 - You activate an extension at most once in a body, so `hotReload { … }` beside `fast {}` is an error.
-- In the effective definition, `jvm` holds `heapMb 4096`, and `hotReload` holds `reloadDelayMs 50`.
+- In the effective definition, `jvm` contains `heapMb 4096`, and `hotReload` contains `reloadDelayMs 50`.
   The labels of the two values name the presets, such as `playground preset 'fast' for extension hotReload`.
 
 ### Priority of a preset { #preset-priority }
@@ -487,13 +487,13 @@ For a list or a map, the operations of a preset have the priority of operations 
 - they are above every rule of the file where you invoke the preset;
 - they are above the operations of an enclosing invocation, so the innermost invocation wins.
 
-A conflict in the ambient defaults stays a conflict where you invoke the preset, unless the preset holds a `reset` for the value.
+A conflict in the ambient defaults stays a conflict where you invoke the preset, unless the preset contains a `reset` for the value.
 
 ### Preset heads and references { #preset-heads }
 
 The head of a preset names a root, a record or an extension, because you invoke a preset at the body of one of them.
 It can also name another preset.
-These rules hold for the heads of presets, and for the presets that you invoke in a preset:
+These rules apply to the heads of presets, and to the presets that you invoke in a preset:
 
 - A trait or an intersection of traits is an error as the head of a preset.
 - When the head names another preset, the new preset *refines* it, and the other preset is its *base*.

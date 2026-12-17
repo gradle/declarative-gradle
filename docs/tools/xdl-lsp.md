@@ -232,7 +232,7 @@ The language server has two commands, which an editor runs with `workspace/execu
 
 For what you see in the editor, see [Where values come from](editors/features.md#where-values-come-from).
 For each command, the server or the editor writes the output to a file under `.gradle/xdl/lsp/`.
-This folder is in the synced build that holds the document, or else in the workspace folder of the document.
+This folder is in the synced build that contains the document, or else in the workspace folder of the document.
 Then the server sends `window/showDocument`, and the editor opens the file.
 
 - For *Explain Value at Cursor*, the server writes the explanation to `explain/<file name>.<property>.txt`, such as `explain/build.gradle.xdl.tags.txt`.
@@ -256,12 +256,12 @@ XDL_LSP_LOG_FILE=/tmp/xdl-lsp.log xdl-lsp
 When you set both, the server uses the command-line option, and ignores the environment variable.
 With a `--log-file` that has no value or a blank value, the server writes no log file, and ignores the variable.
 Set one of them where your editor starts the server, in the command or in its environment.
-In VS Code and IntelliJ IDEA, the server path setting holds a program with no arguments.
+In VS Code and IntelliJ IDEA, the value of the server path setting is a program with no arguments.
 There, set the variable in the environment of the editor, or point the setting to a script that adds the command-line option.
 The server creates the parent folders of the file.
 It appends to the file across restarts.
 It writes each line at once, so `tail -f` follows the file.
-The first line holds the process ID of the server.
+The first line contains the process ID of the server.
 When the server cannot open the file, it prints one line on standard error, and starts with no log file.
 
 Each line is `<timestamp> <INFO|WARN> <message>`, in local time.
@@ -270,7 +270,7 @@ The messages that the server sends for the editor to show are in the file too, a
 These three lines are useful for troubleshooting:
 
 - `init: …` lists the initialization options that the server read.
-- `workspace: scanned …` holds the number of schemas that the server found without a sync.
+- `workspace: scanned …` contains the number of schemas that the server found without a sync.
 - `multiverse: no manifest under <dir>` names the folder to sync, which must be the workspace folder.
 
 After an `xdl-gradle-sync sync`, look for lines like these:

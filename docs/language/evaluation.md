@@ -34,7 +34,7 @@ This pair has the [three states of a property](basics.md#required-defaulted-opti
 
 </div>
 
-The effective definition of `server.xdl` holds the value of `host` that you write, and the schema default of `port`:
+The effective definition of `server.xdl` contains the value of `host` that you write, and the schema default of `port`:
 
 ``` { .text .xdl-effective title="Effective definition of server.xdl" }
 --8<-- "language/evaluation/server/server.xdl.effective.txt"
@@ -43,12 +43,12 @@ The effective definition of `server.xdl` holds the value of `host` that you writ
 The lines of an effective definition have these forms:
 
 - The first line is `<block name> (root <declared name>)`, the [root](basics.md#roots) of the definition.
-- Below it, each property is `name: Type = value (provenance)`, one level deeper than the block that holds it.
-- A property that holds a [record](types.md#records), a list or a map is `name: Type (provenance)`.
+- Below it, each property is `name: Type = value (provenance)`, one level deeper than the block that contains it.
+- A property whose value is a [record](types.md#records), a list or a map is `name: Type (provenance)`.
   Its properties, elements or entries are on the lines below it, one level deeper.
 - An [active extension](extensions.md#activation) is `<block name> (extension <declared name>)`, with its properties below it.
 
-The effective definition holds:
+The effective definition contains:
 
 - each value that you write in the file;
 - a default for each property that you leave out, when a layer or the schema has one;
@@ -96,7 +96,7 @@ There, you invoke the preset `java17Lib` in `app.xdl`:
 --8<-- "language/defaults/workspace/invoke/app.xdl.effective.txt"
 ```
 
-- The first line holds the root, `library (root Library)`, because a preset is not a root.
+- The first line contains the root, `library (root Library)`, because a preset is not a root.
   The name of the preset is only in the provenance.
 - The label names `settings`, the layer of the file where you define the preset.
   The evaluator orders the composition by the layer of the file where you invoke the preset, and no label names that layer.
@@ -115,8 +115,8 @@ In the configuration, you append `-Xlog:gc`:
 - Each element of the `composed` list has its provenance at the end of its line.
   It is `(config)`, or `(<contributor>, <layer>)`, where `<contributor>` names the file of the contribution, or its plugin in a Gradle build.
 - For an element that comes from a preset, `preset '<name>'` follows the layer.
-- A label names the head of its rule, and not the declaration that holds the property.
-  For example, `toolchain` has the label `plugin default for root service`, though the extension `jvm` holds it.
+- A label names the head of its rule, and not the declaration that contains the property.
+  For example, `toolchain` has the label `plugin default for root service`, though the extension `jvm` declares it.
 
 The value of a property of a [union type](types.md#unions) has its branch after the `=`.
 For example, take `type StringOrSymbol = String | Symbol`, and a root with `stringOrSymbol: StringOrSymbol` and `withDefault: StringOrSymbol = :default`.
@@ -145,7 +145,7 @@ A *diagnostic* has a location, a message and a severity, such as `error` or `war
 The location is `file:line:column`.
 A file with an error is invalid, and a file with warnings and no error is valid.
 
-A message often holds the fix:
+A message often contains the fix:
 
 - a `did you mean ...?` suggestion for a typo;
 - the correct literal for a map key of the wrong form;
@@ -175,7 +175,7 @@ These schema diagnostics are warnings:
 
 When the evaluator composes defaults and presets, it warns about these cases:
 
-- a [`sort`](defaults.md#lists-maps) in a defaults rule, which names a key that no contribution holds;
+- a [`sort`](defaults.md#lists-maps) in a defaults rule, which names a key that no contribution contains;
 - a [`remove`](defaults.md#lists-maps) in a defaults rule, which matches nothing;
 - an [empty seed](defaults.md#lists-maps), `[]` or `[:]`, when content of other contributions remains;
 - a [poisoned cell](defaults.md#conflicts), where the evaluator assembles the sources, with an error at each definition with a property whose value comes from the cell;

@@ -4,7 +4,7 @@ description: "Where the XDL tools are in a Gradle distribution that includes XDL
 
 # Tools in the distribution
 
-A Gradle distribution that includes XDL also holds the XDL tools, for editors and coding agents.
+A Gradle distribution that includes XDL also contains the XDL tools, for editors and coding agents.
 On this page, you learn where they are, what each tool does, and how to run them.
 
 !!! note "The editor packages are separate downloads"
@@ -13,7 +13,7 @@ On this page, you learn where they are, what each tool does, and how to run them
     See [How editors find the language server](xdl-lsp.md#find-the-language-server).
     To install them, see the pages of [IntelliJ IDEA](editors/intellij.md), [VS Code](editors/vscode.md), [Neovim](editors/neovim.md) and [Emacs](editors/emacs.md).
 
-The distribution holds the XDL tools in a `tools/` folder, next to its `lib/` folder.
+The distribution contains the XDL tools in a `tools/` folder, next to its `lib/` folder.
 To find this folder, run this command from the root of the build:
 
 ```bash title="Terminal"

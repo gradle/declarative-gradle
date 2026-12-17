@@ -12,7 +12,7 @@ See [Talk with the Gradle team](feedback.md#slack).
 
 ### What do I gain over my Kotlin DSL scripts? { #gain }
 
-- **Data, not code.** A build file holds only data, and Gradle validates each of its values against the schemas of the plugins.
+- **Data, not code.** A build file contains only data, and Gradle validates each of its values against the schemas of the plugins.
   You write the values that projects share in [defaults rules](../glossary.md#defaults-rule) and [presets](../glossary.md#preset), not in [convention plugins](../glossary.md#convention-plugin).
   See [Configure a Gradle build](../gradle/builds.md).
 - **The concepts of your domain.** You write an application and its dependencies, not Gradle configurations and tasks.
@@ -32,7 +32,7 @@ See [Talk with the Gradle team](feedback.md#slack).
 A build requires extension points between plugins, and [layers](../language/defaults.md#layers) of defaults with provenance.
 TOML and YAML, with JSON Schema, have neither.
 
-Like a TOML or YAML file, a [configuration file](../language/basics.md#two-languages) holds only data, with no expressions, no functions and no imports.
+Like a TOML or YAML file, a [configuration file](../language/basics.md#two-languages) contains only data, with no expressions, no functions and no imports.
 A TOML or YAML file can have a schema, written in JSON Schema.
 Editors use this schema to complete and validate the file.
 XDL differs in three ways:
@@ -108,10 +108,10 @@ The steps are in [Migrate an existing build](../get-started/existing-build.md):
 
 1. [Update the Gradle wrapper](../get-started/existing-build.md#wrapper) to a Gradle version that includes XDL.
 2. [Migrate the settings file to XDL](../get-started/existing-build.md#settings), because a `build.gradle.xdl` file requires a `settings.gradle.xdl` file.
-   If your settings script holds code, move this code to a settings plugin first.
-   See [When the settings script holds more](../get-started/existing-build.md#settings-plugin).
+   If your settings script contains code, move this code to a settings plugin first.
+   See [When the settings script contains more](../get-started/existing-build.md#settings-plugin).
 3. [Migrate the projects to XDL](../get-started/existing-build.md#projects) one at a time.
-   A project file holds the block of a [root](../glossary.md#root), which a declarative plugin contributes.
+   A project file contains the block of a [root](../glossary.md#root), which a declarative plugin contributes.
    First, write a declarative plugin that wraps the plugins of the project.
    For the [convention plugins](../glossary.md#convention-plugin) of your build, see [When projects use convention plugins](../get-started/existing-build.md#convention-plugins).
    You can [keep the build scripts](../get-started/existing-build.md#mixed) of the other projects in Kotlin or Groovy.
@@ -127,7 +127,7 @@ To start, give it the [request to migrate a build](../get-started/coding-agent.m
 
 No.
 You declare plugins only in `settings.gradle.xdl`, and a `build.gradle.xdl` file has no `plugins` block.
-A project file holds only the values of its project, not of other projects.
+A project file contains only the values of its project, not of other projects.
 For values that several projects share, use the [defaults](../gradle/builds.md#defaults-and-their-layers) of the settings file or of a plugin.
 For a rule that you invoke by its name in a project file, use a [preset](../language/defaults.md#presets).
 
@@ -180,7 +180,7 @@ See [Keep your build scripts](../get-started/existing-build.md#mixed).
 ### How do I model named elements, such as source sets? { #named-elements }
 
 With a [map](../language/types.md#maps) keyed by the name, and [records](../language/types.md#records) as values.
-Bind a reaction to the root or the record that holds the map.
+Bind a reaction to the root or the record that declares the map.
 The reaction reads each name with its value, and can register a task for each.
 See [Named elements](../gradle/patterns.md#named-elements).
 

@@ -72,7 +72,7 @@ See [Initialization options](../xdl-lsp.md#init-options).
 Run *Explain Value at Cursor* on a property, and the editor opens an explanation of its value.
 The explanation has the type of the property, and its value with the [provenance](../../language/evaluation.md#provenance) of each element.
 It also has the contributions, in their order of composition.
-For the file that holds the explanation, see [Commands](../xdl-lsp.md#commands).
+For the file that contains the explanation, see [Commands](../xdl-lsp.md#commands).
 
 - **The code lens of a property** <span class="xdl-tag xdl-tag--ok">IntelliJ IDEA</span> <span class="xdl-tag xdl-tag--ok">VS Code</span> <span class="xdl-tag xdl-tag--ok">Neovim</span>: with the initialization option `provenance.codeLens`, the editor shows it above each composed property.
   When you run it, the editor runs *Explain Value at Cursor* on the property.
@@ -81,8 +81,8 @@ For the file that holds the explanation, see [Commands](../xdl-lsp.md#commands).
 
 Run *Show Effective Definition* in a configuration, and the editor opens its effective view.
 The effective view is a `.xdl` file in the canonical format.
-It holds the [effective definition](../../language/evaluation.md#effective-definition) of the configuration, defaults included.
-For the files that hold the view, see [Commands](../xdl-lsp.md#commands).
+It contains the [effective definition](../../language/evaluation.md#effective-definition) of the configuration, defaults included.
+For the files that contain the view, see [Commands](../xdl-lsp.md#commands).
 
 - **Chips:** next to each value, the editor shows a chip with the provenance of the value.
 - **Hover:** hover a value to read its provenance.

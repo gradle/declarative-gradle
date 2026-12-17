@@ -4,13 +4,13 @@ description: "Patterns for the schema and the reactions of a declarative plugin:
 
 # Patterns for declarative plugins
 
-This page holds patterns for common questions about the schema and the [reactions](../glossary.md#reaction) of a [declarative plugin](../glossary.md#declarative-plugin):
+This page contains patterns for common questions about the schema and the [reactions](../glossary.md#reaction) of a [declarative plugin](../glossary.md#declarative-plugin):
 
 - [One-off build logic](#one-off): a few lines of logic for a project, such as a task.
 - [Named elements](#named-elements): a group of elements that each have a name, such as source sets.
 - [Values from the environment](#environment): a value that depends on the machine, on CI or on the command line.
 
-Each pattern has a separate sample, a complete build with an `app` project and an included build, `build-logic`, that holds the plugin.
+Each pattern has a separate sample, a complete build with an `app` project and an included build, `build-logic`, that contains the plugin.
 
 ## One-off build logic { #one-off }
 
@@ -91,10 +91,10 @@ A project has several elements of one kind, each with a name, such as the source
 
 Declare a [map](../language/types.md#maps) keyed by the name, with [records](../language/types.md#records) as values.
 In a project file, you write each element under its name, as an entry of the map.
-Bind the reaction to the root or the record that holds the map, so that the reaction reads each name with its value.
+Bind the reaction to the root or the record that declares the map, so that the reaction reads each name with its value.
 When the elements differ, the values of the map can be a [union type](../language/types.md#unions) of records.
 
-In the named-elements sample, `greetings` holds the greetings of `app`, by name:
+In the named-elements sample, the value of `greetings` is a map of the greetings of `app`, by name:
 
 <div class="grid pair xdl-playground" markdown>
 
@@ -148,7 +148,7 @@ The symbol `:env` stands for the environment, and a string is the value itself.
 With a [refinement](../language/types.md#refinements), `:env` is the only symbol of the type, so the evaluator rejects a mistyped symbol.
 Explain both cases in the [doc comment](../language/basics.md#comments) of the property, because your editor shows the doc comment where you write the value.
 
-In the environment sample, `greeting` has the default `:env`, and `app/build.gradle.xdl` holds no word:
+In the environment sample, `greeting` has the default `:env`, and `app/build.gradle.xdl` contains no word:
 
 <div class="grid pair xdl-playground" markdown>
 

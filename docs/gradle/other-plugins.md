@@ -15,7 +15,7 @@ The two sections of this page have different samples.
 [Download sample](../samples/other-plugins.zip){ .md-button .md-button--primary .xdl-download .xdl-sample download="other-plugins.zip" }
 
 The examples of this section come from one build.
-Its `build-logic` holds two plugins, `com.example.greeting` and `com.example.docs`, and a library that both plugins share.
+Its `build-logic` contains two plugins, `com.example.greeting` and `com.example.docs`, and a library that both plugins share.
 Its greeting plugin is a smaller version of the plugin of [Write declarative plugins](plugins.md).
 
 ``` { .text .xdl-file-tree title="File tree" }
@@ -111,7 +111,7 @@ When you declare both plugins, they have no dependency, and Gradle runs their re
 Plugins can share schema types and traits, and the reactions for them.
 Put the shared schema and its reactions in a library project that has no descriptor.
 In its project file, use the `declarativePlugins` root too.
-The library `greeting-common` holds the trait `Documented`, and a reaction that registers a `docs` task:
+The library `greeting-common` contains the trait `Documented`, and a reaction that registers a `docs` task:
 
 ``` { .xdl .xdl-project title="build-logic/greeting-common/build.gradle.xdl" }
 
@@ -186,7 +186,7 @@ The schema of `com.example.docs` imports the package of the greeting plugin, and
 ```
 
 Each definition of `GreetingApp` then accepts the block of the extension, as `mention { … }` in `app/build.gradle.xdl`.
-The reaction of the extension can read the definition of `GreetingApp` that holds the `mention` block, with `scope.ancestor(GreetingApp.class)`:
+The reaction of the extension can read the definition of `GreetingApp` that contains the `mention` block, with `scope.ancestor(GreetingApp.class)`:
 
 ``` { .java .xdl-reaction title="build-logic/docs/src/main/java/com/example/docs/MentionReaction.java (excerpt)" }
 
@@ -210,7 +210,7 @@ Also declare the greeting plugin in your `plugins [ … ]` list, so that its rea
 The schema of a plugin is its API for [build authors](../glossary.md#build-author).
 To let other plugins use its build logic, a plugin can expose a second API, for plugins only.
 Its reactions create this API on each project where they run, with the Gradle API.
-[Reactions are stateless](plugins.md#stateless), so the project holds the objects that plugins share.
+[Reactions are stateless](plugins.md#stateless), so the project contains the objects that plugins share.
 
 A plugin can expose this API in two ways:
 
@@ -225,7 +225,7 @@ A plugin can expose this API in two ways:
   The reactions of other plugins find it with `context.getPlugins().withType(…)`.
   Gradle runs the action of `withType` when a reaction applies the plugin, or at once when the plugin is already applied.
 
-The greeting plugin exposes a project extension, `Greetings`, which holds the message that the `greet` task prints.
+The greeting plugin exposes a project extension, `Greetings`, which contains the message that the `greet` task prints.
 `Greetings` is a [managed type](https://docs.gradle.org/current/userguide/properties_providers.html#managed_types), an interface with a `Property` for each value.
 Gradle instantiates it when the reaction creates the project extension.
 The reaction sets the property from the providers of the facade, so the message stays [lazy](https://docs.gradle.org/current/userguide/lazy_configuration.html):
