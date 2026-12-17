@@ -4,6 +4,11 @@ description: "The agent skills of a Gradle distribution that includes XDL: what 
 
 # Agent skills
 
+Your build is unique, with its own plugins and defaults, so your coding agent was never trained on it.
+Your agent still works on it, because the build is [self-describing](../../glossary.md#self-describing-build).
+The skills describe XDL, its Gradle integration and its tools.
+With the [tools](../distribution.md), your agent reads the schemas of the plugins of the build, and where each value comes from.
+
 A Gradle distribution that includes XDL holds skills for coding agents, in the `skills/` folder of its [tools](../distribution.md).
 With the skills, an agent can read and write XDL files, and use the XDL tools.
 
