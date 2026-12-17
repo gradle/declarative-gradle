@@ -1113,6 +1113,10 @@ a.xdl-footer__community:hover .xdl-hero__arrow { transform: translateX(4px); }
 /* The headline figures above the chart of "Performance", as the cards of the proof strip of the home page: two
    columns, as a column is at least half the grid, and one column when two of 260px do not fit. */
 .md-typeset .xdl-proof--page { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(260px, calc((100% - 24px) / 2))), 1fr)); margin: 1.5em 0; }
+/* The table of the parts of a plugin, on "Write declarative plugins": on a wide screen, each part on one line. */
+@media screen and (min-width: 60em) {
+  .md-typeset .xdl-parts td:first-child { white-space: nowrap; }
+}
 
 /* "Why XDL": four cards, one row on a wide screen, two rows of two below,
    never a card alone in a row, with their links at the bottom. */
