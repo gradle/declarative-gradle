@@ -6,8 +6,8 @@ repo_name: gradle/xdl
 strict: true
 validation:
   anchors: warn
-  # A link that starts with / goes from docs/, so that snippets/starter-story.md, which the home
-  # page and How XDL works in Gradle both include, has links that work from both pages.
+  # A link that starts with / goes from docs/, so that the links of snippets/starter-story.md, which
+  # How XDL works in Gradle includes, work from any page that includes it.
   absolute_links: relative_to_docs
 
 docs_dir: docs
