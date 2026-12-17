@@ -150,6 +150,19 @@ In the sample, `lib` keeps its Kotlin build script, with the convention plugin `
 --8<-- "existing-build/lib/build.gradle.kts"
 ```
 
+## Where the code of your scripts goes { #script-code }
+
+For each kind of code of a Kotlin or Groovy script, here is its place in a build with XDL:
+
+| In a Kotlin or Groovy script | In a build with XDL |
+| --- | --- |
+| A `plugins { }` block in a project | The `plugins` list of `settings.gradle.xdl`. The project file starts with the block of a [root](../glossary.md#root) of the plugin. |
+| Values that several projects share | [Defaults](../gradle/builds.md#defaults-and-their-layers) of the settings file, or a [preset](../gradle/builds.md#presets) that the projects invoke. See [When projects use convention plugins](#convention-plugins). |
+| An `if`, or other logic for a project | A [reaction](../gradle/plugins.md#reactions) of a declarative plugin of your build. |
+| A value from the environment | A reaction, which reads the environment with the Gradle API. See [Values from the environment](../gradle/patterns.md#environment). |
+| A one-off task | An [extension](../glossary.md#extension) of the schema of your plugin, with its reaction. You activate it in the project files that need it. See [One-off build logic](../gradle/patterns.md#one-off). |
+| Code of the settings script | A [settings plugin](#settings-plugin) of your build. |
+
 ## Migrate projects to XDL { #projects }
 
 [Download the result](../samples/existing-build-app.zip){ .md-button .md-button--primary .xdl-download .xdl-sample download="existing-build-app.zip" }
