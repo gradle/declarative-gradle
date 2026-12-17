@@ -20,6 +20,19 @@ There are no published declarative plugins for Java, Kotlin or Android projects.
 For such a project, you write declarative plugins in your build, to wrap the existing plugins.
 See [Wrap existing plugins](../gradle/other-plugins.md#wrap).
 
+## When to use XDL { #when }
+
+For each situation, here is when to use XDL:
+
+| If you… | Then… |
+| --- | --- |
+| Start a new build or a side project | Use XDL now. See [Create new builds](../get-started/new-builds.md). |
+| Maintain an existing build | Try XDL on a branch of the build. See [Migrate an existing build](../get-started/existing-build.md). |
+| Write plugins | Use XDL now, and tell the Gradle team about the API before it becomes incubating in [Gradle 10.0](roadmap.md#incubating). |
+| Cannot update at each release | Wait for the stable foundations, planned for 2027 on the [Roadmap](roadmap.md#stable). |
+| Need published declarative plugins | Wait for the plugins for Java, Kotlin and Android, planned for 2027 on the [Roadmap](roadmap.md#2027). |
+| Use DCL | Migrate to XDL now, because Gradle 10.0 removes DCL. See [What happened to DCL?](faq.md#dcl). |
+
 ## Experimental, in practice { #experimental }
 
 - A Gradle version that includes XDL pins one XDL version, and its language server and its tools have this version.
