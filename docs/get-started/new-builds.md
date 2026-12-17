@@ -4,8 +4,8 @@ description: "How to create a starter build or a declarative plugin project with
 
 # Create new builds
 
-`gradle init` creates a new Gradle build with XDL files.
-It can create two kinds of builds:
+With one command, `gradle init --type basic --dsl xdl`, you create a working Gradle build with XDL files.
+`init` can create two kinds of builds:
 
 - a starter build, with a [declarative plugin](../glossary.md#declarative-plugin) in `build-logic/` and an `app` project that uses it;
 - a declarative plugin project, with its [reaction](../glossary.md#reaction) in Java or in Kotlin.
