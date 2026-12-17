@@ -91,6 +91,9 @@ Gradle reads the files of the build in this order:
 3. It runs the reactions of the plugins on the effective definition of each project.
    The reactions configure the projects, for example with tasks such as `greet`.
 
+With XDL, only the configuration of a build changes.
+Gradle runs the tasks of the projects as in any Gradle build, with [incremental builds](https://docs.gradle.org/current/userguide/incremental_build.html) and the [build cache](https://docs.gradle.org/current/userguide/build_cache.html).
+
 <div id="configuration-cache" markdown>
 
 !!! note "Configuration cache and isolated projects"
