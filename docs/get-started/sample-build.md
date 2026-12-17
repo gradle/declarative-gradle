@@ -166,6 +166,14 @@ These are excerpts of [this release of Acme Store][acme-commit], without their c
 
 </div>
 
+Each block of the project file comes from a declaration of the plugin's schemas:
+
+| In the sample | Kind | What it is |
+| --- | --- | --- |
+| `JavaLibrary`, as `javaLibrary { … }` | [Root](../glossary.md#root) | The top-level block of a project file |
+| `Checkstyle`, as `checkstyle {}` | [Extension](../glossary.md#extension) | An optional block that you activate |
+| `HasLibraryDependencies`, as `dependencies { … }` | [Trait](../glossary.md#trait) | A label that a root carries, with the properties that it declares |
+
 `local.jvm-ecosystem` is a plugin of this sample, in its `build-logic/` folder.
 Its [plugin descriptor](../glossary.md#plugin-descriptor) lists the [reactions](../glossary.md#reaction) `JavaLibraryReaction` and `CheckstyleReaction`.
 `JavaLibraryReaction` applies Gradle's `java-library` plugin, and `CheckstyleReaction` applies Gradle's `checkstyle` plugin.
