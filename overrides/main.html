@@ -1,5 +1,6 @@
 {#- Every page extends this template, home.html and playground.html included. It adds:
-    - the "Experimental" ribbon in the top right corner, styled in docs/assets/css/xdl.css.
+    - the "Experimental" ribbon in the top right corner, styled in docs/assets/css/xdl.css. It
+      names the Gradle version that includes XDL, and links to the project status page.
       It follows the search toggle in the body, so that the CSS can hide it while the
       search is open;
     - the holder of Gradle's cookie consent banner, which the analytics script in
@@ -42,7 +43,7 @@
 
 {% block header %}
   {{ super() }}
-  <div class="xdl-ribbon"><span>Experimental</span></div>
+  <div class="xdl-ribbon"><a href="{{ 'resources/status/' | url }}" title="XDL is experimental. See the project status."><span class="xdl-ribbon__label">Experimental</span><span class="xdl-ribbon__version">Gradle {{ config.extra.gradle_version }}</span></a></div>
 {% endblock %}
 
 {% block content %}
