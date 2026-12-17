@@ -4,6 +4,6 @@ mkdocs==1.6.1
 mkdocs-glightbox==0.5.3
 mkdocs-material==9.8.2
 mkdocs-redirects==1.2.3
-pymdown-extensions==13.1.2
+pymdown-extensions==14.0
 Pygments==2.21.0
 ./pygments-xdl
