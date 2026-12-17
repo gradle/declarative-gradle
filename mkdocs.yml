@@ -1,5 +1,5 @@
 site_name: Declarative Gradle with XDL
-site_description: Understandable builds for people and coding agents, with XDL, the eXtensible Data Language.
+site_description: Builds that people and coding agents understand, with XDL, the eXtensible Data Language.
 site_url: https://declarative.gradle.org/
 repo_url: https://github.com/gradle/xdl
 repo_name: gradle/xdl

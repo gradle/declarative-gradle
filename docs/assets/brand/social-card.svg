@@ -29,8 +29,8 @@
   </svg>
   <g font-family="Lato" text-anchor="middle">
     <text x="600" y="262" font-size="22" font-weight="700" letter-spacing="2.2" fill="#77def0">DECLARATIVE GRADLE WITH XDL</text>
-    <text x="600" y="362" font-size="84" font-weight="900" letter-spacing="-2.5" fill="#ffffff">Understandable builds</text>
-    <text x="600" y="456" font-size="84" font-weight="900" letter-spacing="-2.5" fill="url(#titleGradient)">for people and agents</text>
+    <text x="600" y="362" font-size="84" font-weight="900" letter-spacing="-2.5" fill="#ffffff">Builds that people</text>
+    <text x="600" y="456" font-size="84" font-weight="900" letter-spacing="-2.5" fill="url(#titleGradient)">and agents understand</text>
     <text x="600" y="560" font-size="26" font-weight="700" fill="#ffffff" fill-opacity="0.7">declarative.gradle.org</text>
   </g>
 </svg>
