@@ -873,11 +873,13 @@ a.xdl-footer__community:hover .xdl-hero__arrow { transform: translateX(4px); }
 @keyframes xdl-ide-light {
   from { border-color: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 1px rgba(77, 201, 192, 0), 0 0 48px rgba(77, 201, 192, 0), 0 24px 64px rgba(0, 0, 0, 0.45); }
 }
-@keyframes xdl-ide-travel-down { from { opacity: 0; transform: translateY(-30px) rotate(90deg) scale(0.6); } 40% { opacity: 1; } }
 @keyframes xdl-ide-line { from { opacity: 0; transform: translateX(-8px); } }
+/* Narrow screens show only the XDL window, so the first code a reader sees is XDL. */
 @media (max-width: 760px) {
-  .md-typeset .xdl-ide { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .md-typeset .xdl-ide__arrow { justify-self: center; transform: rotate(90deg); width: 40px; height: 40px; animation-name: xdl-ide-travel-down; }
+  .md-typeset .xdl-ide { grid-template-columns: minmax(0, 1fr); }
+  .md-typeset .xdl-ide .highlight:first-child, .md-typeset .xdl-ide__arrow { display: none; }
+  .md-typeset .xdl-ide .highlight:last-child,
+  .md-typeset .xdl-ide .highlight:last-child code > span { animation: none; }
 }
 
 /* Proof strip: four numbers, one row on a wide screen, two rows of two below. */
