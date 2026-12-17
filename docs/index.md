@@ -62,18 +62,17 @@ dependencies {
 <section class="xdl-band xdl-band--proof" markdown>
 <div class="xdl-wrap" markdown>
 
-## Faster builds. Fewer wrong edits. { .xdl-center }
+## Faster builds. Less waiting in your IDE. { .xdl-center }
 
-<p class="xdl-lead xdl-center">Less waiting on each run, and fewer runs to get a change right.</p>
+<p class="xdl-lead xdl-center">Gradle compiles no script for an XDL file, so it configures your build faster,<br>and your IDE assists you sooner.</p>
 
 <div class="xdl-proof">
 <div class="xdl-proof__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><strong>{{ perf.first-use.vs-kotlin }}x</strong><p>faster to configure on first use than the Kotlin DSL</p></div>
 <div class="xdl-proof__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></span><strong>{{ perf.build-logic-change.vs-kotlin }}x</strong><p>faster after an <a href="glossary/#abi-change">ABI change</a> to build logic</p></div>
 <div class="xdl-proof__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg></span><strong>{{ perf.build-file-assistance.vs-kotlin }}x</strong><p>shorter wait for IDE assistance in build files on a fresh checkout</p></div>
-<div class="xdl-proof__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><path d="M9 14h.01"/><path d="M15 14h.01"/></svg></span><strong>94–99%</strong><p>agent edits correct, up from 85–94% with the Kotlin DSL</p></div>
 </div>
 
-<p class="xdl-caption" markdown="span">Benchmarked on a build of {{ perf.build.projects }} projects. Graded on three Claude models. [See the benchmarks&nbsp;→](gradle/performance.md)</p>
+<p class="xdl-caption" markdown="span">Benchmarked on a build of {{ perf.build.projects }} projects. [See the benchmarks&nbsp;<span class="xdl-hero__arrow">→</span>](gradle/performance.md)</p>
 
 </div>
 </section>
@@ -91,7 +90,7 @@ dependencies {
 
     Just data, in the terms of your domain. Your editor shows where every value comes from.
 
-    [Where values come from&nbsp;→](tools/editors/features.md#where-values-come-from)
+    [Where values come from&nbsp;<span class="xdl-hero__arrow">→</span>](tools/editors/features.md#where-values-come-from)
 
 -   <span class="xdl-why__pillar">Reliability</span>
 
@@ -99,7 +98,7 @@ dependencies {
 
     Your plugins declare every property in a schema, with its type, its allowed values and a doc comment. Gradle, your editor and your agent validate against the same schemas.
 
-    [Tools in the distribution&nbsp;→](tools/distribution.md)
+    [Tools in the distribution&nbsp;<span class="xdl-hero__arrow">→</span>](tools/distribution.md)
 
 -   <span class="xdl-why__pillar">Scalability</span>
 
@@ -107,7 +106,7 @@ dependencies {
 
     Share values across projects with [defaults](glossary.md#defaults-rule) and [presets](glossary.md#preset). No scripts to compile, so large builds configure fast.
 
-    [Configure a Gradle build&nbsp;→](gradle/builds.md)
+    [Configure a Gradle build&nbsp;<span class="xdl-hero__arrow">→</span>](gradle/builds.md)
 
 -   <span class="xdl-why__pillar">Adaptability</span>
 
@@ -115,7 +114,7 @@ dependencies {
 
     Plugins declare your build's concepts in a schema and wrap the plugins you use today.
 
-    [Write declarative plugins&nbsp;→](gradle/plugins.md)
+    [Write declarative plugins&nbsp;<span class="xdl-hero__arrow">→</span>](gradle/plugins.md)
 
 </div>
 
@@ -174,7 +173,7 @@ $ ./gradlew -q :app:greet
 
 </div>
 
-<p class="xdl-caption" markdown="span">[Follow a run of this build, from the settings file to the task&nbsp;→](gradle/integration.md#starter-run)</p>
+<p class="xdl-caption" markdown="span">Follow a run of this build, [from the settings file to the task&nbsp;<span class="xdl-hero__arrow">→</span>](gradle/integration.md#starter-run)</p>
 
 </div>
 </section>
@@ -206,7 +205,7 @@ $ ./gradlew -q :app:greet
 
 </div>
 
-[Start with an agent&nbsp;→](get-started/coding-agent.md){ .md-button .md-button--primary }
+[Start with an agent&nbsp;<span class="xdl-hero__arrow">→</span>](get-started/coding-agent.md){ .md-button .md-button--primary }
 
 </div>
 </section>
