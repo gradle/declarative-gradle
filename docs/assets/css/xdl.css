@@ -702,6 +702,8 @@ a.xdl-footer__community:hover .xdl-hero__arrow { transform: translateX(4px); }
 .md-typeset .xdl-center { text-align: center; }
 .md-typeset .xdl-lead.xdl-center { margin-left: auto; margin-right: auto; }
 .md-typeset .xdl-caption { margin: 32px 0 0; text-align: center; color: var(--xdl-lead); }
+.md-typeset .xdl-caption a { font-weight: 700; }
+.md-typeset .xdl-caption a:hover .xdl-hero__arrow, .md-typeset .xdl-caption a:focus-visible .xdl-hero__arrow { transform: translateX(4px); }
 .xdl-band--subtle { background: var(--xdl-band-subtle); }
 
 /* Hero: dark navy with a radial wash, as gradle.org, in both schemes. White text.
@@ -788,6 +790,7 @@ a.xdl-footer__community:hover .xdl-hero__arrow { transform: translateX(4px); }
 .md-typeset .xdl-hero__arrow { display: inline-block; transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .md-typeset a.xdl-hero__link:hover .xdl-hero__arrow,
 .md-typeset a.xdl-hero__link:focus-visible .xdl-hero__arrow { transform: translateX(6px); }
+.md-typeset a.md-button:hover .xdl-hero__arrow, .md-typeset a.md-button:focus-visible .xdl-hero__arrow { transform: translateX(5px); }
 @media (prefers-reduced-motion: reduce) {
   [data-md-color-scheme] .md-typeset .xdl-hero__actions .md-button--primary,
   .md-typeset a.xdl-hero__link, .md-typeset .xdl-hero__arrow { transition: none; animation: none; }
@@ -818,7 +821,7 @@ a.xdl-footer__community:hover .xdl-hero__arrow { transform: translateX(4px); }
 .md-typeset .xdl-ide pre > code { border-radius: 0; font-size: 14px; line-height: 1.6; padding: 18px 20px; height: 100%; align-content: start; }
 .md-typeset .xdl-ide .md-code__nav, .md-typeset .xdl-ide .md-code__button, .md-typeset .xdl-ide .md-clipboard { display: none; }
 /* Before: dimmed. After: lit with the teal of the brand. */
-.md-typeset .xdl-ide .highlight:first-child { opacity: 0.62; filter: saturate(0.3); }
+.md-typeset .xdl-ide .highlight:first-child { opacity: 0.72; filter: saturate(0.4); }
 .md-typeset .xdl-ide .highlight:last-child {
   border-color: rgba(77, 201, 192, 0.7);
   box-shadow: 0 0 0 1px rgba(77, 201, 192, 0.35), 0 0 48px rgba(77, 201, 192, 0.28), 0 24px 64px rgba(0, 0, 0, 0.45);
@@ -839,56 +842,18 @@ a.xdl-footer__community:hover .xdl-hero__arrow { transform: translateX(4px); }
   color: #fff; font-size: 24px; font-weight: 700;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
-/* The animation, once on load: the Kotlin DSL window starts lit, as the XDL window ends; it then dims while
-   the arrow travels toward the XDL window, which lights up, and the XDL lines appear one by one, as if
-   written. Off for reduced motion, which shows the end state. */
-@media (prefers-reduced-motion: no-preference) {
-  .md-typeset .xdl-ide .highlight:first-child { animation: xdl-ide-dim 0.9s ease 1.4s both; }
-  .md-typeset .xdl-ide__arrow { animation: xdl-ide-travel 0.9s cubic-bezier(0.3, 1.3, 0.5, 1) 1.4s both; }
-  .md-typeset .xdl-ide .highlight:last-child { animation: xdl-ide-light 0.9s ease 1.9s both; }
-  .md-typeset .xdl-ide .highlight:last-child code > span { animation: xdl-ide-line 0.35s ease both; }
-  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(1) { animation-delay: 2.2s; }
-  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(2) { animation-delay: 2.4s; }
-  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(3) { animation-delay: 2.6s; }
-  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(4) { animation-delay: 2.8s; }
-  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(5) { animation-delay: 3.0s; }
-  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(6) { animation-delay: 3.2s; }
-  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(7) { animation-delay: 3.4s; }
-  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(8) { animation-delay: 3.6s; }
-  .md-typeset .xdl-ide .highlight:last-child code > span:nth-child(n+9) { animation-delay: 3.8s; }
-}
-/* The lit state of a window: the border and glow of the XDL window. */
-@keyframes xdl-ide-dim {
-  from {
-    opacity: 1; filter: saturate(1);
-    border-color: rgba(77, 201, 192, 0.7);
-    box-shadow: 0 0 0 1px rgba(77, 201, 192, 0.35), 0 0 48px rgba(77, 201, 192, 0.28), 0 24px 64px rgba(0, 0, 0, 0.45);
-  }
-  to {
-    border-color: rgba(255, 255, 255, 0.16);
-    box-shadow: 0 0 0 1px rgba(77, 201, 192, 0), 0 0 48px rgba(77, 201, 192, 0), 0 24px 64px rgba(0, 0, 0, 0.45);
-  }
-}
-@keyframes xdl-ide-travel { from { opacity: 0; transform: translateX(-60px) scale(0.6); } 40% { opacity: 1; } }
-@keyframes xdl-ide-light {
-  from { border-color: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 1px rgba(77, 201, 192, 0), 0 0 48px rgba(77, 201, 192, 0), 0 24px 64px rgba(0, 0, 0, 0.45); }
-}
-@keyframes xdl-ide-line { from { opacity: 0; transform: translateX(-8px); } }
-/* Narrow screens show only the XDL window, so the first code a reader sees is XDL. */
+/* On a narrow screen, the XDL window alone. */
 @media (max-width: 760px) {
   .md-typeset .xdl-ide { grid-template-columns: minmax(0, 1fr); }
   .md-typeset .xdl-ide .highlight:first-child, .md-typeset .xdl-ide__arrow { display: none; }
-  .md-typeset .xdl-ide .highlight:last-child,
-  .md-typeset .xdl-ide .highlight:last-child code > span { animation: none; }
 }
 
-/* Proof strip: four numbers, one row on a wide screen, two rows of two below. */
+/* Proof strip: three numbers in one row, and in one column on a narrow screen. */
 .xdl-band--proof { padding: 88px 0; }
 .md-typeset .xdl-band--proof h2 { margin: 0 0 40px; }
 .md-typeset .xdl-band--proof h2 + .xdl-lead { margin-top: -24px; }
-.md-typeset .xdl-proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-@media (max-width: 1000px) { .md-typeset .xdl-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .md-typeset .xdl-proof { grid-template-columns: minmax(0, 1fr); } }
+.md-typeset .xdl-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 760px) { .md-typeset .xdl-proof { grid-template-columns: minmax(0, 1fr); } }
 .md-typeset .xdl-proof__item {
   padding: 28px 24px;
   border: 1px solid var(--xdl-border);
@@ -1167,6 +1132,7 @@ a.xdl-footer__community:hover .xdl-hero__arrow { transform: translateX(4px); }
 .md-typeset .xdl-why p:last-child { margin: auto 0 0; font-weight: 700; }
 .md-typeset .xdl-why p:last-child a { display: block; }
 .md-typeset .xdl-why p:last-child a + a { margin-top: 6px; }
+.md-typeset .xdl-why a:hover .xdl-hero__arrow, .md-typeset .xdl-why a:focus-visible .xdl-hero__arrow { transform: translateX(4px); }
 /* The pillar of a card. */
 .md-typeset .xdl-why p:has(> .xdl-why__pillar) { margin: 0 0 8px; }
 .md-typeset .xdl-why__pillar { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--xdl-link); }
