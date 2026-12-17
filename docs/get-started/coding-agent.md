@@ -141,7 +141,7 @@ The agent gets its answers from the [language server](../glossary.md#language-se
 Which roots and extensions does this build make available, and which plugin contributes each?
 ```
 
-The agent syncs the build with [`xdl-gradle-sync`](../tools/xdl-gradle-sync.md), then reads the schema catalog with [`xdl-lsp-client catalog`](../tools/xdl-lsp-client.md#exports).
+The agent syncs the build with [`xdl-gradle-sync`](../tools/xdl-gradle-sync.md), then reads the declarations of its [schema universe](../glossary.md#schema-universe) with [`xdl-lsp-client catalog`](../tools/xdl-lsp-client.md#exports).
 
 ``` { .text .xdl-command .xdl-request title="Your agent" }
 Where does each value of the project file of <project> come from?
