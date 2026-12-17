@@ -4,6 +4,11 @@ description: "Requests with which your coding agent creates a build with XDL, ex
 
 # Start with a coding agent
 
+Your build is unique, with its own plugins and defaults, so your coding agent was never trained on it.
+Your agent still works on it, because the build is [self-describing](../glossary.md#self-describing-build).
+The schemas of its plugins hold the structure of its build files, the allowed values of their properties, and the [doc comments](../language/basics.md#comments) of these properties.
+Your agent reads these schemas, and where each value comes from, with the same [language server](../glossary.md#language-server) as your editor.
+
 Your coding agent can set up XDL for you.
 Choose a path of this page: create a new build, explore a sample build, or migrate an existing build.
 In each path, the agent installs the [agent skills](../tools/agents/skills.md) from the Gradle distribution of the build.

@@ -5,6 +5,7 @@ description: "The XDL features of the editors, such as diagnostics, completion, 
 # Editor features
 
 In each editor, the language server [`xdl-lsp`](../xdl-lsp.md) provides most of the XDL features.
+After a [sync](../../glossary.md#sync), the features work with each [declarative plugin](../../glossary.md#declarative-plugin) of your build, local or published, because your build is [self-describing](../../glossary.md#self-describing-build).
 This page has a description of each feature.
 The keys and the commands differ from one editor to another.
 They are in the Features section of each editor page:

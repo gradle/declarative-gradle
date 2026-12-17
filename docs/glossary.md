@@ -194,6 +194,19 @@ Schema universe { #schema-universe }
     A sync finds the universes of a Gradle build.
     See [What it does](tools/xdl-gradle-sync.md#what-it-does).
 
+Self-describing build { #self-describing-build }
+:   A Gradle build whose build files are in XDL, and whose [declarative plugins](#declarative-plugin) declare in their schemas what these files can contain.
+    The schemas define the structure of the build files and the type of each property, and their [doc comments](language/basics.md#comments) hold its meaning.
+    Editors and coding agents both use the [tools](tools/distribution.md) of the Gradle distribution.
+
+    Editors use the [language server](#language-server) to get the schemas of the build, and complete and validate the build files with them.
+    With the doc comments, the [provenance](#provenance) and the [effective definition](#effective-definition), they show what a property means and where its value comes from.
+
+    Agents use the same schemas and tools to answer questions on a build that they were never trained on.
+    They change the build files with the [edit planner](#edit-planner), which plans structured edits, and refuses an edit with a new error.
+
+    See [Start with a coding agent](get-started/coding-agent.md).
+
 Structural inference { #structural-inference }
 :   How the type of a record value with no type name follows from the properties that it holds.
     With it, the evaluator selects the branch of a union, for example.
