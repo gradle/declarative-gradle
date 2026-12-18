@@ -95,7 +95,7 @@ Some points to note:
 - **Lists compose.**
   `tags: [String]?` is a list property.
   A list cannot have a default in the schema, because the literals of the schema language are scalars only.
-  Instead, a `defaults` rule of the settings file contains the value of the list for each project whose root matches its head.
+  Instead, a `defaults` rule of the settings file sets the value of the list for each project whose root matches its head.
   In the sample, you seed `tags ["demo"]` in the settings file, and append to it in `app/build.gradle.xdl`.
   The reaction reads the composed list.
   See [Lists and maps compose](builds.md#lists-maps-compose).

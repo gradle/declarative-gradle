@@ -323,7 +323,7 @@ When all the projects of the convention plugin are in XDL, replace it:
 5. Delete the convention plugin.
 
 In the sample, `library.xdls` declares a property of the root `Library` for each of these values.
-In the settings file, the defaults rule contains the group and the Java release of every `library`, and the preset `strict` contains the compiler options:
+In the settings file, the defaults rule sets the group and the Java release of every `library`, and the preset `strict` sets the compiler options:
 
 <div class="grid pair" markdown>
 

@@ -57,7 +57,7 @@ Configuration language { #configuration-language }
 Convention plugin { #convention-plugin }
 :   A plugin of a build with Kotlin or Groovy scripts, often in `buildSrc` or `build-logic`, that applies plugins and sets values that several projects share.
     Convention plugins are a pattern of Gradle builds, not a concept of XDL.
-    In a build with XDL, the defaults rules and presets of the settings file contain these values.
+    In a build with XDL, the defaults rules and presets of the settings file set these values.
     The reactions of a declarative plugin apply the plugins.
     See [When projects use convention plugins](get-started/existing-build.md#convention-plugins), and the pattern in the [Gradle user manual](https://docs.gradle.org/current/userguide/sharing_build_logic_between_subprojects.html#sec:sharing_logic_via_convention_plugins).
 

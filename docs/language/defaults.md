@@ -129,7 +129,7 @@ When the first line of `workspace.xdls` is `package tools`, a head with a qualif
 
 In the body, you assign the properties that the definitions of the head accept.
 A nested block of the body, for a record or an extension, is one step of a *path* from the head.
-The rule contains defaults only for the values at the end of its paths.
+The rule sets only the values at the end of its paths.
 
 <div class="grid pair xdl-playground" markdown>
 

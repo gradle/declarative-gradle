@@ -177,7 +177,7 @@ A map value is `[k: v, …]`, and you write each key in the literal form of the 
   For `[a: 1, b 2]`, the parser reports `expected ':' after map key 'b'`.
 - The entries of a map that you write keep the order in which you write them.
 - The value of a map entry can be a record, as in the [version catalog](#version-catalog).
-- When a defaults rule or a preset also contains a value for a map, your map composes with it, as a list does.
+- When a defaults rule or a preset also sets a value for a map, your map composes with it, as a list does.
 
 ## Records { #records }
 

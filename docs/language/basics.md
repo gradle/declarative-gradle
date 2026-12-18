@@ -188,7 +188,7 @@ With the schema `server.xdls`, `server {}` is an error, because it has no value 
 
     `port: Int? = 3` is a schema error, with the diagnostic `optional property 'port' cannot have a default value`.
     With a schema default, the value of the property is this default when you leave it out of a definition.
-    An optional property has no value when you leave it out of a definition, and no defaults rule or preset contains a value for it.
+    An optional property has no value when you leave it out of a definition, and no defaults rule or preset sets a value for it.
     Choose one.
 
 You cannot see in your configuration file whether a property is required, defaulted or optional, because its declaration is in the schema.

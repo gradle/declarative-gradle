@@ -552,6 +552,8 @@ A verb that names a search or a computation stays, as in "the evaluator finds th
 Such a thing can be the subject of a verb that names what is true of it, such as "has" or "contains".
 It can also be the subject of a relation that the language defines, such as "matches", "wins", "composes" or "seals".
 A schema declares its types, because a declaration is a term of the language.
+A defaults rule or a preset sets values for the definitions that it applies to.
+The operations of its body, such as `seed` and `append`, are still acts of the author, as in "you seed `tags`".
 Such a thing is never the subject of an act, such as "runs", "starts", "applies", "seeds", "shows" or "tells".
 Name the actor of the act instead.
 
