@@ -82,7 +82,7 @@ When a host program puts `workspace.xdl` in a layer named `settings`, the effect
 ```
 
 - The [provenance](evaluation.md#provenance) of a default names its layer and the head of its rule, such as `settings default for root library`.
-- The rule with the head `library` wins over the schema default, so `javaVersion` is `17`, not `8`.
+- The rule with the head `library` takes precedence over the schema default, so `javaVersion` is `17`, not `8`.
 - The rule with the head `Publishable` matches `library`, because `Library` carries the trait `Publishable`.
 
 ### Head of a rule { #heads }
@@ -152,8 +152,8 @@ The effective definition of `deps.xdl` contains these values:
 
 - The rule `service { dep { … } }` matches the `dep` of `service`, and not its `tool`, though both have the type `Dep`.
 - The rule `Dep { … }` matches every value of `Dep`, wherever it is, here `dep` and `tool`.
-- At `dep.version`, both rules match, and the `service` rule wins by [specificity](#specificity).
-- The provenance names the head of the rule that wins, and not the record that contains the property.
+- At `dep.version`, both rules match, and the `service` rule takes precedence by [specificity](#specificity).
+- The provenance names the head of the rule that takes precedence, and not the record that contains the property.
 - At a union-typed property, a [typed record definition](types.md#typed-record-definitions) names the branch.
   Without it, the evaluator infers the branch from the keys of the body, as in [structural inference](types.md#structural-inference).
 - When the body contains the block of an extension, the extension is active in everything that the rule matches.
@@ -171,12 +171,12 @@ An invocation of a preset `quiet` in a defaults rule is an error:
 Several rules of one *contributor*, such as one Gradle plugin, can match one value.
 The evaluator orders them by their *specificity*:
 
-- The rule whose path names more enclosing blocks wins, whatever its head.
-- Between two rules whose paths have the same length, the more specific head wins.
+- The rule whose path names more enclosing blocks takes precedence, whatever its head.
+- Between two rules whose paths have the same length, the more specific head takes precedence.
   From the least specific to the most specific, the heads are a trait, an intersection of traits, a record or an extension, and a root.
 
 In `deps.xdl`, the path of `service { dep { … } }` names `dep`, and `Dep { … }` has an empty path ([Body of a rule](#rule-bodies)).
-At `dep.version`, the `service` rule wins.
+At `dep.version`, the `service` rule takes precedence.
 
 The evaluator never orders the rules of two contributors by specificity.
 It orders them by their [layers](#layers) and their authority, or they [conflict](#conflicts).
@@ -187,18 +187,18 @@ The host program orders the sources of defaults in *layers*:
 
 - The schema defaults are the lowest layer.
 - A value that you write in the configuration is in the highest layer, `config`.
-- For a property with one value, a higher layer wins over all the layers below it.
+- For a property with one value, a higher layer takes precedence over all the layers below it.
 - A [list or a map](#lists-maps) composes instead, and a [record or an extension](#deep-merge) merges leaf by leaf.
 
 Two contributors of one layer, such as two Gradle plugins, can also have an order, which the host program defines.
-This order is their *authority*, and the contributor with the higher authority wins.
+This order is their *authority*, and the contributor with the higher authority takes precedence.
 The *priority* of a contribution depends on its layer, then on the authority of its contributor, then on the [specificity](#specificity) of its rule.
 
 The host program defines the layers, and puts the rules of each file in a layer.
 The evaluator composes the rules of another file only when a host program gives them to it.
 
 - In a Gradle build, Gradle defines the layers and the authority of plugins.
-  See [Which default wins](../gradle/builds.md#which-default-wins).
+  See [Which default takes precedence](../gradle/builds.md#which-default-wins).
 - In the [playground](../playground.md), the evaluator composes only the rules of the configuration pane, in one layer named `playground`.
 
 ## Composing lists and maps { #lists-maps }
@@ -252,13 +252,13 @@ In the effective definition, each entry of the composed map has its provenance:
 --8<-- "language/defaults/catalog/catalog.xdl.effective.excerpt.txt"
 ```
 
-At `junit`, the `put` of the configuration wins over the `put` of the rule, and the other keys compose.
+At `junit`, the `put` of the configuration takes precedence over the `put` of the rule, and the other keys compose.
 
 Lists have six operations:
 
 | Operation | Effect |
 | --- | --- |
-| `seed` | The value at this layer. It seals nothing, so the layers below and above still compose with it. Among several seeds, the seed of the highest priority wins. |
+| `seed` | The value at this layer. It seals nothing, so the layers below and above still compose with it. Among several seeds, the seed of the highest priority takes precedence. |
 | `prepend` | Elements at the start. A `prepend` is sticky, so it stays in the composition with the other layers. The `prepend` of the highest priority is first. |
 | `append` | Elements at the end. An `append` is sticky, as a `prepend` is. The `append` of the highest priority is last. |
 | `remove` | Elements to remove from the layers strictly below. A `remove` never matches an element of its own layer or of a layer above. |
@@ -269,7 +269,7 @@ Maps have six operations too, with `put` and `sort` in place of `prepend` and `a
 
 | Operation | Effect |
 | --- | --- |
-| `seed` | The value at this layer. It seals nothing, so the layers below and above still compose with it. Among several seeds, the seed of the highest priority wins. |
+| `seed` | The value at this layer. It seals nothing, so the layers below and above still compose with it. Among several seeds, the seed of the highest priority takes precedence. |
 | `put` | Entries to add, or to replace. A `put` is sticky. Different keys never conflict. |
 | `sort` | An order for the keys that it names, as written. The map gets no key from a `sort`, and a key that the map does not have has no effect. |
 | `remove` | Keys to remove from the layers strictly below. A `remove` never matches a key of its own layer or of a layer above. |
@@ -283,7 +283,7 @@ Maps have six operations too, with `put` and `sort` in place of `prepend` and `a
 - In the value of an operation, such as a `put`, the order of the entries is as written.
   A `sort` contains an order too, for the keys that it names.
   When two contributors of one layer order the same keys differently, with no authority between them, the two orders [conflict](#conflicts).
-  With an authority between them, the order of the higher authority wins.
+  With an authority between them, the order of the higher authority takes precedence.
 - In a [preset](#presets), a `remove` means "remove if present".
   The evaluator never warns when the `remove` matches nothing where you invoke the preset.
 
@@ -469,13 +469,13 @@ In this pair, the root `WebApp` declares a `presets` property, and you invoke th
 
 ### Priority of a preset { #preset-priority }
 
-Where you invoke a preset, values win in this order, from the highest to the lowest:
+Where you invoke a preset, values take precedence in this order, from the highest to the lowest:
 
 1. A value that you write in the body of the invocation.
 2. The preset, at the layer of the file where you invoke it.
 3. The ambient defaults of the same layer, and all the defaults below it.
 
-The defaults of a strictly higher layer still win over the preset.
+The defaults of a strictly higher layer still take precedence over the preset.
 
 The label of a value names the layer of the file where you define the preset, such as `settings` in the effective definition of `app.xdl`.
 The evaluator orders the composition by the layer of the file where you invoke the preset, and no label names that layer.
@@ -485,7 +485,7 @@ The labels of its values name `settings`.
 For a list or a map, the operations of a preset have the priority of operations written where you invoke the preset:
 
 - they are above every rule of the file where you invoke the preset;
-- they are above the operations of an enclosing invocation, so the innermost invocation wins.
+- they are above the operations of an enclosing invocation, so the innermost invocation takes precedence.
 
 A conflict in the ambient defaults stays a conflict where you invoke the preset, unless the preset contains a `reset` for the value.
 
@@ -556,7 +556,7 @@ The evaluator applies a preset once at each position:
   The evaluator also warns, because `veryHot` is more specific than `hot`.
 - **An invocation of another preset composes on top.**
   The first preset stays applied.
-  Where the new preset has a value for a property, its value wins, and every other value stays.
+  Where the new preset has a value for a property, its value takes precedence, and every other value stays.
   `relaxedHot { thermals mild {} }` has `upTo 20` from `mild`, and still has `fanSpeed 3` from `hot` and `overshoot 2` from `relaxedHot`.
 - **Name the most specific preset that is applied.**
   When you name a position less specifically than the preset applied there, the evaluator warns.

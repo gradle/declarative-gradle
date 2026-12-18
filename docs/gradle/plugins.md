@@ -144,7 +144,7 @@ The descriptor has four roles:
     - When Gradle applies your plugin, it also applies this plugin, and the plugins that its descriptor lists.
     - Its defaults lose to yours where they conflict.
       This is the authority of your plugin.
-      Your defaults also win over the defaults of the plugins of their lists.
+      Your defaults also take precedence over the defaults of the plugins of their lists.
     - Your presets can reference or refine its presets.
       This applies only to the plugins of your own list, not to the plugins of their lists.
     - Its reactions run before yours.
@@ -152,7 +152,7 @@ The descriptor has four roles:
     Between two plugins in a cycle of dependencies, there is no order of authority and no order of reactions.
     For when to write such a list, see [Work with other plugins](other-plugins.md#depend).
     Each id must be the id of a plugin on the dependency classpath of your plugin, or of another descriptor of the same project.
-    When both exist, the other descriptor wins.
+    When both exist, the other descriptor takes precedence.
 
 The code generator validates the descriptor against all the schemas of the plugin.
 It fails the build of the plugin on a wrong structure, an unknown trait or an unknown property.
@@ -329,8 +329,8 @@ These are the conventions:
 
 Through the `defaults [ … ]` list of the descriptor, the plugin contributes conventions in the plugin layer of the [layers of defaults](builds.md#defaults-and-their-layers).
 Gradle uses these defaults only in the builds where it applies the plugin.
-For a property with one value, the value that a build author writes always wins over them.
-In the plugin layer, the defaults of a plugin win over the defaults of the plugins that its `plugins [ … ]` list contains.
+For a property with one value, the value that a build author writes always takes precedence over them.
+In the plugin layer, the defaults of a plugin take precedence over the defaults of the plugins that its `plugins [ … ]` list contains.
 
 Through the `presets [ … ]` map, the plugin contributes presets, which are rules with a name that build authors invoke.
 

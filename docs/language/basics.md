@@ -169,7 +169,7 @@ When you leave a property out, and no [defaults rule](defaults.md#rules) or [pre
 - **Required.** The effective definition must contain a value for each required property.
   This value can be set in the configuration, by a defaults rule or by a preset.
   The evaluator reports an error only when none of them contains a value for the property.
-- **Defaulted.** A value that you write wins over the schema default.
+- **Defaulted.** A value that you write takes precedence over the schema default.
 - **Optional.** `?` does not mark a type as nullable, as it does in Kotlin.
   The configuration language has no `null` value.
 - **`?` belongs to the property, not to its type.** A list or a map property can be optional, as in `tags: [String]?`.

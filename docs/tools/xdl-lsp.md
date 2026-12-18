@@ -249,7 +249,7 @@ Each editor shows these messages in a different place, and in some editors they 
 The server can also write its log to a file, with a command-line option or an environment variable:
 
 ```shell title="Terminal"
-xdl-lsp --log-file /tmp/xdl-lsp.log     # flag (wins), or:
+xdl-lsp --log-file /tmp/xdl-lsp.log     # flag (takes precedence), or:
 XDL_LSP_LOG_FILE=/tmp/xdl-lsp.log xdl-lsp
 ```
 

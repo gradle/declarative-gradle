@@ -240,10 +240,10 @@ The head of the second rule is the trait `Documented`.
 For how the head of a rule names its target, and how the defaults of several sources compose, see [Defaults and presets](../language/defaults.md).
 Below are the layers that Gradle assigns to the rules, with examples from the greeting sample.
 
-### Which default wins { #which-default-wins }
+### Which default takes precedence { #which-default-wins }
 
 Gradle orders defaults in *layers*.
-A higher layer wins over all the layers below it:
+A higher layer takes precedence over all the layers below it:
 
 | Priority | Layer | Where the values are set |
 | --- | --- | --- |
@@ -251,13 +251,13 @@ A higher layer wins over all the layers below it:
 | 2 | plugin | The rules in the descriptor of a plugin. Gradle uses them only when it applies the plugin. See [Write declarative plugins](plugins.md). |
 | 3 | settings | The `settings { defaults [ … ] }` list, for the build. |
 | 4 | project | A `defaults [ … ]` list in a project file whose root carries the trait `Defaults`, as the `GreetingApp` root of the sample does. |
-| 5, the highest | config | A value that you write in a file. For a property with one value, it always wins. |
+| 5, the highest | config | A value that you write in a file. For a property with one value, it always takes precedence. |
 
-In the plugin layer, the defaults of a plugin win over the defaults of the plugins that its descriptor lists in `plugins [ … ]`.
+In the plugin layer, the defaults of a plugin take precedence over the defaults of the plugins that its descriptor lists in `plugins [ … ]`.
 This order is the [authority](../language/defaults.md#layers) of a plugin.
 
 For example, in `app/build.gradle.xdl` above, the value of `greeting` is `"Hey"`.
-The value that you write in the file wins over the settings default `"Hi"`, which wins over the schema default `"Hello"`.
+The value that you write in the file takes precedence over the settings default `"Hi"`, which takes precedence over the schema default `"Hello"`.
 
 ### Lists and maps compose { #lists-maps-compose }
 
@@ -284,7 +284,7 @@ In `app/build.gradle.xdl`, you append to it, and do not seed it again:
 </div>
 
 A bare literal, such as `["demo"]`, is a seed.
-The operation `append` composes with the seed of the settings file, but a seed in `app/build.gradle.xdl` wins over it.
+The operation `append` composes with the seed of the settings file, but a seed in `app/build.gradle.xdl` takes precedence over it.
 The effective value is `["demo", "release"]`, so the `greet` task prints `HEY, world! (for the 1.0 release) #demo #release`.
 With the `effective` command, `xdl-lsp-client` reports the list element by element, each with its operation and its contribution.
 This is part of its output:
@@ -369,8 +369,8 @@ To use a preset in a project, write the name of the preset where you would write
 
 ```
 
-In the project file, the preset is at the project layer, so it wins over the settings default `greeting "Hi"`.
-A value that you write in the file would still win over the preset.
+In the project file, the preset is at the project layer, so it takes precedence over the settings default `greeting "Hi"`.
+A value that you write in the file would still take precedence over the preset.
 See the [order of presets](../language/defaults.md#preset-priority).
 
 For a preset whose head is a record, write its name where you would write a value.
@@ -446,7 +446,7 @@ xdl-lsp-client explain   --root <build-dir> <build-dir>/greeter/build.gradle.xdl
 ```
 
 With `effective`, `xdl-lsp-client` reports that `greeting` is `"Hello there"` in `greeter/build.gradle.xdl`, with a provenance that names the `friendlyGreeting` preset.
-With `explain`, `xdl-lsp-client` prints the contributions to a property, and why one of them wins.
+With `explain`, `xdl-lsp-client` prints the contributions to a property, and why one of them takes precedence.
 
 ## Validate without running Gradle { #validate }
 

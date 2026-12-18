@@ -238,7 +238,7 @@ Gradle sets the values of the rule only in the projects where you activate the e
 
 Defaults come in [layers](../language/defaults.md#layers).
 The settings defaults are in the settings layer.
-A value in a project file is in the highest layer, so it always wins over a default.
+A value in a project file is in the highest layer, so it always takes precedence over a default.
 
 ### Presets
 
