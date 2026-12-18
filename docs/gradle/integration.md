@@ -100,7 +100,7 @@ Gradle runs the tasks of the projects as in any Gradle build, with [incremental 
     A build with XDL works with the [Configuration Cache](https://docs.gradle.org/current/userguide/configuration_cache.html) and with [Isolated Projects](https://docs.gradle.org/current/userguide/isolated_projects.html).
     A build file contains only data, so it contains no code that configures another project.
     Gradle passes each reaction only the project that it configures.
-    When your reactions configure only that project, the build stays ready for Isolated Projects.
+    When your reactions configure only that project, the build remains compatible with Isolated Projects.
     When Gradle creates a build with `gradle init`, it turns on the Configuration Cache for that build.
 
 </div>

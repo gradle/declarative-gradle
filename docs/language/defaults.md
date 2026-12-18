@@ -229,7 +229,7 @@ The playground names the file of its configuration pane `config.xdl`, so the ele
 A list composes on three *planes*, one for each family of operations: the seed, the prepends and the appends.
 The evaluator assembles the prepends, then the seed, then the appends.
 The prepends and the appends are opposite planes.
-Here, the `append` of the configuration has a higher priority than the `append` of the rule, so it goes last.
+Here, the `append` of the configuration has a higher priority than the `append` of the rule, so it is last.
 
 A map composes in the same way.
 In this pair, the rule and the configuration each have a `put`:
@@ -259,8 +259,8 @@ Lists have six operations:
 | Operation | Effect |
 | --- | --- |
 | `seed` | The value at this layer. It seals nothing, so the layers below and above still compose with it. Among several seeds, the seed of the highest priority wins. |
-| `prepend` | Elements at the start. A `prepend` is sticky, so it stays in the composition with the other layers. The `prepend` of the highest priority goes first. |
-| `append` | Elements at the end. An `append` is sticky, as a `prepend` is. The `append` of the highest priority goes last. |
+| `prepend` | Elements at the start. A `prepend` is sticky, so it stays in the composition with the other layers. The `prepend` of the highest priority is first. |
+| `append` | Elements at the end. An `append` is sticky, as a `prepend` is. The `append` of the highest priority is last. |
 | `remove` | Elements to remove from the layers strictly below. A `remove` never matches an element of its own layer or of a layer above. |
 | `reset` | A floor. The value at this layer is the value of the `reset`, and the evaluator drops the contributions below. Higher layers still compose on top. |
 | `restrict` | A lock. The value at this layer is the value of the `restrict`, and higher layers have no effect on it. Lower layers still compose. |

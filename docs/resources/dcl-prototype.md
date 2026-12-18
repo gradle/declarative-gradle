@@ -44,7 +44,7 @@ javaApplication {
 XDL has the goals of Declarative Gradle: build files that software developers read easily, flexibility for build engineers, and builds that tools can analyze fully.
 With DCL, the Gradle team learned how to reach these goals, and where they were harder to reach with the design of DCL.
 
-XDL keeps what worked in DCL:
+What worked in DCL is still in XDL:
 
 - Data-oriented configuration is the right direction for build files.
 - Tools are exact only with a schema.

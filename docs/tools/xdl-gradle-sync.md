@@ -99,7 +99,7 @@ The sync prints its result on standard output, as one line:
 ```
 
 When the sync cannot model one of the builds, it adds this text at the end of the parentheses: `; 1 build(s) skipped — could not be modelled`.
-The sync goes on with the other builds.
+The sync continues with the other builds.
 See [Skipped builds](#skipped-builds).
 
 ### What a sync writes
@@ -313,7 +313,7 @@ When the log has no reload, run the `xdl.refreshSchemas` command of the server t
 ### Skipped builds { #skipped-builds }
 
 The sync skips each build that it cannot model, for example a build whose root project Gradle cannot configure.
-The sync goes on, and counts the build in its result line: `; 1 build(s) skipped — could not be modelled`.
+The sync continues, and counts the build in its result line: `; 1 build(s) skipped — could not be modelled`.
 The language server provides no support for the files of a skipped build.
 
 The sync configures the builds in a lenient mode.

@@ -19,7 +19,7 @@ xdl-fmt --check settings.gradle.xdl app/build.gradle.xdl
 ```
 
 `xdl-fmt` reads the language of a file from its name: `.xdls` for a schema, `.xdl` for a configuration.
-For a file with another name, `xdl-fmt` reports an error, and goes on with the next file.
+For a file with another name, `xdl-fmt` reports an error, and continues with the next file.
 
 - With no option, `xdl-fmt` prints each file in the canonical format on standard output.
 - With `-w`, `xdl-fmt` rewrites each file that would change, and leaves the other files untouched.

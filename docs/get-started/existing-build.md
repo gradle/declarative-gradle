@@ -152,7 +152,7 @@ In the sample, `lib` still has its Kotlin build script, with the convention plug
 --8<-- "existing-build/lib/build.gradle.kts"
 ```
 
-## Where the code of your scripts goes { #script-code }
+## Where you put the code of your scripts { #script-code }
 
 For each kind of code of a Kotlin or Groovy script, here is its place in a build with XDL:
 

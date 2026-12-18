@@ -188,7 +188,7 @@ The sample plugin declares `root GreetingApp with Documented & Defaults { greeti
 A project file can contain only what the schemas declare for its root:
 
 - The properties of the root.
-  The properties of its traits go in the same body.
+  You write the properties of its traits in the same body.
 - Its nested records.
   For example, with `letterCase { upper true }`, you set the property of the root whose type is the record `case`.
 - The extensions that the root accepts.
@@ -360,7 +360,7 @@ The whole descriptor, not only its presets, is in [Write declarative plugins](pl
 
 ```
 
-To use a preset in a project, write the name of the preset where the root, the extension or the record of the preset goes.
+To use a preset in a project, write the name of the preset where you would write the root, the extension or the record of the preset.
 `friendlyGreeting` has a root as its head, so it can be the top-level block of a project file:
 
 ``` { .xdl .xdl-project title="greeter/build.gradle.xdl" }
@@ -373,8 +373,8 @@ In the project file, the preset is at the project layer, so it wins over the set
 A value that you write in the file would still win over the preset.
 See the [order of presets](../language/defaults.md#preset-priority).
 
-A preset whose head is a record goes where a value goes.
-A preset whose head is an extension goes where you activate the extension.
+For a preset whose head is a record, write its name where you would write a value.
+For a preset whose head is an extension, write its name where you activate the extension.
 To use both kinds, make three changes in the greeting sample.
 The zip of this section contains the sample with these changes.
 
@@ -395,7 +395,7 @@ Then add a project, `shouter`, to the `include` list of the settings file:
 
 ```
 
-In a project file, you write `shouting` where a `case` value goes, and `strictLinting` where you would write the `linting` block.
+In a project file, you write `shouting` where you would write a `case` value, and `strictLinting` where you would write the `linting` block.
 Last, write the project file of `shouter`, which uses both presets:
 
 ``` { .xdl .xdl-project title="shouter/build.gradle.xdl" }
