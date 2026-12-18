@@ -5,7 +5,7 @@ description: "How to migrate a build from Kotlin or Groovy scripts to XDL: the w
 # Migrate an existing build
 
 A Gradle version that includes XDL evaluates `settings.gradle.xdl` and `build.gradle.xdl` files.
-The [tools for editors and coding agents](../tools/distribution.md) ship in its distribution too.
+Its distribution also includes the [tools for editors and coding agents](../tools/distribution.md).
 You install the editor package for your editor separately, from the page of [IntelliJ IDEA](../tools/editors/intellij.md), [VS Code](../tools/editors/vscode.md), [Neovim](../tools/editors/neovim.md) or [Emacs](../tools/editors/emacs.md).
 
 To migrate an existing build to XDL:

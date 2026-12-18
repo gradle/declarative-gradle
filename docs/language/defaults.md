@@ -8,7 +8,7 @@ A [schema default](basics.md#required-defaulted-optional) is one fallback value 
 A Gradle build has more sources of defaults, such as its settings file and each of its plugins.
 For these sources, XDL has *composable defaults*, which the evaluator composes into the [effective definition](evaluation.md#effective-definition) of a configuration.
 They are defaults rules, which the evaluator uses wherever their head matches, and presets, which you invoke by name.
-In a [Gradle build](../gradle/integration.md), a declarative Gradle plugin ships defaults rules and presets in its [descriptor](../gradle/plugins.md).
+In a [Gradle build](../gradle/integration.md), the [descriptor](../gradle/plugins.md) of a declarative Gradle plugin contains defaults rules and presets.
 Gradle orders the rules in [the layers of defaults](../gradle/builds.md#defaults-and-their-layers) of a build.
 To invoke a preset in a Gradle project file, see [Presets: defaults invoked by name](../gradle/builds.md#presets).
 
@@ -321,7 +321,7 @@ In the configuration, you set `resources.cpu`, and append `-Xlog:gc` to `args`:
 </div>
 
 This example requires a host program with a `plugin` layer and a `settings` layer, such as Gradle.
-The Gradle plugin `com.acme.jvm` ships this rule in its descriptor:
+The descriptor of the Gradle plugin `com.acme.jvm` contains this rule:
 
 ``` { .xdl .xdl-descriptor title="com.acme.jvm.xdl (excerpt)" }
 --8<-- "language/defaults/merge/com.acme.jvm.xdl"

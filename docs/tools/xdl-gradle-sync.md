@@ -45,7 +45,7 @@ See [Install the agent skills](#install-skills).
 
 ### Find the program
 
-`xdl-gradle-sync` ships in the Gradle distribution, with the other [XDL tools](distribution.md).
+`xdl-gradle-sync` is in the Gradle distribution, with the other [XDL tools](distribution.md).
 The build must use a [Gradle version that includes XDL](../get-started/existing-build.md#wrapper).
 From the root of the build, add the tools of its Gradle installation to your `PATH`, and run the sync:
 

@@ -62,7 +62,7 @@ Convention plugin { #convention-plugin }
     See [When projects use convention plugins](get-started/existing-build.md#convention-plugins), and the pattern in the [Gradle user manual](https://docs.gradle.org/current/userguide/sharing_build_logic_between_subprojects.html#sec:sharing_logic_via_convention_plugins).
 
 Declarative plugin { #declarative-plugin }
-:   A Gradle plugin that ships a schema, a plugin descriptor and reactions.
+:   A Gradle plugin that contains a schema, a plugin descriptor and reactions.
     See [What a declarative plugin is](gradle/plugins.md#what-a-plugin-is).
 
 Defaults rule { #defaults-rule }
@@ -111,7 +111,7 @@ Host program { #host-program }
 
 Language server { #language-server }
 :   `xdl-lsp`, the program that provides the XDL support of the editors, such as completion and diagnostics.
-    It ships in the tools of the Gradle distribution.
+    It is one of the tools of the Gradle distribution.
     See [xdl-lsp](tools/xdl-lsp.md).
 
 Layer { #layer }

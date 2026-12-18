@@ -220,7 +220,7 @@ A plugin can expose this API in two ways:
   A project extension is also part of the DSL of Kotlin and Groovy build scripts, so you can use it in these build scripts.
 - **As a plugin type.**
   A [declarative plugin](plugins.md#what-a-plugin-is) is a `Plugin<Settings>`, so it is not a project plugin.
-  Instead, its reaction applies a project plugin that the declarative plugin ships.
+  Instead, its reaction applies a project plugin that the declarative plugin contains.
   This project plugin is a class that implements `Plugin<Project>` and has methods for other plugins.
   The reactions of other plugins find it with `context.getPlugins().withType(…)`.
   Gradle runs the action of `withType` when a reaction applies the plugin, or at once when the plugin is already applied.
@@ -326,7 +326,7 @@ Gradle builds and runs the program, which prints the greeting:
 
 ### Put a plugin on the classpath { #wrap-classpath }
 
-The plugins of Gradle, such as `java-library` and `application`, ship in the distribution.
+The plugins of Gradle, such as `java-library` and `application`, are in the distribution.
 A published plugin is a dependency of your plugin project.
 Declare it in the `dependencies { }` block of the `declarativePlugins` root, in the project file of your plugin project.
 See [Build of the plugin project](plugins.md#build-setup).

@@ -8,7 +8,7 @@ XDL has one canonical format.
 `xdl-fmt` formats `.xdls` and `.xdl` files to this format, from the shell.
 In editors, the [language server](xdl-lsp.md) formats files on a `textDocument/formatting` request.
 
-`xdl-fmt` ships next to the server, in the [tools of the Gradle distribution](distribution.md).
+`xdl-fmt` is next to the server, in the [tools of the Gradle distribution](distribution.md).
 
 ## Format files { #files }
 

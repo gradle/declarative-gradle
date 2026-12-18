@@ -57,7 +57,7 @@ Gradle, the [language server](../glossary.md#language-server) and the [playgroun
 
 XDL is one more syntax to learn.
 The tools for TOML or YAML do not read it.
-To offset this, the [language server and the formatter](../tools/distribution.md) ship in the Gradle distribution.
+To offset this, the Gradle distribution includes the [language server and the formatter](../tools/distribution.md).
 There are editor packages for IntelliJ IDEA, VS Code, Neovim and Emacs.
 
 ### Why not XML and XSD? { #xml-xsd }
@@ -84,7 +84,7 @@ XML also requires escapes in a file that you write by hand.
 
 XDL is one more syntax to learn.
 The tools for XML, such as XSD validators and XSLT processors, do not read it.
-To offset this, the [language server and the formatter](../tools/distribution.md) ship in the Gradle distribution.
+To offset this, the Gradle distribution includes the [language server and the formatter](../tools/distribution.md).
 There are editor packages for IntelliJ IDEA, VS Code, Neovim and Emacs.
 
 ### Is XDL only for Gradle? { #other-hosts }
@@ -161,12 +161,12 @@ For a rule that you invoke by its name in a project file, use a [preset](../lang
 ### How do I declare dependencies in XDL files? { #dependencies }
 
 With the properties that the schema of a declarative plugin declares for them, such as an `implementation` list.
-Gradle ships no shared schema for dependencies, so each declarative plugin declares its own.
+Gradle includes no shared schema for dependencies, so each declarative plugin declares its own.
 A reaction of the plugin reads them, and adds them to the configurations of the project.
 For an example, see [Migrate projects to XDL](../get-started/existing-build.md#projects).
 
 On the [Roadmap](roadmap.md#incubating), base schemas for dependencies are among the foundations of Gradle 10.0.
-With them, in your declarative plugins, you use the [schema types](../glossary.md#schema-type) for dependencies that Gradle ships, in place of a schema of your own.
+With them, in your declarative plugins, you use the [schema types](../glossary.md#schema-type) for dependencies that Gradle includes, in place of a schema of your own.
 
 ### Can I use my version catalog? { #version-catalogs }
 

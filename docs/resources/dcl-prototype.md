@@ -69,13 +69,13 @@ With DCL, the Gradle team also had three recurring problems:
 - **Plugin collaboration through build models.**
   For plugins to work together, DCL required a new Build Model API.
   The configuration and the collaboration used the same mechanism, so the complexity grew at each step.
-  Neither of them could ship without the other.
+  The Gradle team could release neither of them without the other.
   XDL is decoupled from the collaboration between plugins, and from Gradle too.
   Gradle is one use of the language.
   See [How XDL works in Gradle](../gradle/integration.md).
 
 XDL has no new way for the [build logic](../glossary.md#build-logic) of plugins to work together.
-The Gradle team deferred this work, to ship the configuration first.
+The Gradle team deferred this work, to release the configuration first.
 Plugins work together through their schemas and the Gradle API.
 See [Work with other plugins](../gradle/other-plugins.md).
 

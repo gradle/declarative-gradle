@@ -17,7 +17,7 @@ You write each part in one of two roles:
 - **Build authors** write the build definition: the settings file, `settings.gradle.xdl`, and a project file for each project, `build.gradle.xdl`.
   These files contain only data, in the [configuration language](../language/basics.md#two-languages), and no code.
 - **Plugin authors** write the build logic, in [declarative plugins](plugins.md).
-  A plugin ships a schema, a [plugin descriptor](../glossary.md#plugin-descriptor), and [reactions](../glossary.md#reaction) in JVM code.
+  A plugin contains a schema, a [plugin descriptor](../glossary.md#plugin-descriptor), and [reactions](../glossary.md#reaction) in JVM code.
   The schema declares the blocks and properties that the build files can contain.
 
 A role is about the work, not about the person.
@@ -147,7 +147,7 @@ With these schemas, the build is a [self-describing build](../glossary.md#self-d
 - Only the distribution includes XDL, so no plugin can add XDL to a Gradle version.
   A Gradle version that does not include XDL does not read `.gradle.xdl` files.
   To choose a version that includes XDL, see [Update the Gradle wrapper](../get-started/existing-build.md#wrapper).
-- The `declarative-plugins` plugin, which builds declarative plugins, also ships in the distribution.
+- The distribution also includes the `declarative-plugins` plugin, which builds declarative plugins.
   See [Build of the plugin project](plugins.md#build-setup).
 - Gradle has no roots of its own for project files, so plugins contribute all of them.
 - There are no published declarative plugins for Java, Kotlin or Android projects yet ([Roadmap](../resources/roadmap.md#2027)).

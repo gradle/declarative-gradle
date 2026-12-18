@@ -379,7 +379,8 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   "A build with XDL" is another concept, a build that uses XDL.
 - A Gradle *distribution* is the ZIP file of a Gradle version.
   A Gradle *installation* is a local folder of Gradle, such as the folder where the wrapper unpacks the distribution.
-  The tools ship in the distribution, and an editor starts them from an installation.
+  The distribution includes the tools, and an editor starts them from an installation.
+  Write "includes" or "is in the distribution", not "ships".
   Do not write "Gradle home" for an installation.
 - The *programs* are the four tools of `tools/bin/`: `xdl-fmt`, `xdl-gradle-sync`, `xdl-lsp` and `xdl-lsp-client`.
   The *tools* are these programs and the agent skills.
@@ -389,7 +390,7 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   The editors and coding agents read the schemas of these plugins, and the provenance of each value, with the tools of the Gradle distribution.
   Use the term for why coding agents work on a build that they were never trained on.
   Do not write "self-documenting build", because the description is more than the doc comments.
-- A *declarative plugin* is a Gradle plugin that ships a schema, a plugin descriptor and reactions.
+- A *declarative plugin* is a Gradle plugin that contains a schema, a plugin descriptor and reactions.
   On the language pages, it is also a *declarative Gradle plugin*, which names its host.
   The two names are for one concept.
 - A *project root* is a root for project files, such as `JavaLibrary`.

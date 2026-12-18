@@ -8,7 +8,7 @@ description: "How to validate .xdls and .xdl files, read the exports of the eval
 It runs from the command line, with no editor, and it never runs Gradle.
 An agent that uses the [agent skills](agents/skills.md) runs it, and you can run it in a terminal.
 
-`xdl-lsp-client` ships next to the server, in the [tools of the Gradle distribution](distribution.md).
+`xdl-lsp-client` is next to the server, in the [tools of the Gradle distribution](distribution.md).
 In a Gradle build, run [`xdl-gradle-sync`](xdl-gradle-sync.md) first, so that the server has the schemas of the plugins of the build.
 
 The program has eight commands:

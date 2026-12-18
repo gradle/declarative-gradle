@@ -4,7 +4,7 @@ description: "Traits and extensions, with which separate schemas compose: target
 
 # Traits and extensions
 
-With traits and extensions, schemas that their authors ship apart compose with each other.
+With traits and extensions, schemas that their authors publish apart compose with each other.
 [Declarative Gradle plugins](../gradle/plugins.md#what-a-plugin-is) use them to work together.
 Every body of a [root](basics.md#roots), a [record](types.md#records) or an extension accepts extensions, unless its declaration is [closed](#closed).
 To write configurations, read [Activation](#activation).

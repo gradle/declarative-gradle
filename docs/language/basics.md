@@ -47,7 +47,7 @@ A *host program* runs the evaluator on its configuration files, and gives it the
 The host program also orders the sources of defaults in [layers](defaults.md#layers).
 These programs are host programs:
 
-- Gradle, where declarative Gradle plugins ship schemas, and the files `settings.gradle.xdl` and `build.gradle.xdl` are configurations (see [How XDL works in Gradle](../gradle/integration.md));
+- Gradle, where declarative Gradle plugins contain schemas, and the files `settings.gradle.xdl` and `build.gradle.xdl` are configurations (see [How XDL works in Gradle](../gradle/integration.md));
 - the playground;
 - the tools, such as the [language server](../tools/xdl-lsp.md) and [`xdl-lsp-client`](../tools/xdl-lsp-client.md).
 

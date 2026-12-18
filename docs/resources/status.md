@@ -14,7 +14,7 @@ For what comes next, see the [Roadmap](roadmap.md).
 ## What works, and what does not { #works }
 
 You can write the settings file and the project files of a build in XDL, and write declarative plugins.
-The [language server](../glossary.md#language-server), the other tools and the agent skills ship in the [Gradle distribution](../tools/distribution.md).
+The [Gradle distribution](../tools/distribution.md) includes the [language server](../glossary.md#language-server), the other tools and the agent skills.
 
 There are no published declarative plugins for Java, Kotlin or Android projects.
 For such a project, you write declarative plugins in your build, to wrap the existing plugins.

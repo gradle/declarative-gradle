@@ -145,8 +145,8 @@ Add to it in this order, because the later snippets contain the properties that 
    See [Schema](../gradle/plugins.md#the-schema) and [Reactions](../gradle/plugins.md#reactions).
 2. Give a value to all the projects, in the `defaults` of the settings file.
    See [Defaults and their layers](../gradle/builds.md#defaults-and-their-layers).
-3. Ship defaults and a [preset](../glossary.md#preset), such as `friendlyGreeting`, in the [plugin descriptor](../glossary.md#plugin-descriptor).
-   See [Shipping defaults and presets](../gradle/plugins.md#defaults-and-presets).
+3. Add defaults and a [preset](../glossary.md#preset), such as `friendlyGreeting`, to the [plugin descriptor](../glossary.md#plugin-descriptor).
+   See [Defaults and presets of a plugin](../gradle/plugins.md#defaults-and-presets).
    Then use the preset in a project file.
    See [Presets](../gradle/builds.md#presets).
 

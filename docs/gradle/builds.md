@@ -103,9 +103,9 @@ In `pluginManagement`, you declare where Gradle finds the plugins of the setting
 
 - `id` is required.
 - `version` is optional.
-  Leave it out for a plugin from an included build, or for a plugin that ships in the distribution, such as `declarative-plugins`.
+  Leave it out for a plugin from an included build, or for a plugin of the distribution, such as `declarative-plugins`.
   In the settings file of a [plugin project](plugins.md#build-setup), you declare `declarative-plugins` with no version.
-  A plugin that ships in the distribution contributes its schema only when you declare it in the settings file.
+  A plugin of the distribution contributes its schema only when you declare it in the settings file.
 - `apply` is `true` by default.
   With `apply false`, the plugin is on the classpath, but Gradle does not apply it.
 
@@ -248,7 +248,7 @@ A higher layer wins over all the layers below it:
 | Priority | Layer | Where the values are set |
 | --- | --- | --- |
 | 1, the lowest | schema | The default that the `.xdls` schema declares, such as `greeting: String = "Hello"`. |
-| 2 | plugin | The rules that a plugin ships in its descriptor. Gradle uses them only when it applies the plugin. See [Write declarative plugins](plugins.md). |
+| 2 | plugin | The rules in the descriptor of a plugin. Gradle uses them only when it applies the plugin. See [Write declarative plugins](plugins.md). |
 | 3 | settings | The `settings { defaults [ … ] }` list, for the build. |
 | 4 | project | A `defaults [ … ]` list in a project file whose root carries the trait `Defaults`, as the `GreetingApp` root of the sample does. |
 | 5, the highest | config | A value that you write in a file. For a property with one value, it always wins. |
@@ -351,7 +351,7 @@ A defaults rule and a preset differ in where Gradle uses them:
 | Where Gradle uses it | Wherever it matches | Only where you invoke it |
 | Use it for | Values that all the matching projects share | Values that only some projects share |
 
-The sample plugin ships one preset, in its descriptor.
+The descriptor of the sample plugin contains one preset.
 The whole descriptor, not only its presets, is in [Write declarative plugins](plugins.md).
 
 ``` { .xdl .xdl-descriptor title="build-logic/src/main/xdl/com.example.greeting.xdl (excerpt)" }
@@ -469,4 +469,4 @@ For its output and its other exit codes, see [xdl-lsp-client](../tools/xdl-lsp-c
 Sync before the first validation, and again after a change of what Gradle resolves for the build, such as its plugins.
 The cases are in [When to re-sync](../tools/xdl-gradle-sync.md#when-to-re-sync).
 
-The two tools ship in the [tools of the Gradle distribution](../tools/distribution.md).
+The two tools are part of the [tools of the Gradle distribution](../tools/distribution.md).
