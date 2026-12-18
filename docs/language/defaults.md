@@ -101,7 +101,7 @@ In the labels of the table, `<layer>` names the layer of the rule:
 
 - A root or an extension has two names, and you can write either name in the head.
   `library { … }` and `Library { … }` match the same root, and the label names its block name.
-- A rule headed by an extension does not [activate](extensions.md#activation) the extension.
+- A rule whose head is an extension does not [activate](extensions.md#activation) the extension.
   The evaluator uses the defaults of the rule where you activate the extension.
 - An intersection names each trait once, and no record.
   `A & B` and `B & A` are the same head.
@@ -549,7 +549,7 @@ The evaluator applies a preset once at each position:
 
 - **An invocation of a preset that is already applied composes.**
   When you invoke the preset again at its position, only the body of the invocation counts.
-  The values of the bundle on top of the preset stay.
+  The values that the bundle sets in its invocation of the preset stay.
   `relaxedHot { thermals hot {} }` still has `upTo 30`, `fanSpeed 3` and `overshoot 2`.
   The base of a refining preset counts as applied too.
   Where `veryHot` is applied and you invoke `hot` again, `upTo 45` stays.
