@@ -253,3 +253,33 @@ XML also requires escapes in a file that you write by hand.
   Gradle, the language server and the playground run this evaluator, so your editor shows the values that Gradle uses.
 - **Escaping.** In an attribute value, and in text outside a `<![CDATA[…]]>` section, you escape `<` and `&`, so `?os=linux&arch=arm64` becomes `?os=linux&amp;arch=arm64`.
   In XDL, you write `"?os=linux&arch=arm64"` with no escape.
+
+### Why not Pkl, CUE or another typed configuration language? { #typed-configuration-languages }
+
+[Pkl](https://pkl-lang.org/), [CUE](https://cuelang.org/), [Dhall](https://dhall-lang.org/), [KCL](https://www.kcl-lang.io/) and [Nickel](https://nickel-lang.org/) are typed configuration languages, with schemas, validation, editor support and a formatter.
+They differ from XDL on what a build file can contain, on [layers](../language/defaults.md#layers) of defaults, and on extension points between plugins:
+
+- **Logic in build files.** Pkl is a programming language for configuration, with functions, recursion and imports.
+  In a Pkl build file, you can write the logic that computes a value.
+  Gradle would then have to stop an evaluation with a timeout.
+  CUE and Dhall are not Turing-complete, and in Dhall, an evaluation always ends.
+  Still, in their files, you can compute a value from other values.
+  KCL has functions that read files.
+  Nickel has functions and recursion, as Pkl does.
+  In XDL, a [configuration file](../language/basics.md#two-languages) contains only data, and the [build logic](../glossary.md#build-logic) is in plugins.
+- **Layers of defaults.** In Pkl, a module amends one parent, so the modules form a chain.
+  For the defaults of several plugins, Gradle would have to merge modules with rules of its own.
+  CUE has no overrides, by design.
+  Two different values in two files are a conflict, and a property with two different defaults has no value.
+  With CUE, the defaults of a plugin and of the settings file cannot form two layers below the value of a project.
+  In Dhall with `//`, and in KCL with `=`, the value of a later file takes precedence.
+  With these operators, the result depends on the order of the files.
+  Nickel has merge priorities, but you write the priority of a value in the file that contains the value.
+  In Nickel, a list replaces a list of a lower priority, and two different lists of one priority are an error.
+  In XDL, Gradle puts each source of defaults in a layer, and the evaluator records the [provenance](../glossary.md#provenance) of each value.
+- **Extensions of several plugins.** In Pkl, a class is closed by default, and has one parent.
+  In CUE, a definition that adds fields to another definition is closed, so the fields of one such definition are not allowed in another.
+  In Dhall, a record type is closed, and in KCL and Nickel, a record type is closed by default.
+  To use one of these languages, Gradle would have to generate one type that combines the additions of the plugins of each build.
+  In XDL, an [extension](../language/extensions.md) names its targets, as in `extension Linting for Documented`.
+  A body that is not closed accepts the extensions of several plugins.
