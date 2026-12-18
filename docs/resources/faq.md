@@ -1,5 +1,5 @@
 ---
-description: "Answers to common questions about XDL: why XDL, XDL in your build, declarative plugins, and the direction of Gradle."
+description: "Answers to common questions about XDL: why XDL, XDL in your build, declarative plugins, the direction of Gradle, and other formats and languages."
 ---
 
 # Frequently asked questions
@@ -55,11 +55,6 @@ XDL differs in three ways:
 In XDL, one evaluator implements traits, extensions and layers.
 Gradle, the [language server](../glossary.md#language-server) and the [playground](../playground.md) run this evaluator, so they apply the same rules to a file.
 
-XDL is one more syntax to learn.
-The tools for TOML or YAML do not read it.
-To offset this, the Gradle distribution includes the [language server and the formatter](../tools/distribution.md).
-There are editor packages for IntelliJ IDEA, VS Code, Neovim and Emacs.
-
 ### Why not XML and XSD? { #xml-xsd }
 
 XML with XSD is a mature pair.
@@ -81,11 +76,6 @@ XML also requires escapes in a file that you write by hand.
   Gradle, the language server and the playground run this evaluator, so your editor shows the values that Gradle uses.
 - **Escaping.** In an attribute value, and in text outside a `<![CDATA[…]]>` section, you escape `<` and `&`, so `?os=linux&arch=arm64` becomes `?os=linux&amp;arch=arm64`.
   In XDL, you write `"?os=linux&arch=arm64"` with no escape.
-
-XDL is one more syntax to learn.
-The tools for XML, such as XSD validators and XSLT processors, do not read it.
-To offset this, the Gradle distribution includes the [language server and the formatter](../tools/distribution.md).
-There are editor packages for IntelliJ IDEA, VS Code, Neovim and Emacs.
 
 ### Is XDL only for Gradle? { #other-hosts }
 
@@ -237,3 +227,16 @@ XDL is a new language, not a new version of DCL.
 DCL works in Gradle 9.
 On the [Roadmap](roadmap.md#incubating), Gradle 10.0 removes it.
 For what the Gradle team learned from it, and how XDL differs, see [DCL prototype](dcl-prototype.md).
+
+## Other formats and languages { #formats-and-languages }
+
+### Isn't XDL one more syntax to learn? { #one-more-syntax }
+
+Yes.
+Its blocks look like those of a Gradle build script, its lists like those of JSON, and its comments like those of many languages.
+To learn it, read [Language basics](../language/basics.md), and open its examples in the [playground](../playground.md), in your browser.
+
+To help you write it, the Gradle distribution includes the [language server](../glossary.md#language-server) and the [formatter](../tools/xdl-fmt.md).
+With the language server, your editor completes and validates XDL files, and shows the doc comments of the schemas.
+There are editor packages for IntelliJ IDEA, VS Code, Neovim and Emacs.
+For coding agents, the distribution includes [agent skills](../tools/agents/skills.md).
