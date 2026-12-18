@@ -254,6 +254,16 @@ XML also requires escapes in a file that you write by hand.
 - **Escaping.** In an attribute value, and in text outside a `<![CDATA[…]]>` section, you escape `<` and `&`, so `?os=linux&arch=arm64` becomes `?os=linux&amp;arch=arm64`.
   In XDL, you write `"?os=linux&arch=arm64"` with no escape.
 
+### Why not KDL? { #kdl }
+
+[KDL](https://kdl.dev/) is a document language whose nodes look like XDL blocks, as in `javaLibrary { javaVersion 17 }`.
+A KDL file contains only data, as a TOML, YAML or JSON file does.
+The three differences in [Why not TOML, YAML or JSON?](#toml-yaml-json) are true for KDL too.
+
+KDL has a schema language of its own, but its version 1.0.0, from 2021, has no defaults, and no way to extend another schema.
+A KDL value is a string, a number, a boolean or null, so you write a list as several arguments, or as child nodes.
+Neither KDL nor its schema language has layers of defaults.
+
 ### Why not Pkl, CUE or another typed configuration language? { #typed-configuration-languages }
 
 [Pkl](https://pkl-lang.org/), [CUE](https://cuelang.org/), [Dhall](https://dhall-lang.org/), [KCL](https://www.kcl-lang.io/) and [Nickel](https://nickel-lang.org/) are typed configuration languages, with schemas, validation, editor support and a formatter.
