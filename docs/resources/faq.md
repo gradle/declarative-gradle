@@ -27,7 +27,7 @@ See [Talk with the Gradle team](feedback.md#slack).
 - **Faster configuration.** Gradle compiles no script for an XDL file, so it configures the build faster on first use and after an [ABI change](../glossary.md#abi-change) to [build logic](../glossary.md#build-logic).
   See [Performance](../gradle/performance.md).
 
-### Why not an existing format, such as TOML or YAML? { #toml-yaml }
+### Why not TOML or YAML? { #toml-yaml }
 
 A build requires extension points between plugins, and [layers](../language/defaults.md#layers) of defaults with provenance.
 TOML and YAML, with JSON Schema, have neither.
@@ -57,6 +57,33 @@ Gradle, the [language server](../glossary.md#language-server) and the [playgroun
 
 XDL is one more syntax to learn.
 The tools for TOML or YAML do not read it.
+To offset this, the [language server and the formatter](../tools/distribution.md) ship in the Gradle distribution.
+There are editor packages for IntelliJ IDEA, VS Code, Neovim and Emacs.
+
+### Why not XML and XSD? { #xml-xsd }
+
+XML with XSD is a mature pair.
+Coding agents read and write it well.
+In XSD, two parts of the model of a build require extension points in the schema, or code in the [host program](../language/basics.md#two-languages).
+XML also requires escapes in a file that you write by hand.
+
+- **Extensions of several plugins.** In XSD, the content of an element accepts the elements of several plugins only at an extension point of its schema, such as a wildcard.
+  For example, the schema of the Maven `pom.xml` file declares the content of a plugin's `configuration` as a wildcard that validators skip.
+  An element has one type, so it cannot have the derived types of two independent plugins at once.
+  A wildcard accepts any global element of the namespaces that it allows, so a plugin author cannot choose where their elements are valid.
+  In XDL, an extension names its targets, as in `extension Linting for Documented`.
+  A body that is not [closed](../language/extensions.md#closed) accepts the extensions of several plugins, but two extensions with one [block name](../language/extensions.md#block-names) are both invalid in it.
+- **Layers of defaults.** In XSD, only the schema declares defaults.
+  For defaults from other files, a host program merges the XML files of a build with rules that it defines.
+  For example, Maven merges the plugin configuration of a parent and a child `pom.xml` file by the rules that attributes such as `combine.children="append"` name.
+  An editor that shows the effective definition requires the same rules.
+  In XDL, the evaluator composes the layers, and records the provenance of each value.
+  Gradle, the language server and the playground run this evaluator, so your editor shows the values that Gradle uses.
+- **Escaping.** In an attribute value, and in text outside a `<![CDATA[…]]>` section, you escape `<` and `&`, so `?os=linux&arch=arm64` becomes `?os=linux&amp;arch=arm64`.
+  In XDL, you write `"?os=linux&arch=arm64"` with no escape.
+
+XDL is one more syntax to learn.
+The tools for XML, such as XSD validators and XSLT processors, do not read it.
 To offset this, the [language server and the formatter](../tools/distribution.md) ship in the Gradle distribution.
 There are editor packages for IntelliJ IDEA, VS Code, Neovim and Emacs.
 
