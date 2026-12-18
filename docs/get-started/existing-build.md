@@ -145,8 +145,8 @@ With a `settings.gradle.xdl`, Gradle still runs the build scripts of the project
 Gradle applies their plugins as before, also the convention plugins of an included build that you list in `includedBuilds` of `settings.gradle.xdl`.
 You can migrate the projects to XDL one at a time, and keep the other projects in Kotlin or Groovy.
 You configure [declarative plugins](../glossary.md#declarative-plugin) only in XDL files, not in Kotlin or Groovy build scripts.
-A project that keeps its build script keeps its convention plugins until you migrate it to XDL.
-In the sample, `lib` keeps its Kotlin build script, with the convention plugin `strict-java-conventions` of `build-logic`:
+A project with a build script still has its convention plugins until you migrate it to XDL.
+In the sample, `lib` still has its Kotlin build script, with the convention plugin `strict-java-conventions` of `build-logic`:
 
 ``` { .kotlin title="lib/build.gradle.kts" }
 --8<-- "existing-build/lib/build.gradle.kts"

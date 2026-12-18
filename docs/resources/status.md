@@ -39,7 +39,7 @@ For each situation, here is when to use XDL:
   The wrapper of your build pins one Gradle version.
   You get a new XDL version only when you upgrade Gradle, and the language can differ in the new version.
 - The Gradle team releases the editor packages on their own schedule, apart from the releases of Gradle.
-  The language server that a package starts comes with the Gradle version of your build.
+  The editor starts the language server of the Gradle version of your build.
   IntelliJ IDEA reports a feature of the IntelliJ XDL plugin that the server of your build does not serve, or serves in another version.
   See [Newer editor packages](../tools/xdl-lsp.md#skew).
 - After an upgrade, run the build and the [sync](../glossary.md#sync) again, [install the agent skills again](../get-started/coding-agent.md#update-after-wrapper), and fix what Gradle and `xdl-gradle-sync` report.

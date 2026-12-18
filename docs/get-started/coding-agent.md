@@ -27,7 +27,7 @@ The first request of each path ends with the same steps, whatever your agent.
 The agent prints the folder of the XDL tools, then installs the skills into the build by running `xdl-gradle-sync skills`.
 The command copies the skills into the `.agents/skills` folder of the build.
 It also links them from `.claude/skills` with relative symbolic links, because Claude Code reads its skills there.
-The skills describe the Gradle version that the wrapper of the build names, and its version of XDL.
+The skills are for the Gradle version that the wrapper of the build names, and its version of XDL.
 Then the agent tells you how to reload the skills, because a running agent loads them only after you reload it or start it again.
 
 The skills are files of the build, not of your agent.
@@ -192,14 +192,14 @@ Then it tells you to copy the skill folders into `.claude/skills`, for Claude Co
 
 ## Update the skills after a change of the wrapper { #update-after-wrapper }
 
-The skills describe one Gradle version, and its version of XDL.
-After you or your agent change the wrapper to another version, the installed skills describe a Gradle version that the build does not use.
+The skills are for one Gradle version, and its version of XDL.
+After you or your agent change the wrapper to another version, the installed skills are for a Gradle version that the build does not use.
 
 With the version check of a [Gradle skill](../tools/agents/skills.md#skills), your agent compares the Gradle version in the skill with the version of the wrapper.
 It runs the check when it loads the skill, and again after a change of the wrapper in the session.
 When the versions differ, the agent stops, names both versions, and offers to install the skills again or to go on.
 When you accept the install, the agent runs `xdl-gradle-sync skills`, then asks you to reload it or start it again.
-`xdl-authoring` covers the version of XDL that the Gradle version of its distribution includes.
+`xdl-authoring` is for the version of XDL that the Gradle version of its distribution includes.
 It has no version check, but `xdl-gradle-sync skills` installs it again with the Gradle skills.
 
 !!! warning "An install deletes your changes to the skills"

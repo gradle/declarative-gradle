@@ -83,7 +83,7 @@ The program accepts only the commands and options of the table.
 !!! warning "Sync the root of the build"
 
     Give the folder that contains `settings.gradle.xdl`, not the folder of a subproject, which contains a `build.gradle.xdl`.
-    One sync at the root covers the root build, the builds that it includes and its `buildSrc`, except the [skipped builds](#skipped-builds).
+    One sync at the root writes the universes of the root build, the builds that it includes and its `buildSrc`, except the [skipped builds](#skipped-builds).
 
 From the root of the build, run:
 
