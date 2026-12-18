@@ -151,7 +151,7 @@ At the top level, a qualified block name names a root, and elsewhere a qualified
 | The head of a [preset](defaults.md#preset-heads) | A root, a record or an extension, by its qualified name. | `tools.Library { … }` |
 | A part of an [intersection of traits](defaults.md#heads), in the head of a defaults rule | A trait, by its qualified name. | `tools.Publishable & Testable { … }` |
 
-The two spellings follow from what you can name in each place.
+The two spellings follow from the declarations that you can name in each place.
 A configuration file starts with the block name of its root, so at the top level, you name a root by its block name.
 In the other places, you can also name a record or a trait, which has only a declared name.
 

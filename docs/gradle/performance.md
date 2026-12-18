@@ -55,7 +55,7 @@ In the chart, you see how long this step takes on the test build, with [Isolated
 For the Kotlin DSL, the bar is the model of the scripts alone.
 An IDE gets this model while it imports the build, so you wait at least this long.
 The Groovy DSL has no bar: Gradle has no model with the plugins of the build for its scripts.
-With the Groovy DSL, the IDE gets what it requires for the build files only from the import of the whole build, which takes {{ perf.first-ide-sync.groovy }} on a fresh checkout of the test build.
+With the Groovy DSL, the IDE gets the data that it requires for the build files only from the import of the whole build, which takes {{ perf.first-ide-sync.groovy }} on a fresh checkout of the test build.
 
 - **On a fresh checkout, the step is much shorter with XDL.**
   It takes {{ perf.build-file-assistance.xdl }}.

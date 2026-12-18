@@ -57,7 +57,7 @@ Run the `wrapper` task a second time, so that the new Gradle version also writes
 
 Commit the wrapper files.
 On each machine, the wrapper downloads this distribution at the first `./gradlew` command.
-For what else this version contains, see its [release notes][gradle-release-notes].
+For the other changes of this version, see its [release notes][gradle-release-notes].
 
 !!! tip "With a coding agent"
 

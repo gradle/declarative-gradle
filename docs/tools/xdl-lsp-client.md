@@ -154,12 +154,12 @@ It works only while the file is still the result of that edit, and requires no s
 | Operation | Arguments | What `edit` does |
 | --- | --- | --- |
 | `set` | `node`, `literal` | Sets a property, an element or an entry. It also writes the property and the blocks around it, when they are not in the file. |
-| `reset` | `node` | Deletes what is in the file for the node, so that the node has its inherited or default value again. |
+| `reset` | `node` | Deletes the value of the node from the file, so that the node has its inherited or default value again. |
 | `override` | `node` | Writes the inherited value into the file, so that the value stays the same when the defaults or the presets change. |
 | `add` | `node` | Writes an empty record, list or map, or `""`, for a property that has no value. |
 | `activate`, `deactivate` | `node`, an extension | Writes `name {}`, or deletes the activation in the file. |
-| `switchBranch` | `node`, `branch`, optional `literal` | Changes a union value to another branch, and keeps what fits. The answer contains `dropped` and `added`. |
-| `switchRoot` | `root`, with no `node` | Changes the top-level root of the file, and keeps what fits. |
+| `switchBranch` | `node`, `branch`, optional `literal` | Changes a union value to another branch, and keeps the values that fit. The answer contains `dropped` and `added`. |
+| `switchRoot` | `root`, with no `node` | Changes the top-level root of the file, and keeps the values that fit. |
 | `addElement` | `node` (a list), optional `literal`, `branch`, and `at` (`"start"` or `"end"`) or `index` | Adds an element. When the list inherits elements, it writes an `append` or a `prepend`. |
 | `addEntry` | `node` (a map), `key`, optional `literal` and `branch` | Adds or overrides an entry. When the map inherits entries, it writes a `put`. |
 | `removeElement` | `node` (an element or an entry) | Deletes an element or an entry in the file. For an inherited element or entry, it writes a `remove`. |

@@ -13,7 +13,7 @@ The definitions of the terms of XDL are in one place, in the [glossary](../gloss
     It validates the text and offers completions as you type, and formats a pane when you click its *format* button.
     Under a pair of the language pages, click *Open in playground* to open the pair in the playground.
     Look at the diagnostics and the [effective view](../playground.md#panes) as you change the text.
-    An example that requires several files has no such link, and its text names what it requires.
+    An example that requires several files has no such link, and its text names these files.
 
 ## Two languages { #two-languages }
 

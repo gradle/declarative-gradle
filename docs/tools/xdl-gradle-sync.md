@@ -71,7 +71,7 @@ xdl-gradle-sync help
 | --- | --- | --- |
 | `sync <build-dir>` | `--gradle-installation <dir>` | Configures the build through the Tooling API, and writes the universes and a new generation of the manifest. With its only option, `--gradle-installation`, the sync configures the build with another Gradle installation. By default, the sync uses the Gradle installation that contains it. |
 | `skills <project-dir>` | `--gradle-installation <dir>` | Installs the agent skills of the distribution into the build. It copies them into `<project-dir>/.agents/skills`, and links each from `<project-dir>/.claude/skills` with a relative symbolic link. It runs no Gradle. With `--gradle-installation`, it takes the skills from another Gradle installation. By default, it takes them from the installation that contains it, so they match the wrapper of the build. See [Install the agent skills](#install-skills). |
-| `show <build-dir>` | `--format tree` or `--format html`, and `-o` or `--output <file>` for the HTML page | Shows what the last sync found. By default, it prints a text tree on standard output. It only reads files, and runs no Gradle. |
+| `show <build-dir>` | `--format tree` or `--format html`, and `-o` or `--output <file>` for the HTML page | Shows the universes that the last sync found. By default, it prints a text tree on standard output. It only reads files, and runs no Gradle. |
 | `gc <build-dir>` | `--keep <N>`, 1 by default and at least 1, and `-n` or `--dry-run` | Deletes the generations of older syncs. It only works on files, and runs no Gradle. |
 | `help`, also `-h` or `--help` | None. | Prints the usage. |
 

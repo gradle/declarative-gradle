@@ -30,7 +30,7 @@ The distribution contains three skills, each a folder with a `SKILL.md` file:
 | Skill | What an agent does with it |
 | --- | --- |
 | `xdl-authoring` | Reads, writes and validates `.xdls` schemas and `.xdl` configurations, without Gradle. See [Language basics](../../language/basics.md). |
-| `xdl-gradle-authoring` | Reads and writes `settings.gradle.xdl` and `build.gradle.xdl` files. Tells where an effective value comes from, and what is available in a build. See [Configure a Gradle build](../../gradle/builds.md). |
+| `xdl-gradle-authoring` | Reads and writes `settings.gradle.xdl` and `build.gradle.xdl` files. Tells where an effective value comes from, and which roots and extensions a build can use. See [Configure a Gradle build](../../gradle/builds.md). |
 | `xdl-gradle-plugin-authoring` | Writes Gradle plugins that contribute XDL schemas, with their `.xdls` schema, [plugin descriptor](../../gradle/plugins.md#the-descriptor), [facades](../../gradle/plugins.md#generated-facades), [reactions](../../gradle/plugins.md#reactions) and build. See [Write declarative plugins](../../gradle/plugins.md). |
 
 Each Gradle version includes one version of the XDL language, and `xdl-authoring` covers the version that its distribution includes.

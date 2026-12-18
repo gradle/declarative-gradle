@@ -400,7 +400,7 @@ In its settings file, you request the plugin by its id and by the `version` of t
 You name the repository by a relative path, which Gradle resolves against the folder of the settings file.
 From `build/test-builds/greeting/`, the copy of the test build, `../../repo` is `build/repo`.
 
-In the test, you run `:app:greet` in the copy of the test build, and check what the task prints:
+In the test, you run `:app:greet` in the copy of the test build, and check the output of the task:
 
 ``` { .java title="src/test/java/com/example/greeting/GreetingPluginTest.java (excerpt)" }
 --8<-- "greeting-plugin/src/test/java/com/example/greeting/GreetingPluginTest.java"

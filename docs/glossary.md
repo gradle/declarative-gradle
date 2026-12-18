@@ -200,7 +200,7 @@ Self-describing build { #self-describing-build }
     Editors and coding agents both use the [tools](tools/distribution.md) of the Gradle distribution.
 
     Editors use the [language server](#language-server) to get the schemas of the build, and complete and validate the build files with them.
-    With the doc comments, the [provenance](#provenance) and the [effective definition](#effective-definition), they show what a property means and where its value comes from.
+    With the doc comments, the [provenance](#provenance) and the [effective definition](#effective-definition), they show the meaning of a property and where its value comes from.
 
     Agents use the same schemas and tools to answer questions on a build that they were never trained on.
     They change the build files with the [edit planner](#edit-planner), which plans structured edits, and refuses an edit with a new error.

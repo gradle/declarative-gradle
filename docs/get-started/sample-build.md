@@ -61,7 +61,7 @@ The Gradle wrapper of the build downloads a Gradle version that includes XDL.
 
     [xdl-gradle-sync](../tools/xdl-gradle-sync.md) provides the [schema universes](../glossary.md#schema-universe) of the build to your editor.
     For the details, see [In your editor](../gradle/integration.md#editor).
-    On its last line, `xdl-gradle-sync` prints `wrote ./.gradle/xdl/lsp/multiverse-v1.manifest`, then the counts of what the [sync](../glossary.md#sync) found.
+    On its last line, `xdl-gradle-sync` prints `wrote ./.gradle/xdl/lsp/multiverse-v1.manifest`, then the counts of the universes, the builds and the schema projects that the [sync](../glossary.md#sync) found.
 
     Without this step, your editor reports errors in the build files, because the [language server](../glossary.md#language-server) does not have the schema universes of the build.
 
