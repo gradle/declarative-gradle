@@ -863,13 +863,15 @@ a.xdl-footer__community:hover .xdl-hero__arrow { transform: translateX(4px); }
 }
 
 /* Proof strip: three numbers in one row, and in one column on a narrow screen. "Performance" has the same cards
-   (.xdl-proof--page). A number in the text of a card is a block above it, as on the home page. */
+   (.xdl-proof--page). The number of a card is at the top left, above its text, also where it is the first word of the
+   text, as on "Performance". The icon is at the top right, in the row of the number. */
 .xdl-band--proof { padding: 88px 0; }
 .md-typeset .xdl-band--proof h2 { margin: 0 0 40px; }
 .md-typeset .xdl-band--proof h2 + .xdl-lead { margin-top: -24px; }
 .md-typeset .xdl-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 @media (max-width: 760px) { .md-typeset .xdl-proof { grid-template-columns: minmax(0, 1fr); } }
 .md-typeset .xdl-proof__item {
+  position: relative;
   padding: 28px 24px;
   border: 1px solid var(--xdl-border);
   border-radius: var(--radius-lg);
@@ -886,7 +888,8 @@ a.xdl-footer__community:hover .xdl-hero__arrow { transform: translateX(4px); }
 }
 .md-typeset .xdl-proof__icon svg { width: 22px; height: 22px; }
 .md-typeset .xdl-proof p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--xdl-lead); }
-.md-typeset .xdl-proof strong { display: block; margin-bottom: 8px; font-size: 44px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: var(--xdl-heading); }
+.md-typeset .xdl-proof__item .xdl-proof__icon { position: absolute; top: 28px; right: 24px; margin: 0; }
+.md-typeset .xdl-proof strong { display: block; margin-bottom: 20px; font-size: 44px; font-weight: 800; line-height: 44px; letter-spacing: -0.02em; color: var(--xdl-heading); }
 /* "Data in build files": the schema, the project file and the effective definition, side by side. */
 .md-typeset .xdl-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 @media (max-width: 900px) { .md-typeset .xdl-trio { grid-template-columns: minmax(0, 1fr); } }
