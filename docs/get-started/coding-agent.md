@@ -5,9 +5,10 @@ description: "Requests with which your coding agent creates a build with XDL, ex
 # Start with a coding agent
 
 Your build is unique, with its own plugins and defaults, so your coding agent was never trained on it.
-Your agent still works on it, because the build is [self-describing](../glossary.md#self-describing-build).
-The schemas of its plugins contain the structure of its build files, the allowed values of their properties, and the [doc comments](../language/basics.md#comments) of these properties.
-Your agent reads these schemas, and where each value comes from, with the same [language server](../glossary.md#language-server) as your editor.
+Your agent still works on it, because it is a [self-describing build](../glossary.md#self-describing-build).
+The schemas of its plugins declare the blocks and properties of its build files, and the allowed values of these properties.
+Their [doc comments](../language/basics.md#comments) contain the meaning of each property.
+Your agent reads these schemas, and where each value is set, with the same [language server](../glossary.md#language-server) as your editor.
 
 Your coding agent can set up XDL for you.
 Choose a path of this page: create a new build, explore a sample build, or migrate an existing build.
@@ -26,7 +27,7 @@ The first request of each path ends with the same steps, whatever your agent.
 The agent prints the folder of the XDL tools, then installs the skills into the build by running `xdl-gradle-sync skills`.
 The command copies the skills into the `.agents/skills` folder of the build.
 It also links them from `.claude/skills` with relative symbolic links, because Claude Code reads its skills there.
-The skills describe the Gradle version that the wrapper of the build names, and its version of XDL.
+The skills are for the Gradle version that the wrapper of the build names, and its version of XDL.
 Then the agent tells you how to reload the skills, because a running agent loads them only after you reload it or start it again.
 
 The skills are files of the build, not of your agent.
@@ -133,7 +134,7 @@ You can give these requests in the starter build and in Acme Store.
 
 ### Explore the build { #ask-explore }
 
-Ask your agent how the build is configured, and where its values come from.
+Ask your agent how the build is configured, and where its values are set.
 The plugins of the build contribute the [roots](../glossary.md#root) and the [extensions](../glossary.md#extension) that you write in its build files.
 The agent gets its answers from the [language server](../glossary.md#language-server), which validates the build files against the same schemas as Gradle.
 
@@ -144,7 +145,7 @@ Which roots and extensions does this build make available, and which plugin cont
 The agent syncs the build with [`xdl-gradle-sync`](../tools/xdl-gradle-sync.md), then reads the declarations of its [schema universe](../glossary.md#schema-universe) with [`xdl-lsp-client catalog`](../tools/xdl-lsp-client.md#exports).
 
 ``` { .text .xdl-command .xdl-request title="Your agent" }
-Where does each value of the project file of <project> come from?
+Where is each value of the project file of <project> set?
 ```
 
 The agent reads the contributions to each property with `xdl-lsp-client explain`.
@@ -191,14 +192,14 @@ Then it tells you to copy the skill folders into `.claude/skills`, for Claude Co
 
 ## Update the skills after a change of the wrapper { #update-after-wrapper }
 
-The skills describe one Gradle version, and its version of XDL.
-After you or your agent change the wrapper to another version, the installed skills describe a Gradle version that the build does not use.
+The skills are for one Gradle version, and its version of XDL.
+After you or your agent change the wrapper to another version, the installed skills are for a Gradle version that the build does not use.
 
 With the version check of a [Gradle skill](../tools/agents/skills.md#skills), your agent compares the Gradle version in the skill with the version of the wrapper.
 It runs the check when it loads the skill, and again after a change of the wrapper in the session.
 When the versions differ, the agent stops, names both versions, and offers to install the skills again or to go on.
 When you accept the install, the agent runs `xdl-gradle-sync skills`, then asks you to reload it or start it again.
-`xdl-authoring` covers the version of XDL that the Gradle version of its distribution includes.
+`xdl-authoring` is for the version of XDL that the Gradle version of its distribution includes.
 It has no version check, but `xdl-gradle-sync skills` installs it again with the Gradle skills.
 
 !!! warning "An install deletes your changes to the skills"
@@ -224,6 +225,6 @@ When you commit the skills with the build, commit the skills that you installed 
 ## Where to go next { #where-next }
 
 - [Agent skills](../tools/agents/skills.md): what each skill does, and what the agent runs with it.
-- [Editor features](../tools/editors/features.md): follow the changes of your agent in your editor, and see where each value comes from.
+- [Editor features](../tools/editors/features.md): follow the changes of your agent in your editor, and see where each value is set.
 - [Create new builds](new-builds.md), [Explore a sample build](sample-build.md) and [Migrate an existing build](existing-build.md): the same paths, step by step, in a terminal.
 - [Configure a Gradle build](../gradle/builds.md): the settings file, the project files, and the layers of defaults.

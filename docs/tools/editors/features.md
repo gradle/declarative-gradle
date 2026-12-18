@@ -5,7 +5,7 @@ description: "The XDL features of the editors, such as diagnostics, completion, 
 # Editor features
 
 In each editor, the language server [`xdl-lsp`](../xdl-lsp.md) provides most of the XDL features.
-After a [sync](../../glossary.md#sync), the features work with each [declarative plugin](../../glossary.md#declarative-plugin) of your build, local or published, because your build is [self-describing](../../glossary.md#self-describing-build).
+After a [sync](../../glossary.md#sync), the features work with each [declarative plugin](../../glossary.md#declarative-plugin) of your build, local or published, because yours is a [self-describing build](../../glossary.md#self-describing-build).
 This page has a description of each feature.
 The keys and the commands differ from one editor to another.
 They are in the Features section of each editor page:
@@ -55,10 +55,10 @@ For the other editors, see the page of each editor.
 - **The Visual editor** <span class="xdl-tag xdl-tag--ok">IntelliJ IDEA</span>: IntelliJ IDEA shows a configuration as a tree, with controls to edit the values.
   See [Visual editor](intellij.md#visual-editor).
 
-## Where values come from { #where-values-come-from }
+## Where values are set { #where-values-are-set }
 
-The value of a property comes from your file, or from a default of one of the layers.
-With three features, the editor shows where the values come from.
+The value of a property is set in your file, or by a default of one of the layers.
+With three features, the editor shows where the values are set.
 
 ### Inlay hints { #inlay-hints }
 
@@ -86,7 +86,7 @@ For the files that contain the view, see [Commands](../xdl-lsp.md#commands).
 
 - **Chips:** next to each value, the editor shows a chip with the provenance of the value.
 - **Hover:** hover a value to read its provenance.
-- **Go to definition:** on a value, the editor opens the file and the line where the value comes from.
+- **Go to definition:** on a value, the editor opens the file and the line where the value is set.
   On a name, it opens the declaration of the name in its schema.
 - **The code lens of the view** <span class="xdl-tag xdl-tag--ok">IntelliJ IDEA</span> <span class="xdl-tag xdl-tag--ok">VS Code</span> <span class="xdl-tag xdl-tag--ok">Neovim</span>: at the top of the view, the editor shows the name of the configuration.
   When you run this code lens, the editor opens the configuration.

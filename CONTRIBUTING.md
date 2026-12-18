@@ -57,7 +57,7 @@ The facts of these pages, and the documented Gradle version, come from these sou
 | "Create new builds", and the starter build on "How XDL works in Gradle" and on the home page | The files in `snippets/init/`, which `./gradlew updateSnippets` copies from runs of `gradle init` of this version, and from a run of the starter build after the change of its `init` entry in `automation/snippets/build.gradle.xdl`. The effective definition of its project file, `snippets/playground/starter-app.effective.txt`, comes from the playground bundle. The story of a run of the build, with its prose, is in `snippets/starter-story.md`, which "How XDL works in Gradle" includes with the line `--8<-- "starter-story.md"`. Write the links of the story from `docs/`, as in `/glossary.md#facade`, so that they work from any page that includes it. The templates and the tests of `gradle init` are in gradle/gradle, under `platforms/software/build-init`. |
 | "Explore a sample build" | The files in `snippets/acme/`, which `./gradlew updateSnippets` copies or renders from [Acme Store](https://github.com/gradle/xdl-sample-build), the sample build. `snippets/sources.properties` names the tag of its release and the commit of the tag. |
 | "Start with a coding agent" | The files in `snippets/` that its requests include. The snippet build does not run the requests. After you change a request, run it with Claude Code on the starter build and on Acme Store. |
-| "Performance", and the numbers on the home page and on "xdl-gradle-sync" | `snippets/performance/report.json`, the copy of a report of `perf/gradle-configuration/measure.py` in gradle/xdl, which measures the test builds of [gradle/bt-performance-templates](https://github.com/gradle/bt-performance-templates). `./gradlew updateSnippets` writes the copy, and `snippets/performance/source.properties` names the commit and the path of the report. `snippets/performance.json` names the scenarios of the report that the site shows, and holds the size of the test build. |
+| "Performance", and the numbers on the home page and on "xdl-gradle-sync" | `snippets/performance/report.json`, the copy of a report of `perf/gradle-configuration/measure.py` in gradle/xdl, which measures the test builds of [gradle/bt-performance-templates](https://github.com/gradle/bt-performance-templates). `./gradlew updateSnippets` writes the copy, and `snippets/performance/source.properties` names the commit and the path of the report. `snippets/performance.json` names the scenarios of the report that the site shows, and contains the size of the test build. |
 | The pictures on "IntelliJ IDEA" | `docs/assets/editors/intellij/text-editor.png` and `visual-editor.png`, two assets of a release of the IntelliJ XDL plugin in gradle/xdl. The release workflow of the plugin takes them on Acme Store, the sample build. `snippets/editors/intellij.properties` names the tag of the release. |
 
 This file names no Gradle version, so it does not change with the documented Gradle version.
@@ -65,7 +65,7 @@ This file names no Gradle version, so it does not change with the documented Gra
 ## Update the snippets
 
 The files in `snippets/gradle/`, `snippets/acme/`, `snippets/init/` and `snippets/<sample>/` depend on the documented Gradle version, on Acme Store or on the samples.
-`./gradlew updateSnippets` writes them, and `snippets/sources.properties`, which holds this version, and the tag and the commit of Acme Store.
+`./gradlew updateSnippets` writes them, and `snippets/sources.properties`, which contains this version, and the tag and the commit of Acme Store.
 It also writes `snippets/playground/`, the effective definitions that the playground bundle returns for the pairs of `automation/playground/build.gradle.xdl`.
 It also writes `docs/assets/playground/xdl-playground-app.js`, the bundle of the playground, from gradle/xdl.
 `./gradlew check` checks that the committed files match what `updateSnippets` writes for this version and this commit.
@@ -80,7 +80,7 @@ It runs an example with several schema files or a layer on the XDL libraries of 
 `./gradlew updateSnippets` also writes `snippets/performance/`, the copy of a performance report of gradle/xdl, with the commit and the path of the report.
 `automation/performance/build.gradle.xdl` names the repository, a commit of it and the folder of the reports.
 `updateSnippets` takes the report of the last date at that commit, so the copy stays the same when gradle/xdl gets new commits.
-To take a new report, set this commit to a commit of gradle/xdl that holds the report.
+To take a new report, set this commit to a commit of gradle/xdl that contains the report.
 To update only this copy, run `./gradlew :automation:performance:updateSnippets`.
 Then run `mkdocs build --strict`, which fails when the new report lacks a scenario that `snippets/performance.json` names.
 Then read the pages that show performance numbers again, because a sentence about the old numbers can be false for the new ones.
@@ -107,7 +107,7 @@ When `updateSnippets` finds a newer Gradle version than the documented version, 
 Then the workflow opens a pull request, or updates the open pull request.
 When the snippet build fails on the new version, the workflow says so in the body of the pull request.
 Then fix the build in the branch of the pull request.
-While this branch holds the newest version, the workflow does not change it.
+While this branch contains the newest version, the workflow does not change it.
 When `updateSnippets` finds a newer version before the merge, the workflow resets the branch, and drops your commits.
 
 GitHub runs the workflows of a pull request that a workflow opens only after a maintainer clicks "Approve workflows to run" in its merge box.
@@ -176,7 +176,7 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   Each sample of this domain is a build in `samples/`.
   Its greeting plugin has the id `com.example.greeting`.
   The code of Acme Store appears only on "Explore a sample build".
-  "Wrap existing plugins" on "Work with other plugins" holds a link to that page, for the wrappers of a complete build.
+  "Wrap existing plugins" on "Work with other plugins" contains a link to that page, for the wrappers of a complete build.
   On the language pages, use the examples of the specification.
 - On the Gradle pages, include each XDL block from `snippets/`, so that the snippet build checks it.
   It comes from a sample, a variant, a build that `gradle init` writes, or a file that a sync of a sample writes.
@@ -199,12 +199,12 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
 - Give a pair the class `xdl-playground` when the playground evaluates its schema and its configuration as written, as in `<div class="grid pair xdl-playground" markdown>`.
   `hooks/playground_links.py` then writes the link *Open in playground* under the pair.
   Give no class to a pair that works only with other files or layers.
-  The strict build fails when a pair with the class does not hold one schema and then one configuration.
+  The strict build fails when a pair with the class does not contain one schema and then one configuration.
   The check fails when a pair with the class includes an example that the playground bundle cannot validate, such as an example with layers.
 - Give the same class to a picture of a build, such as the story of the starter build in `snippets/starter-story.md`, as in `<div class="xdl-picture xdl-playground" markdown>`.
   The hook then writes the link under the picture.
-  The link holds the only schema and the only project file of the picture.
-  The strict build fails when the picture does not hold one schema and one project file.
+  The link contains the only schema and the only project file of the picture.
+  The strict build fails when the picture does not contain one schema and one project file.
   List the two files in `pairs` of `automation/playground/build.gradle.xdl`, so that `./gradlew check` validates them with the playground bundle.
   With `effective` in the entry of the pair, `./gradlew updateSnippets` also writes the effective definition of the pair, a text tree, and `./gradlew check` compares it.
 - To change a file of a sample, edit it in `samples/<sample>/`, then run `./gradlew updateSnippets`.
@@ -216,7 +216,7 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   With `removes`, it deletes files of the build before it copies the files of the variant.
   For an example of both, see the variants of `existing-build`.
 - Put a "Download sample" button at the start of the section with the files of a sample.
-  When several sections of a page hold the files of one sample, put the button at the start of the first section.
+  When several sections of a page contain the files of one sample, put the button at the start of the first section.
   Repeat it at the start of a later section that a reader can reach directly, such as "Publish the plugin".
   Write it as `[Download sample](../samples/<name>.zip){ .md-button .md-button--primary .xdl-download .xdl-sample download="<name>.zip" }`, where `<name>` is the name of the root project of the sample.
   `hooks/sample_zips.py` builds the zip of each folder of `samples/`, except the variants, with the Gradle wrapper of `snippets/gradle/wrapper/`.
@@ -224,14 +224,14 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   The hook then builds `<name>-<variant>.zip`, the sample after the changes of the variant and of its `base` variants.
   Put the button for this zip at the start of that section, with the same label.
   On a page with the steps of one sample, such as "Migrate an existing build", label the button of each step "Download the result".
-  Its zip holds the build after the step.
+  Its zip contains the build after the step.
   Do not link to the folders of the samples on GitHub.
   "Explore a sample build" has an outlined button beside the clone, for the archive of Acme Store at the commit of the snippets.
   Its link is `[acme-zip]` of `snippets/acme/links.md`.
 - In the entry of a sample, the `command` is the command on the page, with the same options, such as `-q`.
 - To show the output of a tool of the distribution, such as `xdl-gradle-sync`, add a run to `toolRuns` in the entry of a sample.
   Its `command` is the command on the page.
-  For text piped into the tool, as in `printf '…' | xdl-fmt --lang xdl`, `command` is the tool and its arguments, and `stdin` holds the text.
+  For text piped into the tool, as in `printf '…' | xdl-fmt --lang xdl`, `command` is the tool and its arguments, and `stdin` is the text.
 - Start Java code at its class or its interface, without the `package` line and the imports, and add "(excerpt)" to its title.
   For a file of a sample, set `lines` in its entry in `automation/snippets/build.gradle.xdl`, such as `lines "10:"`.
   Show a generated facade with its `package` line and its imports, as the code generator writes them.
@@ -284,7 +284,7 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
 ### Admonitions
 
 - Pick the kind of an admonition from its content and from the text around it.
-  Each kind has one purpose and one color, so that the reader knows from the color what the box holds.
+  Each kind has one purpose and one color, so that the reader knows from the color what the box contains.
   Use only these four kinds:
   - `tip`: optional help for the task of the section, such as a shortcut, another way, a step to skip, or a page that explains more.
   - `note`: a fact that the reader needs to read the text around it right, such as a limit of its scope, an exception or a precise rule.
@@ -322,7 +322,7 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   A value that you write in a file is in `config`, the highest layer.
 - *Authority* is the order between two contributors of one layer, such as two plugins.
   Do not use it for the order of the layers, and do not write "tiers of authority".
-- The *priority* of a contribution comes from its layer, then from the authority of its contributor, then from the specificity of its rule.
+- The *priority* of a contribution depends on its layer, then on the authority of its contributor, then on the specificity of its rule.
   Write "priority" for this order, not "rank".
 - A property is *required*, *defaulted* or *optional*.
   A defaulted property has a schema default, written `= value` in its declaration.
@@ -347,7 +347,7 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   Use "plane" only for these.
 - The built-in type `default` is the type of a defaults rule.
   Do not write "quotation type".
-- The *provenance* of a value is where the value comes from.
+- The *provenance* of a value is where the value is set.
   The tools use this word in their options and their JSON, so do not write "origin".
   On the `xdl-lsp-client` page, the provenance of a node is its *source*, the term of the edit planner of gradle/xdl.
 - Gradle, the evaluator and the editor *validate* a file or a value against the schemas.
@@ -379,17 +379,18 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   "A build with XDL" is another concept, a build that uses XDL.
 - A Gradle *distribution* is the ZIP file of a Gradle version.
   A Gradle *installation* is a local folder of Gradle, such as the folder where the wrapper unpacks the distribution.
-  The tools ship in the distribution, and an editor starts them from an installation.
+  The distribution includes the tools, and an editor starts them from an installation.
+  Write "includes" or "is in the distribution", not "ships".
   Do not write "Gradle home" for an installation.
 - The *programs* are the four tools of `tools/bin/`: `xdl-fmt`, `xdl-gradle-sync`, `xdl-lsp` and `xdl-lsp-client`.
   The *tools* are these programs and the agent skills.
 - In prose, the skills of XDL are the *agent skills*.
   "XDL skills" stays only in the text of a request.
-- A *self-describing build* is a Gradle build whose build files are in XDL, and whose declarative plugins declare what these files can contain.
+- A *self-describing build* is a Gradle build whose build files are in XDL, and whose declarative plugins declare in schemas the blocks and properties that these files can contain.
   The editors and coding agents read the schemas of these plugins, and the provenance of each value, with the tools of the Gradle distribution.
   Use the term for why coding agents work on a build that they were never trained on.
   Do not write "self-documenting build", because the description is more than the doc comments.
-- A *declarative plugin* is a Gradle plugin that ships a schema, a plugin descriptor and reactions.
+- A *declarative plugin* is a Gradle plugin that contains a schema, a plugin descriptor and reactions.
   On the language pages, it is also a *declarative Gradle plugin*, which names its host.
   The two names are for one concept.
 - A *project root* is a root for project files, such as `JavaLibrary`.
@@ -404,7 +405,7 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   Where another server is near, such as the web server of a page, write "language server" each time.
 - Write *the IntelliJ XDL plugin* in full, also after a mention of IntelliJ IDEA.
 - On the IntelliJ IDEA page, *the IDE* is IntelliJ IDEA or Android Studio.
-  Name one of the two products there only for a fact that holds for that product only, such as its version.
+  Name one of the two products there only for a fact that is true for that product only, such as its version.
 - `xdl-fmt` writes a file in the *canonical format*.
   Do not write "canonical form" or "formatter-canonical".
 - XDL has "two languages", the schema language and the configuration language.
@@ -430,7 +431,7 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   The home page is not in `/llms.txt`, so it requires no description.
 - The hook writes a section of `/llms.txt` for each top-level section of the nav.
   When a top-level section of the nav starts with other sections, such as Documentation, the hook writes a section of `/llms.txt` for each of them.
-- `extra.llms` in `mkdocs.yml` holds the summary of `/llms.txt`, and the pages of its section "Optional".
+- `extra.llms` in `mkdocs.yml` contains the summary of `/llms.txt`, and the pages of its section "Optional".
   `/llms-full.txt` has no copy of these pages.
 
 ## Writing style
@@ -484,8 +485,8 @@ Check each of its statements against the [sources of truth](#sources-of-truth) b
 A wrong statement in a better sentence is still wrong.
 
 **2.3** Use an absolute, such as "every", "never", "always" or "nothing", only where the source states it with no exception.
-Otherwise, state the condition under which the statement holds.
-An absolute is false at its first exception, and the reader takes it to hold everywhere.
+Otherwise, state the condition under which the statement is true.
+An absolute is false at its first exception, and the reader takes it to be true everywhere.
 
 > Bad: "IntelliJ IDEA always starts the language server of the build."
 >
@@ -494,9 +495,9 @@ An absolute is false at its first exception, and the reader takes it to hold eve
 ### 3. Give a sentence one topic and at most 25 words
 
 **3.1** A sentence has one topic.
-It holds a fact and at most its reason or its consequence, with "because", "since", "so" or "so that".
+It contains a fact and at most its reason or its consequence, with "because", "since", "so" or "so that".
 A fact with its reason and its consequence makes two sentences.
-With three of them in one sentence, the reader holds all three before they understand any of them.
+With three of them in one sentence, the reader must remember all three before they understand any of them.
 
 **3.2** A sentence has at most 25 words.
 Count the words between the spaces.
@@ -504,11 +505,11 @@ A code span and an editor tag each count as one word.
 The label of a list item, such as **Diagnostics:**, does not count.
 In a list item or a table cell, count the words of each sentence apart from the text around it.
 Cut every word that adds nothing.
-In a long sentence, the reader holds its start in mind until its end.
+In a long sentence, the reader must remember its start until its end.
 ASD-STE100 has the same limit for a descriptive sentence.
 
-**3.3** When a sentence has more cases than it can hold, write the cases as a list.
-When no split fits a sentence, that place of the page holds too many facts.
+**3.3** When its cases make a sentence longer than 25 words, write the cases as a list.
+When no split fits a sentence, that place of the page contains too many facts.
 
 > Bad: "`updateSnippets` resolves the Gradle distribution and runs `gradle init` with it, then copies the Acme Store snippets from the commit that `-PacmeRef` names, and records that commit."
 >
@@ -522,7 +523,7 @@ Replace "So" with what fits its use:
 - for a consequence, one sentence with its cause, joined by "because" or "so", or only the consequence, when the reader understands it without its cause;
 - for an example, "For example";
 - for an instruction, the imperative, with its condition first;
-- for a summary of the sentences before it, a sentence with its new fact, or no sentence when it holds no new fact.
+- for a summary of the sentences before it, a sentence with its new fact, or no sentence when it contains no new fact.
 
 You can start a sentence with "Then" for a step that follows another step, as in the example of check 3.3.
 
@@ -550,8 +551,10 @@ A verb that names a search or a computation stays, as in "the evaluator finds th
 - an editor package.
 
 Such a thing can be the subject of a verb that names what is true of it, such as "has" or "contains".
-It can also be the subject of a relation that the language defines, such as "matches", "wins", "composes" or "seals".
+It can also be the subject of a relation that the language defines, such as "matches", "takes precedence over", "composes" or "seals".
 A schema declares its types, because a declaration is a term of the language.
+A defaults rule or a preset sets values for the definitions that it applies to.
+The operations of its body, such as `seed` and `append`, are still acts of the author, as in "you seed `tags`".
 Such a thing is never the subject of an act, such as "runs", "starts", "applies", "seeds", "shows" or "tells".
 Name the actor of the act instead.
 
@@ -707,7 +710,7 @@ At the link, the reader reaches the definition from the first use of the term.
 
 **10.1** Start a heading that names a topic with its noun, not with "The", "A" or "An".
 Write "Language server", not "The language server", and "Status of XDL", not "The status of XDL".
-The reader scans the headings by their first words, and "The" holds no information.
+The reader scans the headings by their first words, and "The" contains no information.
 
 **10.2** These checks are also for the title of an admonition.
 Keep the article in a heading or a title that is a sentence, such as "The playground requires JavaScript".

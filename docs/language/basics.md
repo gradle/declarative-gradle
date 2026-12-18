@@ -13,7 +13,7 @@ The definitions of the terms of XDL are in one place, in the [glossary](../gloss
     It validates the text and offers completions as you type, and formats a pane when you click its *format* button.
     Under a pair of the language pages, click *Open in playground* to open the pair in the playground.
     Look at the diagnostics and the [effective view](../playground.md#panes) as you change the text.
-    An example that requires several files has no such link, and its text names what it requires.
+    An example that requires several files has no such link, and its text names these files.
 
 ## Two languages { #two-languages }
 
@@ -22,7 +22,7 @@ The *schema language* is the language of `.xdls` files, which declare roots, [re
 The *configuration language* is the language of `.xdl` files, which contain values for the roots of these schemas.
 A configuration file contains only data, with no expressions and no functions.
 
-A configuration contains only what a schema declares, because the evaluator validates each of its values against the schemas.
+A configuration contains only the blocks and properties that a schema declares, because the evaluator validates each of its values against the schemas.
 In a configuration file, you cannot add a property or [activate](extensions.md#activation) an extension that no schema declares.
 You cannot change the type of a property either.
 
@@ -47,7 +47,7 @@ A *host program* runs the evaluator on its configuration files, and gives it the
 The host program also orders the sources of defaults in [layers](defaults.md#layers).
 These programs are host programs:
 
-- Gradle, where declarative Gradle plugins ship schemas, and the files `settings.gradle.xdl` and `build.gradle.xdl` are configurations (see [How XDL works in Gradle](../gradle/integration.md));
+- Gradle, where declarative Gradle plugins contain schemas, and the files `settings.gradle.xdl` and `build.gradle.xdl` are configurations (see [How XDL works in Gradle](../gradle/integration.md));
 - the playground;
 - the tools, such as the [language server](../tools/xdl-lsp.md) and [`xdl-lsp-client`](../tools/xdl-lsp-client.md).
 
@@ -148,7 +148,7 @@ The three states differ when you leave the property out of a definition.
 
 </div>
 
-The [effective definition](evaluation.md#effective-definition) of `server.xdl` contains the final value of each property, with its [provenance](evaluation.md#provenance), where the value comes from:
+The [effective definition](evaluation.md#effective-definition) of `server.xdl` contains the final value of each property, with its [provenance](evaluation.md#provenance), where the value is set:
 
 ``` { .text .xdl-effective title="Effective definition of server.xdl" }
 --8<-- "language/basics/server/server.xdl.effective.txt"
@@ -167,9 +167,9 @@ When you leave a property out, and no [defaults rule](defaults.md#rules) or [pre
 | `name: Type?` | Optional. | The property has no value, and no provenance. |
 
 - **Required.** The effective definition must contain a value for each required property.
-  This value can come from the configuration, a defaults rule or a preset.
+  This value can be set in the configuration, by a defaults rule or by a preset.
   The evaluator reports an error only when none of them contains a value for the property.
-- **Defaulted.** A value that you write wins over the schema default.
+- **Defaulted.** A value that you write takes precedence over the schema default.
 - **Optional.** `?` does not mark a type as nullable, as it does in Kotlin.
   The configuration language has no `null` value.
 - **`?` belongs to the property, not to its type.** A list or a map property can be optional, as in `tags: [String]?`.
@@ -188,7 +188,7 @@ With the schema `server.xdls`, `server {}` is an error, because it has no value 
 
     `port: Int? = 3` is a schema error, with the diagnostic `optional property 'port' cannot have a default value`.
     With a schema default, the value of the property is this default when you leave it out of a definition.
-    An optional property has no value when you leave it out of a definition, and no defaults rule or preset contains a value for it.
+    An optional property has no value when you leave it out of a definition, and no defaults rule or preset sets a value for it.
     Choose one.
 
 You cannot see in your configuration file whether a property is required, defaulted or optional, because its declaration is in the schema.

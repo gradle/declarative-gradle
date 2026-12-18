@@ -14,7 +14,7 @@ For what comes next, see the [Roadmap](roadmap.md).
 ## What works, and what does not { #works }
 
 You can write the settings file and the project files of a build in XDL, and write declarative plugins.
-The [language server](../glossary.md#language-server), the other tools and the agent skills ship in the [Gradle distribution](../tools/distribution.md).
+The [Gradle distribution](../tools/distribution.md) includes the [language server](../glossary.md#language-server), the other tools and the agent skills.
 
 There are no published declarative plugins for Java, Kotlin or Android projects.
 For such a project, you write declarative plugins in your build, to wrap the existing plugins.
@@ -39,7 +39,7 @@ For each situation, here is when to use XDL:
   The wrapper of your build pins one Gradle version.
   You get a new XDL version only when you upgrade Gradle, and the language can differ in the new version.
 - The Gradle team releases the editor packages on their own schedule, apart from the releases of Gradle.
-  The language server that a package starts comes with the Gradle version of your build.
+  The editor starts the language server of the Gradle version of your build.
   IntelliJ IDEA reports a feature of the IntelliJ XDL plugin that the server of your build does not serve, or serves in another version.
   See [Newer editor packages](../tools/xdl-lsp.md#skew).
 - After an upgrade, run the build and the [sync](../glossary.md#sync) again, [install the agent skills again](../get-started/coding-agent.md#update-after-wrapper), and fix what Gradle and `xdl-gradle-sync` report.

@@ -5,7 +5,7 @@ description: "How to migrate a build from Kotlin or Groovy scripts to XDL: the w
 # Migrate an existing build
 
 A Gradle version that includes XDL evaluates `settings.gradle.xdl` and `build.gradle.xdl` files.
-The [tools for editors and coding agents](../tools/distribution.md) ship in its distribution too.
+Its distribution also includes the [tools for editors and coding agents](../tools/distribution.md).
 You install the editor package for your editor separately, from the page of [IntelliJ IDEA](../tools/editors/intellij.md), [VS Code](../tools/editors/vscode.md), [Neovim](../tools/editors/neovim.md) or [Emacs](../tools/editors/emacs.md).
 
 To migrate an existing build to XDL:
@@ -57,7 +57,7 @@ Run the `wrapper` task a second time, so that the new Gradle version also writes
 
 Commit the wrapper files.
 On each machine, the wrapper downloads this distribution at the first `./gradlew` command.
-For what else this version contains, see its [release notes][gradle-release-notes].
+For the other changes of this version, see its [release notes][gradle-release-notes].
 
 !!! tip "With a coding agent"
 
@@ -145,14 +145,14 @@ With a `settings.gradle.xdl`, Gradle still runs the build scripts of the project
 Gradle applies their plugins as before, also the convention plugins of an included build that you list in `includedBuilds` of `settings.gradle.xdl`.
 You can migrate the projects to XDL one at a time, and keep the other projects in Kotlin or Groovy.
 You configure [declarative plugins](../glossary.md#declarative-plugin) only in XDL files, not in Kotlin or Groovy build scripts.
-A project that keeps its build script keeps its convention plugins until you migrate it to XDL.
-In the sample, `lib` keeps its Kotlin build script, with the convention plugin `strict-java-conventions` of `build-logic`:
+A project with a build script still has its convention plugins until you migrate it to XDL.
+In the sample, `lib` still has its Kotlin build script, with the convention plugin `strict-java-conventions` of `build-logic`:
 
 ``` { .kotlin title="lib/build.gradle.kts" }
 --8<-- "existing-build/lib/build.gradle.kts"
 ```
 
-## Where the code of your scripts goes { #script-code }
+## Where you put the code of your scripts { #script-code }
 
 For each kind of code of a Kotlin or Groovy script, here is its place in a build with XDL:
 
@@ -323,7 +323,7 @@ When all the projects of the convention plugin are in XDL, replace it:
 5. Delete the convention plugin.
 
 In the sample, `library.xdls` declares a property of the root `Library` for each of these values.
-In the settings file, the defaults rule contains the group and the Java release of every `library`, and the preset `strict` contains the compiler options:
+In the settings file, the defaults rule sets the group and the Java release of every `library`, and the preset `strict` sets the compiler options:
 
 <div class="grid pair" markdown>
 
@@ -366,7 +366,7 @@ The output stays the same:
 --8<-- "existing-build/variants/replaced/output.txt"
 ```
 
-For where each value of `lib` comes from, see [Getting provenance](../gradle/builds.md#provenance).
+For the provenance of each value of `lib`, see [Getting provenance](../gradle/builds.md#provenance).
 
 ## Where to go next { #where-next }
 

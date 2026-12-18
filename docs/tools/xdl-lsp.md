@@ -230,7 +230,7 @@ The language server has two commands, which an editor runs with `workspace/execu
 - With `xdl.showEffectiveDefinition`, *Show Effective Definition*, the server builds the [effective definition](../language/evaluation.md#effective-definition) of a document.
   Its argument is the URI.
 
-For what you see in the editor, see [Where values come from](editors/features.md#where-values-come-from).
+For what you see in the editor, see [Where values are set](editors/features.md#where-values-are-set).
 For each command, the server or the editor writes the output to a file under `.gradle/xdl/lsp/`.
 This folder is in the synced build that contains the document, or else in the workspace folder of the document.
 Then the server sends `window/showDocument`, and the editor opens the file.
@@ -249,7 +249,7 @@ Each editor shows these messages in a different place, and in some editors they 
 The server can also write its log to a file, with a command-line option or an environment variable:
 
 ```shell title="Terminal"
-xdl-lsp --log-file /tmp/xdl-lsp.log     # flag (wins), or:
+xdl-lsp --log-file /tmp/xdl-lsp.log     # flag (takes precedence), or:
 XDL_LSP_LOG_FILE=/tmp/xdl-lsp.log xdl-lsp
 ```
 
@@ -283,7 +283,7 @@ After an `xdl-gradle-sync sync`, look for lines like these:
       · plugin-sources ':build-logic schemas': 1 selector(s), 1 member(s)
 ```
 
-- The `manifest-watch:` lines come from the watch of the server.
+- The server writes the `manifest-watch:` lines as it watches the manifest.
   The server writes the `watching` line when the folder exists, so after the first sync.
 - When the editor requests a load, the server writes `multiverse: watched manifest changed — reloading universes`.
   After one sync, the server can write both lines.

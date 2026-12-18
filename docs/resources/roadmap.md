@@ -59,8 +59,8 @@ What to expect:
 What you can do:
 
 - Keep wrapping existing plugins in your build.
-- In your declarative plugins, use the [schema types](../glossary.md#schema-type) for dependencies that Gradle ships, in place of a schema of your own.
-  Today, Gradle ships no shared schema for dependencies, so each declarative plugin declares its own.
+- In your declarative plugins, use the [schema types](../glossary.md#schema-type) for dependencies that Gradle includes, in place of a schema of your own.
+  Today, Gradle includes no shared schema for dependencies, so each declarative plugin declares its own.
 - Use an entry of your version catalog as a dependency in any XDL file.
 - As a [plugin author](../glossary.md#plugin-author), start to publish declarative plugins, so that other builds can use them.
 

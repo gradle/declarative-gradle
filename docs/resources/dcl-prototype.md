@@ -44,11 +44,11 @@ javaApplication {
 XDL has the goals of Declarative Gradle: build files that software developers read easily, flexibility for build engineers, and builds that tools can analyze fully.
 With DCL, the Gradle team learned how to reach these goals, and where they were harder to reach with the design of DCL.
 
-XDL keeps what worked in DCL:
+What worked in DCL is still in XDL:
 
 - Data-oriented configuration is the right direction for build files.
 - Tools are exact only with a schema.
-  Completion, validation and edits come from the schema, not from guesses.
+  The tools base completion, validation and edits on the schema, not on guesses.
 - Defaults and conventions belong in the model, not in build scripts.
 - With DCL, the Gradle team found what plugins require to extend and compose their models.
   The [schema language](../language/basics.md#two-languages) of XDL has [traits and extensions](../language/extensions.md) for these requirements.
@@ -69,13 +69,13 @@ With DCL, the Gradle team also had three recurring problems:
 - **Plugin collaboration through build models.**
   For plugins to work together, DCL required a new Build Model API.
   The configuration and the collaboration used the same mechanism, so the complexity grew at each step.
-  Neither of them could ship without the other.
+  The Gradle team could release neither of them without the other.
   XDL is decoupled from the collaboration between plugins, and from Gradle too.
   Gradle is one use of the language.
   See [How XDL works in Gradle](../gradle/integration.md).
 
 XDL has no new way for the [build logic](../glossary.md#build-logic) of plugins to work together.
-The Gradle team deferred this work, to ship the configuration first.
+The Gradle team deferred this work, to release the configuration first.
 Plugins work together through their schemas and the Gradle API.
 See [Work with other plugins](../gradle/other-plugins.md).
 

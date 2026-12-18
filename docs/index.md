@@ -88,9 +88,9 @@ dependencies {
 
     ### Read your build at a glance
 
-    Just data, in the terms of your domain. Your editor shows where every value comes from.
+    Just data, in the terms of your domain. Your editor shows where every value is set.
 
-    [Where values come from&nbsp;<span class="xdl-hero__arrow">→</span>](tools/editors/features.md#where-values-come-from)
+    [Where values are set&nbsp;<span class="xdl-hero__arrow">→</span>](tools/editors/features.md#where-values-are-set)
 
 -   <span class="xdl-why__pillar">Reliability</span>
 
@@ -126,7 +126,7 @@ dependencies {
 
 ## Data in build files. Logic in plugins. { .xdl-center }
 
-<p class="xdl-lead xdl-center">A plugin declares the schema. Your project file contains the values. Gradle merges in the defaults and records where each value comes from.</p>
+<p class="xdl-lead xdl-center">A plugin declares the schema. Your project file contains the values. Gradle merges in the defaults and records where each value is set.</p>
 
 <div class="xdl-trio" markdown>
 
@@ -187,7 +187,7 @@ $ ./gradlew -q :app:greet
 
 <div class="xdl-engine">
 <div class="xdl-engine__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19A9 9 0 1 1 19.1 19"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1.5"/><path d="M12 5v1.5M6.5 9.5l1 .8M17.5 9.5l-1 .8"/></svg></span><strong>The same engine</strong><p>Your tasks, incremental builds, the build cache, the Configuration Cache and Isolated Projects work as before.</p></div>
-<div class="xdl-engine__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg></span><strong>The plugins you use</strong><p>Declarative plugins wrap the plugins of the Gradle ecosystem, so your build keeps them.</p></div>
+<div class="xdl-engine__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg></span><strong>The plugins you use</strong><p>Declarative plugins wrap the plugins of the Gradle ecosystem, so your build still uses them.</p></div>
 <div class="xdl-engine__item"><span class="xdl-proof__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg></span><strong>Code when you need it</strong><p>When a build needs logic, you write it in a plugin, in Java or Kotlin.</p></div>
 </div>
 
@@ -201,7 +201,7 @@ $ ./gradlew -q :app:greet
 
 ## Built for coding agents
 
-<p class="xdl-lead">Your build is unique, with its own plugins and defaults, and your agent was never trained on it. That does not matter, because your build is self-describing. Your agent reads the schemas of its plugins, and where each value comes from. The Gradle distribution includes agent skills and tools for XDL.</p>
+<p class="xdl-lead">Your build is unique, with its own plugins and defaults, and your agent was never trained on it. That does not matter, because yours is a self-describing build. Your agent reads the schemas of its plugins, and where each value is set. The Gradle distribution includes agent skills and tools for XDL.</p>
 
 </div>
 

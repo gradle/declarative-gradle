@@ -9,7 +9,7 @@ Tell the Gradle team what works for you, what does not, and what you miss.
 The Gradle team looks for answers to these questions in particular:
 
 - As a [build author](../glossary.md#build-author), what stops you from migrating a project to XDL?
-- As a [plugin author](../glossary.md#plugin-author), could you ship a declarative plugin with the API of `org.gradle.api.xdl`?
+- As a [plugin author](../glossary.md#plugin-author), could you publish a declarative plugin with the API of `org.gradle.api.xdl`?
 - Whatever your role, do the editors and the tools work in your environment?
 
 The answers to common questions are in [Frequently asked questions](faq.md).

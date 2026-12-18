@@ -5,7 +5,7 @@ description: "How to author a declarative plugin: its schema, plugin descriptor,
 # Write declarative plugins
 
 As a [plugin author](../glossary.md#plugin-author), you write the [build logic](../glossary.md#build-logic) of a build in declarative plugins.
-A declarative Gradle plugin ships a schema, a descriptor and stateless reactions.
+A declarative Gradle plugin contains a schema, a descriptor and stateless reactions.
 [Build authors](../glossary.md#build-author) configure its [roots](../glossary.md#root) in XDL.
 The plugin reads the [effective definition](../glossary.md#effective-definition) through generated, typed facades.
 Its reactions contain the build logic, as ordinary JVM code that uses the ordinary Gradle API.
@@ -38,7 +38,7 @@ Each part has its role:
 
 </div>
 
-Gradle has no roots of its own for project files, so every root of a project file comes from a plugin.
+Gradle has no roots of its own for project files, so every root of a project file is in the schema of a plugin.
 The code generator reads the descriptor to register the plugin and bind its reactions.
 A reaction reads the effective definition, and configures Gradle through its public API, for example with tasks.
 XDL is the language of the configuration, not the language of the plugin's code.
@@ -63,7 +63,7 @@ The schema of the sample plugin contains five declarations:
 - an extension for the settings, `SiteInfo`.
 
 Beside it is a project file that contains values for the root.
-Up to [Shipping defaults and presets](#defaults-and-presets), the files on this page are files of the greeting sample, a complete build.
+Up to [Defaults and presets of a plugin](#defaults-and-presets), the files on this page are files of the greeting sample, a complete build.
 The exceptions are the two files of the Kotlin plugin project from `gradle init`, and the excerpt of `Reaction.java`.
 
 <div class="grid pair" markdown>
@@ -95,7 +95,7 @@ Some points to note:
 - **Lists compose.**
   `tags: [String]?` is a list property.
   A list cannot have a default in the schema, because the literals of the schema language are scalars only.
-  Instead, a `defaults` rule of the settings file contains the value of the list for each project whose root matches its head.
+  Instead, a `defaults` rule of the settings file sets the value of the list for each project whose root matches its head.
   In the sample, you seed `tags ["demo"]` in the settings file, and append to it in `app/build.gradle.xdl`.
   The reaction reads the composed list.
   See [Lists and maps compose](builds.md#lists-maps-compose).
@@ -110,7 +110,7 @@ Roots and block names are in [Language basics](../language/basics.md#roots), and
 
 Beside the schema is the *plugin descriptor*.
 It is a configuration file, not a schema, of the `PluginDescriptor` root of the bootstrap schema.
-Its top-level block name is `plugin`, and the plugin id comes from its file name:
+Its top-level block name is `plugin`, and the plugin id is its file name without `.xdl`:
 
 ``` { .xdl .xdl-descriptor title="build-logic/src/main/xdl/com.example.greeting.xdl" }
 
@@ -135,7 +135,7 @@ The descriptor has four roles:
     A nested class is `:a.b.Outer.Inner`, not its binary name with `$`.
 3. **Defaults and presets of the plugin layer.**
     The `defaults [ … ]` list and the `presets [ … ]` map contain conventions for every build where Gradle applies the plugin.
-    See [Shipping defaults and presets](#defaults-and-presets).
+    See [Defaults and presets of a plugin](#defaults-and-presets).
 4. **Plugin dependencies.**
     An optional `plugins [ "com.example.base", … ]` list contains the ids of the plugins that this plugin depends on.
     The sample plugin depends on no other plugin, so its descriptor has no such list.
@@ -144,7 +144,7 @@ The descriptor has four roles:
     - When Gradle applies your plugin, it also applies this plugin, and the plugins that its descriptor lists.
     - Its defaults lose to yours where they conflict.
       This is the authority of your plugin.
-      Your defaults also win over the defaults of the plugins of their lists.
+      Your defaults also take precedence over the defaults of the plugins of their lists.
     - Your presets can reference or refine its presets.
       This applies only to the plugins of your own list, not to the plugins of their lists.
     - Its reactions run before yours.
@@ -152,7 +152,7 @@ The descriptor has four roles:
     Between two plugins in a cycle of dependencies, there is no order of authority and no order of reactions.
     For when to write such a list, see [Work with other plugins](other-plugins.md#depend).
     Each id must be the id of a plugin on the dependency classpath of your plugin, or of another descriptor of the same project.
-    When both exist, the other descriptor wins.
+    When both exist, the other descriptor takes precedence.
 
 The code generator validates the descriptor against all the schemas of the plugin.
 It fails the build of the plugin on a wrong structure, an unknown trait or an unknown property.
@@ -161,7 +161,7 @@ It fails the build of the plugin on a wrong structure, an unknown trait or an un
 
 Without tests or publishing, the build of the plugin project can be declarative too.
 For tests or publishing, you write its build script in Kotlin or Groovy, as in [Test the plugin](#test).
-A built-in plugin, `declarative-plugins`, ships in the Gradle distribution.
+The Gradle distribution includes a built-in plugin, `declarative-plugins`.
 In the `settings.gradle.xdl` file of the plugin project, you declare it, and in its `build.gradle.xdl` file, you use the `declarativePlugins` root.
 For a plugin with reactions in Java, the setup is only these two files:
 
@@ -181,9 +181,9 @@ For a plugin with reactions in Java, the setup is only these two files:
 
 </div>
 
-The reaction of the `DeclarativePlugins` root applies `java-library`, `java-gradle-plugin` and the `xdl-gradle-plugin`, which ships in the distribution.
+The reaction of the `DeclarativePlugins` root applies `java-library`, `java-gradle-plugin` and the `xdl-gradle-plugin`, which is in the distribution.
 With these plugins, Gradle generates the code, compiles the facades and registers the plugin.
-The plugin id, its registration, its schemas, its reaction bindings, its defaults and its presets come from `src/main/xdl/` only.
+The plugin id, its registration, its schemas, its reaction bindings, its defaults and its presets are in `src/main/xdl/` only.
 `java-gradle-plugin` and `xdl-gradle-plugin` add a `gradleApi()` dependency for your reactions, which includes the XDL APIs for reactions.
 
 To use libraries in your plugin, declare them in the root, in a `dependencies { }` block.
@@ -195,7 +195,7 @@ See [Structure of settings.gradle.xdl](builds.md#settings-structure).
 To write the reactions in Kotlin, use `declarativePluginsKotlin { }`.
 This project root is the same as `declarativePlugins { }`, with a Kotlin toolchain.
 In the settings file, you also declare the `embedded-kotlin` plugin, which puts the Kotlin toolchain of the Gradle version on the classpath of the build.
-The Kotlin compiler and its libraries come from a repository, so you declare a repository in the settings file too.
+Gradle downloads the Kotlin compiler and its libraries from a repository, so you declare a repository in the settings file too.
 Gradle resolves the `embedded-kotlin` plugin from the Gradle Plugin Portal, so with a mirror, you also declare `pluginManagement.repositories`.
 When you run `gradle init --type kotlin-gradle-plugin --dsl xdl`, Gradle writes these two files.
 See [Create new builds](../get-started/new-builds.md#plugin-project).
@@ -325,14 +325,14 @@ These are the conventions:
 | A refinement type, such as `type Port = Int where …` | A Java record with one component, such as `record Port(int value)`. Two `Port` values with the same `value` are equal, but a `Port` is never equal to a `Timeout`. `toString` returns `Port[value=8080]`. Two facades are equal only when they are the same instance. A `Symbol` refinement to a set of symbols is a Java `enum`. |
 | A transparent alias, such as `type Tags = [Symbol]` | No Java type. A property of this type has the type that the alias stands for. |
 
-## Shipping defaults and presets { #defaults-and-presets }
+## Defaults and presets of a plugin { #defaults-and-presets }
 
 Through the `defaults [ … ]` list of the descriptor, the plugin contributes conventions in the plugin layer of the [layers of defaults](builds.md#defaults-and-their-layers).
 Gradle uses these defaults only in the builds where it applies the plugin.
-For a property with one value, the value that a build author writes always wins over them.
-In the plugin layer, the defaults of a plugin win over the defaults of the plugins that its `plugins [ … ]` list contains.
+For a property with one value, the value that a build author writes always takes precedence over them.
+In the plugin layer, the defaults of a plugin take precedence over the defaults of the plugins that its `plugins [ … ]` list contains.
 
-Through the `presets [ … ]` map, the plugin ships presets, which are rules with a name that build authors invoke.
+Through the `presets [ … ]` map, the plugin contributes presets, which are rules with a name that build authors invoke.
 
 - The names of presets are API.
   In builds that you do not control, build authors invoke a preset by its name.
@@ -345,7 +345,7 @@ Through the `presets [ … ]` map, the plugin ships presets, which are rules wit
 For the side of the build that uses the plugin, see [Configure a Gradle build](builds.md#defaults-and-their-layers).
 For where to invoke presets, see its [Presets](builds.md#presets) section.
 The heads of rules, the composition of lists and maps, and the order of values are in [Defaults and presets](../language/defaults.md).
-With the [tools for provenance](builds.md#provenance), build authors can find where each value comes from.
+With the [tools for provenance](builds.md#provenance), build authors can find where each value is set.
 
 ## Test the plugin { #test }
 
@@ -400,7 +400,7 @@ In its settings file, you request the plugin by its id and by the `version` of t
 You name the repository by a relative path, which Gradle resolves against the folder of the settings file.
 From `build/test-builds/greeting/`, the copy of the test build, `../../repo` is `build/repo`.
 
-In the test, you run `:app:greet` in the copy of the test build, and check what the task prints:
+In the test, you run `:app:greet` in the copy of the test build, and check the output of the task:
 
 ``` { .java title="src/test/java/com/example/greeting/GreetingPluginTest.java (excerpt)" }
 --8<-- "greeting-plugin/src/test/java/com/example/greeting/GreetingPluginTest.java"

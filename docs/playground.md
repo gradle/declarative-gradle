@@ -30,7 +30,7 @@ For the terms of the samples, such as trait and extension, see the [glossary](gl
   The block `fast {}` is an invocation of the preset `fast`.
 - **The effective view:** the [effective definition](language/evaluation.md#effective-definition) of the configuration, written as a `.xdl` file in the canonical format.
   With *Show Effective Definition*, your editor opens the same view.
-  See [Where values come from](tools/editors/features.md#where-values-come-from).
+  See [Where values are set](tools/editors/features.md#where-values-are-set).
 
 The playground shows the diagnostics of a pane under it.
 Click a diagnostic to select its range in the text.
@@ -38,13 +38,13 @@ When you click the *format* button of a pane, or press `Alt+Shift+F`, the playgr
 
 ## Provenance in the effective view { #provenance }
 
-A chip at the right of a line has the [provenance](language/evaluation.md#provenance) of a value on this line, which is where the value comes from.
+A chip at the right of a line has the [provenance](language/evaluation.md#provenance) of a value on this line, which is where the value is set.
 Its label is short, such as `@ config` or `@ schema default`.
 Hover a chip to read the full provenance, and the position of the source, such as `config.xdl:4:17`.
-Click a chip to select the text that the value comes from.
+Click a chip to select the text where the value is set.
 Click the name of a property to select its declaration in the schema.
 
-In the playground, all the defaults rules and presets come from the configuration pane.
+In the playground, all the defaults rules and presets are in the configuration pane.
 Their provenance names one [layer](language/defaults.md#layers), `playground`, as in the chip `@ playground default`.
 
 ## Share a snippet { #share }

@@ -40,7 +40,7 @@ The one-off sample has a greeting plugin, whose reaction registers a `greet` tas
 Now you add one-off build logic to this build, a `farewell` task in `app`.
 Gradle runs a reaction for each value of the [schema type](../glossary.md#schema-type) that you bind it to.
 Such a value can be a [root](../glossary.md#root), or an [extension](../glossary.md#extension) that you activate in a project file.
-The logic goes in a new reaction, bound to an extension that you declare in the schema and activate in `app`:
+You write the logic in a new reaction, bound to an extension that you declare in the schema and activate in `app`:
 
 1. In the schema of the plugin, declare an extension for the logic.
     An extension with no property is valid.

@@ -17,8 +17,8 @@ You write each part in one of two roles:
 - **Build authors** write the build definition: the settings file, `settings.gradle.xdl`, and a project file for each project, `build.gradle.xdl`.
   These files contain only data, in the [configuration language](../language/basics.md#two-languages), and no code.
 - **Plugin authors** write the build logic, in [declarative plugins](plugins.md).
-  A plugin ships a schema, a [plugin descriptor](../glossary.md#plugin-descriptor), and [reactions](../glossary.md#reaction) in JVM code.
-  The schema declares what the build files can contain.
+  A plugin contains a schema, a [plugin descriptor](../glossary.md#plugin-descriptor), and [reactions](../glossary.md#reaction) in JVM code.
+  The schema declares the blocks and properties that the build files can contain.
 
 A role is about the work, not about the person.
 A software developer is mostly a build author, and the author of a published plugin is a plugin author.
@@ -40,14 +40,14 @@ Any build with XDL has the same pieces as the starter build.
 <figure class="xdl-figure">
 <svg class="xdl-diagram" viewBox="0 0 680 500" role="img" aria-labelledby="xdl-build-title xdl-build-desc">
 <title id="xdl-build-title">The pieces of a Gradle build with XDL</title>
-<desc id="xdl-build-desc">A declarative plugin, local to the build or published, contains a schema, a plugin descriptor and reactions. The schema declares what build files can contain. The descriptor lists the reactions, and contains defaults and presets. The build files, settings.gradle.xdl and a build.gradle.xdl for each project, contain only data. Gradle reads the schemas, the reactions and the defaults from the plugins, and the data from the build files. It validates the build files, composes their effective definitions, then runs the reactions, which configure the projects with their tasks and dependencies.</desc>
+<desc id="xdl-build-desc">A declarative plugin, local to the build or published, contains a schema, a plugin descriptor and reactions. The schema declares the blocks and properties that build files can contain. The descriptor lists the reactions, and contains defaults and presets. The build files, settings.gradle.xdl and a build.gradle.xdl for each project, contain only data. Gradle reads the schemas, the reactions and the defaults from the plugins, and the data from the build files. It validates the build files, composes their effective definitions, then runs the reactions, which configure the projects with their tasks and dependencies.</desc>
 <defs><marker id="xdl-head-build" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M2 1L8 5L2 9"/></marker></defs>
 <rect class="group" x="40" y="36" width="280" height="244" rx="16"/>
 <text class="t" x="60" y="66">Declarative plugin</text>
 <text class="s" x="300" y="66" text-anchor="end">Local or published</text>
 <rect class="node plugin" x="60" y="84" width="240" height="52" rx="8"/>
 <text class="t" x="180" y="106" text-anchor="middle">Schema (.xdls)</text>
-<text class="s" x="180" y="125" text-anchor="middle">What build files can contain</text>
+<text class="s" x="180" y="125" text-anchor="middle">Blocks and properties of build files</text>
 <rect class="node plugin" x="60" y="148" width="240" height="52" rx="8"/>
 <text class="t" x="180" y="170" text-anchor="middle">Plugin descriptor</text>
 <text class="s" x="180" y="189" text-anchor="middle">Reactions, defaults, presets</text>
@@ -100,7 +100,7 @@ Gradle runs the tasks of the projects as in any Gradle build, with [incremental 
     A build with XDL works with the [Configuration Cache](https://docs.gradle.org/current/userguide/configuration_cache.html) and with [Isolated Projects](https://docs.gradle.org/current/userguide/isolated_projects.html).
     A build file contains only data, so it contains no code that configures another project.
     Gradle passes each reaction only the project that it configures.
-    When your reactions configure only that project, the build stays ready for Isolated Projects.
+    When your reactions configure only that project, the build remains compatible with Isolated Projects.
     When Gradle creates a build with `gradle init`, it turns on the Configuration Cache for that build.
 
 </div>
@@ -133,13 +133,13 @@ The [language server](../glossary.md#language-server) of your editor never runs 
 It reads the schemas of a build under `.gradle/xdl/`.
 [xdl-gradle-sync](../tools/xdl-gradle-sync.md#what-it-does) configures the build once, and writes them there.
 Then, as you type, the server validates the build files against the same schemas as Gradle, and offers completions.
-With *Explain Value at Cursor* and *Show Effective Definition*, the editor shows where each value comes from.
-See [Where values come from](../tools/editors/features.md#where-values-come-from).
+With *Explain Value at Cursor* and *Show Effective Definition*, the editor shows where each value is set.
+See [Where values are set](../tools/editors/features.md#where-values-are-set).
 Run the sync again when the plugins of the build change.
 See [When to re-sync](../tools/xdl-gradle-sync.md#when-to-re-sync).
 
-Your coding agent reads the same schemas, and where each value comes from, with [`xdl-lsp-client`](../tools/xdl-lsp-client.md).
-With these schemas, the build is [self-describing](../glossary.md#self-describing-build), so your agent works with plugins that it was never trained on.
+Your coding agent reads the same schemas, and where each value is set, with [`xdl-lsp-client`](../tools/xdl-lsp-client.md).
+With these schemas, the build is a [self-describing build](../glossary.md#self-describing-build), so your agent works with plugins that it was never trained on.
 
 ## What the distribution includes, and what you provide { #what-the-distribution-includes }
 
@@ -147,7 +147,7 @@ With these schemas, the build is [self-describing](../glossary.md#self-describin
 - Only the distribution includes XDL, so no plugin can add XDL to a Gradle version.
   A Gradle version that does not include XDL does not read `.gradle.xdl` files.
   To choose a version that includes XDL, see [Update the Gradle wrapper](../get-started/existing-build.md#wrapper).
-- The `declarative-plugins` plugin, which builds declarative plugins, also ships in the distribution.
+- The distribution also includes the `declarative-plugins` plugin, which builds declarative plugins.
   See [Build of the plugin project](plugins.md#build-setup).
 - Gradle has no roots of its own for project files, so plugins contribute all of them.
 - There are no published declarative plugins for Java, Kotlin or Android projects yet ([Roadmap](../resources/roadmap.md#2027)).

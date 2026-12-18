@@ -1,6 +1,6 @@
 # Declarative Gradle with XDL
 
-This repository holds the source of [declarative.gradle.org](https://declarative.gradle.org/), the website of XDL, the eXtensible Data Language.
+This repository contains the source of [declarative.gradle.org](https://declarative.gradle.org/), the website of XDL, the eXtensible Data Language.
 
 With XDL, build authors write only data, such as versions and dependencies, in the configuration language (`.xdl` files).
 Plugin authors declare the types of this data in the schema language (`.xdls` files).
@@ -51,7 +51,7 @@ The CI workflows use Python 3.12.
 4. Open <http://127.0.0.1:8000/>.
    When you save a change, the server builds the site again and reloads the page.
 
-The `.devcontainer/` folder holds a development container with Python 3.12, and the Java 25 that `./gradlew` requires.
+The `.devcontainer/` folder contains the definition of a development container with Python 3.12, and the Java 25 that `./gradlew` requires.
 When it creates the container, your editor runs `pip3 install -r requirements.txt` in it.
 
 ## Change the site

@@ -145,8 +145,8 @@ Add to it in this order, because the later snippets contain the properties that 
    See [Schema](../gradle/plugins.md#the-schema) and [Reactions](../gradle/plugins.md#reactions).
 2. Give a value to all the projects, in the `defaults` of the settings file.
    See [Defaults and their layers](../gradle/builds.md#defaults-and-their-layers).
-3. Ship defaults and a [preset](../glossary.md#preset), such as `friendlyGreeting`, in the [plugin descriptor](../glossary.md#plugin-descriptor).
-   See [Shipping defaults and presets](../gradle/plugins.md#defaults-and-presets).
+3. Add defaults and a [preset](../glossary.md#preset), such as `friendlyGreeting`, to the [plugin descriptor](../glossary.md#plugin-descriptor).
+   See [Defaults and presets of a plugin](../gradle/plugins.md#defaults-and-presets).
    Then use the preset in a project file.
    See [Presets](../gradle/builds.md#presets).
 
@@ -195,7 +195,7 @@ For these project roots, see [Build of the plugin project](../gradle/plugins.md#
 
 ## Where to go next { #where-next }
 
-- [Where values come from](../tools/editors/features.md#where-values-come-from): the provenance of each value of a build file, in your editor.
+- [Where values are set](../tools/editors/features.md#where-values-are-set): the provenance of each value of a build file, in your editor.
 - [Configure a Gradle build](../gradle/builds.md): the settings file, the project files, and the layers of defaults.
 - [Write declarative plugins](../gradle/plugins.md): change the schema and the reaction of the plugin.
 - [Explore a sample build](sample-build.md): a larger build that is configured fully in XDL.

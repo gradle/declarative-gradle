@@ -45,7 +45,7 @@ See [Install the agent skills](#install-skills).
 
 ### Find the program
 
-`xdl-gradle-sync` ships in the Gradle distribution, with the other [XDL tools](distribution.md).
+`xdl-gradle-sync` is in the Gradle distribution, with the other [XDL tools](distribution.md).
 The build must use a [Gradle version that includes XDL](../get-started/existing-build.md#wrapper).
 From the root of the build, add the tools of its Gradle installation to your `PATH`, and run the sync:
 
@@ -71,7 +71,7 @@ xdl-gradle-sync help
 | --- | --- | --- |
 | `sync <build-dir>` | `--gradle-installation <dir>` | Configures the build through the Tooling API, and writes the universes and a new generation of the manifest. With its only option, `--gradle-installation`, the sync configures the build with another Gradle installation. By default, the sync uses the Gradle installation that contains it. |
 | `skills <project-dir>` | `--gradle-installation <dir>` | Installs the agent skills of the distribution into the build. It copies them into `<project-dir>/.agents/skills`, and links each from `<project-dir>/.claude/skills` with a relative symbolic link. It runs no Gradle. With `--gradle-installation`, it takes the skills from another Gradle installation. By default, it takes them from the installation that contains it, so they match the wrapper of the build. See [Install the agent skills](#install-skills). |
-| `show <build-dir>` | `--format tree` or `--format html`, and `-o` or `--output <file>` for the HTML page | Shows what the last sync found. By default, it prints a text tree on standard output. It only reads files, and runs no Gradle. |
+| `show <build-dir>` | `--format tree` or `--format html`, and `-o` or `--output <file>` for the HTML page | Shows the universes that the last sync found. By default, it prints a text tree on standard output. It only reads files, and runs no Gradle. |
 | `gc <build-dir>` | `--keep <N>`, 1 by default and at least 1, and `-n` or `--dry-run` | Deletes the generations of older syncs. It only works on files, and runs no Gradle. |
 | `help`, also `-h` or `--help` | None. | Prints the usage. |
 
@@ -83,7 +83,7 @@ The program accepts only the commands and options of the table.
 !!! warning "Sync the root of the build"
 
     Give the folder that contains `settings.gradle.xdl`, not the folder of a subproject, which contains a `build.gradle.xdl`.
-    One sync at the root covers the root build, the builds that it includes and its `buildSrc`, except the [skipped builds](#skipped-builds).
+    One sync at the root writes the universes of the root build, the builds that it includes and its `buildSrc`, except the [skipped builds](#skipped-builds).
 
 From the root of the build, run:
 
@@ -99,7 +99,7 @@ The sync prints its result on standard output, as one line:
 ```
 
 When the sync cannot model one of the builds, it adds this text at the end of the parentheses: `; 1 build(s) skipped — could not be modelled`.
-The sync goes on with the other builds.
+The sync continues with the other builds.
 See [Skipped builds](#skipped-builds).
 
 ### What a sync writes
@@ -162,7 +162,7 @@ It becomes stale only when that composition changes, so run `sync` again in thes
     The server loads it after a sync, or on its `xdl.refreshSchemas` command.
     A universe lists one by one, as members, only what Gradle resolves for the build: the bootstrap schema, and the schemas from binary jars.
 
-A diagnostic that you cannot explain, on a root that is not valid or an unknown property, can come from a missing or stale manifest.
+A diagnostic that you cannot explain, on a root that is not valid or an unknown property, can mean a missing or stale manifest.
 A new sync is step 2 of the [order of diagnosis](#troubleshooting) below.
 
 ## Inspecting state: show and gc { #inspecting-state }
@@ -207,7 +207,7 @@ When it shows a correct tree, the manifest is fine, so the cause is probably a m
 See [Troubleshooting](#troubleshooting).
 
 The [export commands of `xdl-lsp-client`](xdl-lsp-client.md#exports) read the same manifest, and print more information.
-They print the effective values and their provenance, what a file can use, and the `.gradle.xdl` files of the build.
+They print the effective values and their provenance, the declarations that a file can use, and the `.gradle.xdl` files of the build.
 
 ### gc: delete older generations
 
@@ -313,7 +313,7 @@ When the log has no reload, run the `xdl.refreshSchemas` command of the server t
 ### Skipped builds { #skipped-builds }
 
 The sync skips each build that it cannot model, for example a build whose root project Gradle cannot configure.
-The sync goes on, and counts the build in its result line: `; 1 build(s) skipped — could not be modelled`.
+The sync continues, and counts the build in its result line: `; 1 build(s) skipped — could not be modelled`.
 The language server provides no support for the files of a skipped build.
 
 The sync configures the builds in a lenient mode.
@@ -323,7 +323,7 @@ The sync fails on an error in the settings file of the root build.
 ### Version skew
 
 The sync and the language server of one Gradle distribution always use the same format for the universe files.
-Skew is possible only when the server comes from somewhere else:
+Skew is possible only when the server is not the one of the Gradle distribution:
 
 - a server on `PATH`;
 - the server bundled in the IntelliJ XDL plugin;

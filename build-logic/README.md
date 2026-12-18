@@ -1,6 +1,6 @@
 # The site build
 
-`build-logic/` holds the four declarative plugins of the build of this site:
+`build-logic/` contains the four declarative plugins of the build of this site:
 
 - `local.snippets` writes and checks the snippets, the files in `snippets/` that the pages include.
   It also checks the playground samples.
@@ -13,8 +13,8 @@
   To run it, see [`CONTRIBUTING.md`](../CONTRIBUTING.md#check-the-external-links).
 
 Gradle applies the four plugins from the `plugins` list of `settings.gradle.xdl`.
-`automation/snippets/build.gradle.xdl` holds the `snippets` block, `automation/playground/build.gradle.xdl` holds the `playgroundSamples` block, and `automation/language/build.gradle.xdl` holds the `languageExamples` block.
-`automation/performance/build.gradle.xdl` holds the `performanceReport` block, and `automation/links/build.gradle.xdl` holds the `links` block.
+`automation/snippets/build.gradle.xdl` contains the `snippets` block, `automation/playground/build.gradle.xdl` contains the `playgroundSamples` block, and `automation/language/build.gradle.xdl` contains the `languageExamples` block.
+`automation/performance/build.gradle.xdl` contains the `performanceReport` block, and `automation/links/build.gradle.xdl` contains the `links` block.
 The `playgroundSamples` and `languageExamples` blocks carry the trait `NodeRuntime`, and a defaults rule of `settings.gradle.xdl` gives its Node.js version to both.
 The tasks resolve the paths of the repository, such as `snippets/` and `docs/`, from the root of the repository.
 A task that checks committed files runs after the tasks that write them, but does not depend on them.
@@ -42,7 +42,7 @@ You configure the sources of the snippets in the `snippets` block of `automation
 The plugin writes every file in `snippets/`, except `performance.json`, the files in `performance/`, and the two shell snippets `tools-path.sh` and `tools-on-path.sh`.
 In `snippets/gradle/wrapper/`, it writes the Gradle wrapper of the documented version, from a run of `gradle wrapper`.
 For a local installation, this run does not test the URL of the distribution, because the nightly of its version can be gone.
-The zips of the samples hold this wrapper, and `hooks/sample_zips.py` builds them during `mkdocs build`.
+The zips of the samples contain this wrapper, and `hooks/sample_zips.py` builds them during `mkdocs build`.
 The plugin renders the file tree of Acme Store from the files of its commit in git, not from the working tree of the clone.
 For a variant, the plugin starts from the sample, or from the variant that its `base` names.
 Then it deletes the paths of the `removes` of the variant, and copies the files of the variant over the result.
@@ -57,7 +57,7 @@ Gradle reads this version when it plans the tasks, so the plugin resolves the Gr
 It takes `xdl-playground-app.js` out of the zip of the module, and minifies it with the Closure Compiler of the `playground` block, in `SIMPLE` mode.
 When no repository has the module at the XDL version of the documented Gradle, pass a checkout of gradle/xdl with `--include-build`.
 The plugin shares the minified bundle with `:automation:language`, through a variant with the usage `xdl-playground-bundle-minified`.
-With `-PgradleInstallation` or `-PgradleVersion`, the variant holds the bundle of `updateSnippets`, and else the bundle of `check`.
+With `-PgradleInstallation` or `-PgradleVersion`, the variant contains the bundle of `updateSnippets`, and else the bundle of `check`.
 Gradle then takes its project `:xdl-playground-app-bundle` in place of the module, whatever the version.
 
 Two builds of the bundle from one commit can differ in the order of the interfaces of some classes, which the Kotlin/JS compiler writes.
@@ -77,7 +77,7 @@ Two builds of the bundle from one commit can differ in the order of the interfac
 - a tool run of a sample does not exit with the code in `automation/snippets/build.gradle.xdl`;
 - `xdl-fmt --check` fails on an XDL snippet that the plugin writes;
 - an XDL snippet that the plugin writes does not parse;
-- the `lib/` folder of the documented Gradle holds no `xdl-*.jar`, or `xdl-*.jar` of several versions;
+- the `lib/` folder of the documented Gradle contains no `xdl-*.jar`, or `xdl-*.jar` of several versions;
 - no repository and no included build has the module of the playground bundle at the XDL version of the documented Gradle.
 
 `xdl-fmt --check` runs on the snippets, not on the whole files of the `gradle init` runs, because only the snippets are on the pages.
@@ -134,7 +134,7 @@ For each run, it writes into `snippets/language/<page>/<example>/`, or into its 
 
 ### Descriptors
 
-The `example.properties` of an example holds the exceptions to these conventions, with these keys:
+The `example.properties` of an example contains the exceptions to these conventions, with these keys:
 
 | Key | Meaning |
 | --- | --- |
@@ -147,8 +147,8 @@ The `example.properties` of an example holds the exceptions to these conventions
 | `canonical=false` | The files of the example are not in the canonical format, on purpose. |
 
 `excerpt`, `effective`, `layer` and `document` can name a file of a variant, as in `layer.invoke/workspace.xdl=settings`.
-The layer and the document name of a file of the example hold in its variants too.
-`messages.<variant>=true` and `canonical.<variant>=false` hold for one variant.
+The layer and the document name of a file of the example also apply to its variants.
+`messages.<variant>=true` and `canonical.<variant>=false` apply to one variant.
 
 ### Runs
 
@@ -192,7 +192,7 @@ So the bundle and the XDL libraries have one XDL version, and `checkSnippets` pr
 You configure the source of the report in the `performanceReport` block of `automation/performance/build.gradle.xdl`.
 `build-logic/src/main/xdl/performance.xdls` declares this block, with a doc comment on each property.
 The block names the repository of the reports, a ref of it, and its folder of the reports.
-This folder holds a folder for each measurement, named after its date, with a `report.json`.
+This folder contains a folder for each measurement, named after its date, with a `report.json`.
 
 `updateSnippets` clones the repository into `automation/performance/build/`, and takes the report of the last date at the ref.
 It copies the report byte for byte.
@@ -236,14 +236,14 @@ It skips `snippets/performance/report.json` too, because the pages show the numb
 A URL starts at `http://` or `https://`.
 It ends before whitespace, `<`, `>`, a quote, a backtick, `]`, or a `)` that no `(` of the URL matches.
 A final `.`, `,`, `;`, `:`, `!` or `?` is not a part of the URL.
-A location is in the file that holds the URL, such as a file of `snippets/`.
+A location is in the file that contains the URL, such as a file of `snippets/`.
 
 A line of `links.txt` is `path:line:column`, a tab, then the URL.
 The column starts at 1, and the lines are sorted by location.
 
 ### The lists
 
-`build-logic/src/main/xdl/links.xdls` declares the `links` block, which holds three lists of base URLs:
+`build-logic/src/main/xdl/links.xdls` declares the `links` block, which contains three lists of base URLs:
 
 - `allowed`: `checkExternalLinks` requests each URL under these base URLs, and fails when one does not work.
 - `unchecked`: the task allows these URLs, and requests none of them, such as `http://localhost:8080`.

@@ -39,7 +39,7 @@ Without its defaults, the settings file of the sample has the name of the build,
 
 ```
 
-The schemas of the build come from the settings file.
+You choose the schemas of the build in the settings file.
 The plugins that you declare in it contribute [roots](../language/basics.md#roots), and [traits and extensions](../language/extensions.md).
 Gradle validates each project file of the build against them, and the rest of the settings file too.
 An included build, such as `build-logic`, has a settings file and schemas of its own.
@@ -90,7 +90,7 @@ It is a file of the greeting sample, which is a complete build.
 
 ### `pluginManagement`
 
-In `pluginManagement`, you declare where the plugins of the settings come from.
+In `pluginManagement`, you declare where Gradle finds the plugins of the settings.
 
 - Each entry of `repositories` is a built-in symbol, `:gradlePluginPortal` or `:mavenCentral`, or a Maven URL as a string.
   A list can contain both kinds.
@@ -103,9 +103,9 @@ In `pluginManagement`, you declare where the plugins of the settings come from.
 
 - `id` is required.
 - `version` is optional.
-  Leave it out for a plugin from an included build, or for a plugin that ships in the distribution, such as `declarative-plugins`.
+  Leave it out for a plugin from an included build, or for a plugin of the distribution, such as `declarative-plugins`.
   In the settings file of a [plugin project](plugins.md#build-setup), you declare `declarative-plugins` with no version.
-  A plugin that ships in the distribution contributes its schema only when you declare it in the settings file.
+  A plugin of the distribution contributes its schema only when you declare it in the settings file.
 - `apply` is `true` by default.
   With `apply false`, the plugin is on the classpath, but Gradle does not apply it.
 
@@ -134,7 +134,7 @@ Gradle evaluates a settings file in two passes:
 
 For example, `greetingApp` and `Documented` are not in the bootstrap schema.
 The `defaults` of the sample can name them, because Gradle validates the `defaults` in the second pass.
-They come from the plugin that you declare a few lines before.
+They are in the schema of the plugin that you declare a few lines before.
 
 ### `dependencyResolutionManagement`
 
@@ -188,7 +188,7 @@ The sample plugin declares `root GreetingApp with Documented & Defaults { greeti
 A project file can contain only what the schemas declare for its root:
 
 - The properties of the root.
-  The properties of its traits go in the same body.
+  You write the properties of its traits in the same body.
 - Its nested records.
   For example, with `letterCase { upper true }`, you set the property of the root whose type is the record `case`.
 - The extensions that the root accepts.
@@ -240,24 +240,24 @@ The head of the second rule is the trait `Documented`.
 For how the head of a rule names its target, and how the defaults of several sources compose, see [Defaults and presets](../language/defaults.md).
 Below are the layers that Gradle assigns to the rules, with examples from the greeting sample.
 
-### Which default wins { #which-default-wins }
+### Which default takes precedence { #which-default-wins }
 
 Gradle orders defaults in *layers*.
-A higher layer wins over all the layers below it:
+A higher layer takes precedence over all the layers below it:
 
-| Priority | Layer | Where the values come from |
+| Priority | Layer | Where the values are set |
 | --- | --- | --- |
 | 1, the lowest | schema | The default that the `.xdls` schema declares, such as `greeting: String = "Hello"`. |
-| 2 | plugin | The rules that a plugin ships in its descriptor. Gradle uses them only when it applies the plugin. See [Write declarative plugins](plugins.md). |
+| 2 | plugin | The rules in the descriptor of a plugin. Gradle uses them only when it applies the plugin. See [Write declarative plugins](plugins.md). |
 | 3 | settings | The `settings { defaults [ … ] }` list, for the build. |
 | 4 | project | A `defaults [ … ]` list in a project file whose root carries the trait `Defaults`, as the `GreetingApp` root of the sample does. |
-| 5, the highest | config | A value that you write in a file. For a property with one value, it always wins. |
+| 5, the highest | config | A value that you write in a file. For a property with one value, it always takes precedence. |
 
-In the plugin layer, the defaults of a plugin win over the defaults of the plugins that its descriptor lists in `plugins [ … ]`.
+In the plugin layer, the defaults of a plugin take precedence over the defaults of the plugins that its descriptor lists in `plugins [ … ]`.
 This order is the [authority](../language/defaults.md#layers) of a plugin.
 
 For example, in `app/build.gradle.xdl` above, the value of `greeting` is `"Hey"`.
-The value that you write in the file wins over the settings default `"Hi"`, which wins over the schema default `"Hello"`.
+The value that you write in the file takes precedence over the settings default `"Hi"`, which takes precedence over the schema default `"Hello"`.
 
 ### Lists and maps compose { #lists-maps-compose }
 
@@ -284,9 +284,9 @@ In `app/build.gradle.xdl`, you append to it, and do not seed it again:
 </div>
 
 A bare literal, such as `["demo"]`, is a seed.
-The operation `append` composes with the seed of the settings file, but a seed in `app/build.gradle.xdl` wins over it.
+The operation `append` composes with the seed of the settings file, but a seed in `app/build.gradle.xdl` takes precedence over it.
 The effective value is `["demo", "release"]`, so the `greet` task prints `HEY, world! (for the 1.0 release) #demo #release`.
-With the `effective` command, `xdl-lsp-client` reports the list element by element, each with its operation and the contribution that it comes from.
+With the `effective` command, `xdl-lsp-client` reports the list element by element, each with its operation and its contribution.
 This is part of its output:
 
 ``` { .json .xdl-output title="Output" }
@@ -351,7 +351,7 @@ A defaults rule and a preset differ in where Gradle uses them:
 | Where Gradle uses it | Wherever it matches | Only where you invoke it |
 | Use it for | Values that all the matching projects share | Values that only some projects share |
 
-The sample plugin ships one preset, in its descriptor.
+The descriptor of the sample plugin contains one preset.
 The whole descriptor, not only its presets, is in [Write declarative plugins](plugins.md).
 
 ``` { .xdl .xdl-descriptor title="build-logic/src/main/xdl/com.example.greeting.xdl (excerpt)" }
@@ -360,7 +360,7 @@ The whole descriptor, not only its presets, is in [Write declarative plugins](pl
 
 ```
 
-To use a preset in a project, write the name of the preset where the root, the extension or the record of the preset goes.
+To use a preset in a project, write its name where you would write the block of its head.
 `friendlyGreeting` has a root as its head, so it can be the top-level block of a project file:
 
 ``` { .xdl .xdl-project title="greeter/build.gradle.xdl" }
@@ -369,12 +369,12 @@ To use a preset in a project, write the name of the preset where the root, the e
 
 ```
 
-In the project file, the preset is at the project layer, so it wins over the settings default `greeting "Hi"`.
-A value that you write in the file would still win over the preset.
+In the project file, the preset is at the project layer, so it takes precedence over the settings default `greeting "Hi"`.
+A value that you write in the file would still take precedence over the preset.
 See the [order of presets](../language/defaults.md#preset-priority).
 
-A preset whose head is a record goes where a value goes.
-A preset whose head is an extension goes where you activate the extension.
+For a preset whose head is a record, write its name where you would write a value.
+For a preset whose head is an extension, write its name where you activate the extension.
 To use both kinds, make three changes in the greeting sample.
 The zip of this section contains the sample with these changes.
 
@@ -395,7 +395,7 @@ Then add a project, `shouter`, to the `include` list of the settings file:
 
 ```
 
-In a project file, you write `shouting` where a `case` value goes, and `strictLinting` where you would write the `linting` block.
+In a project file, you write `shouting` where you would write a `case` value, and `strictLinting` where you would write the `linting` block.
 Last, write the project file of `shouter`, which uses both presets:
 
 ``` { .xdl .xdl-project title="shouter/build.gradle.xdl" }
@@ -429,7 +429,7 @@ A reaction bound to `GreetingApp` runs the same way for `friendlyGreeting {}` an
 ## Getting provenance and the effective definition { #provenance }
 
 When Gradle evaluates a project file, it composes the *effective definition* of the file.
-For each property of the root, the effective definition has the value, and a provenance record of where the value comes from.
+For each property of the root, the effective definition has the value, and a provenance record of where the value is set.
 
 - The base labels are `(config)`, for a value that you write in a file, and `(default)`, for the default that the schema declares.
 - For defaults rules and presets, the labels name the layers of the table above: `<layer> default for …` and `<layer> preset '<name>' for <scope>`.
@@ -437,7 +437,7 @@ For each property of the root, the effective definition has the value, and a pro
 The reactions of the plugins read this effective definition, and not the file.
 
 Your editor shows the effective definition and the reasons for each value, with *Show Effective Definition* and *Explain Value at Cursor*.
-See [Where values come from](../tools/editors/features.md#where-values-come-from).
+See [Where values are set](../tools/editors/features.md#where-values-are-set).
 After a [sync](../tools/xdl-gradle-sync.md), [`xdl-lsp-client`](../tools/xdl-lsp-client.md#exports) prints the same information as JSON, without running Gradle:
 
 ```shell title="Terminal"
@@ -446,7 +446,7 @@ xdl-lsp-client explain   --root <build-dir> <build-dir>/greeter/build.gradle.xdl
 ```
 
 With `effective`, `xdl-lsp-client` reports that `greeting` is `"Hello there"` in `greeter/build.gradle.xdl`, with a provenance that names the `friendlyGreeting` preset.
-With `explain`, `xdl-lsp-client` prints the contributions to a property, and why one of them wins.
+With `explain`, `xdl-lsp-client` prints the contributions to a property, and why one of them takes precedence.
 
 ## Validate without running Gradle { #validate }
 
@@ -469,4 +469,4 @@ For its output and its other exit codes, see [xdl-lsp-client](../tools/xdl-lsp-c
 Sync before the first validation, and again after a change of what Gradle resolves for the build, such as its plugins.
 The cases are in [When to re-sync](../tools/xdl-gradle-sync.md#when-to-re-sync).
 
-The two tools ship in the [tools of the Gradle distribution](../tools/distribution.md).
+The two tools are part of the [tools of the Gradle distribution](../tools/distribution.md).

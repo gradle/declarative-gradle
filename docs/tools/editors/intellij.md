@@ -144,7 +144,7 @@ With them, the language server turns on more features than with its defaults:
 - Keep `inlayHints.preserveLocations` at `false`, because with `true` you cannot click a part of a hint.
 - When the JSON is not valid, the IDE starts the server with these values, and writes a warning in `idea.log`.
 
-The colors of the semantic tokens come from Settings | Editor | Color Scheme | Language Defaults.
+You set the colors of the semantic tokens in Settings | Editor | Color Scheme | Language Defaults.
 The IDE shows the inlay hints only when they are on under Settings | Editor | Inlay Hints.
 The server joins the defaults of a record with commas, on one line.
 The IDE shows a code lens as a Code Vision item.
@@ -168,7 +168,7 @@ Restart it after a change of the initialization options, of the server program, 
 ## Alternative: a hand-registered language server { #manual }
 
 Without the IntelliJ XDL plugin, you can register a language server of your choice in LSP4IJ, for example a server that you built from gradle/xdl.
-This server does not come from the build's Gradle installation.
+This server is not part of the build's Gradle installation.
 
 1. Install LSP4IJ.
    In Settings | Plugins | Marketplace, search for LSP4IJ, click *Install*, and restart the IDE.

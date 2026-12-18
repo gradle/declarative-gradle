@@ -61,7 +61,7 @@ The Gradle wrapper of the build downloads a Gradle version that includes XDL.
 
     [xdl-gradle-sync](../tools/xdl-gradle-sync.md) provides the [schema universes](../glossary.md#schema-universe) of the build to your editor.
     For the details, see [In your editor](../gradle/integration.md#editor).
-    On its last line, `xdl-gradle-sync` prints `wrote ./.gradle/xdl/lsp/multiverse-v1.manifest`, then the counts of what the [sync](../glossary.md#sync) found.
+    On its last line, `xdl-gradle-sync` prints `wrote ./.gradle/xdl/lsp/multiverse-v1.manifest`, then the counts of the universes, the builds and the schema projects that the [sync](../glossary.md#sync) found.
 
     Without this step, your editor reports errors in the build files, because the [language server](../glossary.md#language-server) does not have the schema universes of the build.
 
@@ -106,15 +106,15 @@ This is the project file of the `:shared:util` library:
 [View on GitHub][acme-util]
 
 - `javaLibrary` is the [block name](../glossary.md#block-name) of the [project root](../glossary.md#root) `JavaLibrary`.
-  The root comes from the `local.jvm-ecosystem` plugin, whose reaction `JavaLibraryReaction` applies Gradle's `java-library` plugin.
+  The root is in the schema of the `local.jvm-ecosystem` plugin, whose reaction `JavaLibraryReaction` applies Gradle's `java-library` plugin.
 - `dependencies` contains the dependencies in `api` and `implementation`, as in other Gradle builds.
 - With `checkstyle {}`, you activate the Checkstyle [extension](../glossary.md#extension).
   With an empty block, Gradle uses `config/checkstyle.xml` and the Checkstyle version from the settings defaults.
 
 The file contains no Java version, no group and no version.
-These values come from the settings defaults: Java 17, `com.acme.store` and `1.0.0`.
+These values are set by the settings defaults: Java 17, `com.acme.store` and `1.0.0`.
 Run *Show Effective Definition* in your editor, and the editor shows them in the [effective view](../glossary.md#effective-view) of the file, with their [provenance](../glossary.md#provenance).
-See [Where values come from](../tools/editors/features.md#where-values-come-from).
+See [Where values are set](../tools/editors/features.md#where-values-are-set).
 
 ## From plugin to project { #plugin-to-project }
 
@@ -166,7 +166,7 @@ These are excerpts of [this release of Acme Store][acme-commit], without their c
 
 </div>
 
-Each block of the project file comes from a declaration of the plugin's schemas:
+Each block of the project file has its declaration in the plugin's schemas:
 
 | In the sample | Kind | What it is |
 | --- | --- | --- |
@@ -215,7 +215,7 @@ In XDL, you declare a plugin once, in the settings file, and every project file 
 - **Extensions** are optional blocks, such as `checkstyle`, `compose` or `hilt`.
   You activate an extension in a project file when you write its block.
 
-The reactions of each plugin then configure the projects from what their project files declare.
+The reactions of each plugin then configure the projects with the values of their project files.
 
 ### Projects
 
@@ -238,7 +238,7 @@ Gradle sets the values of the rule only in the projects where you activate the e
 
 Defaults come in [layers](../language/defaults.md#layers).
 The settings defaults are in the settings layer.
-A value in a project file is in the highest layer, so it always wins over a default.
+A value in a project file is in the highest layer, so it always takes precedence over a default.
 
 ### Presets
 
@@ -270,7 +270,7 @@ In the project files of the Kotlin services in `server/`, the `test` suite start
 ## Where to go next { #where-next }
 
 - [Create new builds](new-builds.md): start a new build with `gradle init`.
-- [Where values come from](../tools/editors/features.md#where-values-come-from): the provenance of each value of a project file, in your editor.
+- [Where values are set](../tools/editors/features.md#where-values-are-set): the provenance of each value of a project file, in your editor.
 - [Configure a Gradle build](../gradle/builds.md): the settings file, the layers of defaults, presets, and provenance.
 - [Write declarative plugins](../gradle/plugins.md): what is inside `build-logic/`.
 - [Language basics](../language/basics.md): the two languages of XDL, without Gradle.

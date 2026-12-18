@@ -57,12 +57,12 @@ Configuration language { #configuration-language }
 Convention plugin { #convention-plugin }
 :   A plugin of a build with Kotlin or Groovy scripts, often in `buildSrc` or `build-logic`, that applies plugins and sets values that several projects share.
     Convention plugins are a pattern of Gradle builds, not a concept of XDL.
-    In a build with XDL, the defaults rules and presets of the settings file contain these values.
+    In a build with XDL, the defaults rules and presets of the settings file set these values.
     The reactions of a declarative plugin apply the plugins.
     See [When projects use convention plugins](get-started/existing-build.md#convention-plugins), and the pattern in the [Gradle user manual](https://docs.gradle.org/current/userguide/sharing_build_logic_between_subprojects.html#sec:sharing_logic_via_convention_plugins).
 
 Declarative plugin { #declarative-plugin }
-:   A Gradle plugin that ships a schema, a plugin descriptor and reactions.
+:   A Gradle plugin that contains a schema, a plugin descriptor and reactions.
     See [What a declarative plugin is](gradle/plugins.md#what-a-plugin-is).
 
 Defaults rule { #defaults-rule }
@@ -89,7 +89,7 @@ Effective definition { #effective-definition }
 Effective view { #effective-view }
 :   The effective definition of a file, written as a `.xdl` file in the canonical format, with the provenance of each value.
     An editor opens it with *Show Effective Definition*, and the playground shows it in its third pane.
-    See [Where values come from](tools/editors/features.md#where-values-come-from).
+    See [Where values are set](tools/editors/features.md#where-values-are-set).
 
 Extension { #extension }
 :   An optional block that a schema declares for the roots, records, extensions and traits that its `for` clause names.
@@ -111,7 +111,7 @@ Host program { #host-program }
 
 Language server { #language-server }
 :   `xdl-lsp`, the program that provides the XDL support of the editors, such as completion and diagnostics.
-    It ships in the tools of the Gradle distribution.
+    It is one of the tools of the Gradle distribution.
     See [xdl-lsp](tools/xdl-lsp.md).
 
 Layer { #layer }
@@ -145,7 +145,7 @@ Preset { #preset }
     See [Presets](language/defaults.md#presets).
 
 Provenance { #provenance }
-:   Where a value comes from: the configuration, a schema default, a defaults rule and its layer, or a preset and its layer.
+:   The place where a value is set: the configuration, a schema default, a defaults rule and its layer, or a preset and its layer.
     See [Provenance](language/evaluation.md#provenance).
 
 Reaction { #reaction }
@@ -195,12 +195,12 @@ Schema universe { #schema-universe }
     See [What it does](tools/xdl-gradle-sync.md#what-it-does).
 
 Self-describing build { #self-describing-build }
-:   A Gradle build whose build files are in XDL, and whose [declarative plugins](#declarative-plugin) declare in their schemas what these files can contain.
-    The schemas define the structure of the build files and the type of each property, and their [doc comments](language/basics.md#comments) contain its meaning.
+:   A Gradle build whose build files are in XDL, and whose [declarative plugins](#declarative-plugin) declare in schemas the blocks and properties that these files can contain.
+    The schemas also declare the type of each property, and their [doc comments](language/basics.md#comments) contain its meaning.
     Editors and coding agents both use the [tools](tools/distribution.md) of the Gradle distribution.
 
     Editors use the [language server](#language-server) to get the schemas of the build, and complete and validate the build files with them.
-    With the doc comments, the [provenance](#provenance) and the [effective definition](#effective-definition), they show what a property means and where its value comes from.
+    With the doc comments, the [provenance](#provenance) and the [effective definition](#effective-definition), they show the meaning of a property and where its value is set.
 
     Agents use the same schemas and tools to answer questions on a build that they were never trained on.
     They change the build files with the [edit planner](#edit-planner), which plans structured edits, and refuses an edit with a new error.

@@ -8,7 +8,7 @@ With the VS Code XDL extension, VS Code starts the [language server](../xdl-lsp.
 The server provides most of the features.
 With the extension, VS Code adds or removes line comments, with `Cmd+/` or `Ctrl+/`.
 The extension also has two commands in the Command Palette, *XDL: Explain Value at Cursor* and *XDL: Show Effective Definition*.
-For a description of the two commands, see [Where values come from](features.md#where-values-come-from).
+For a description of the two commands, see [Where values are set](features.md#where-values-are-set).
 The extension is a GitHub release of gradle/xdl, and not on the Visual Studio Marketplace, so you install it from its `.vsix` file.
 
 !!! info "Requirements"
@@ -106,7 +106,7 @@ VS Code shows the inlay hints when `editor.inlayHints.enabled` is `on`, its defa
   Use a Gradle version that includes XDL for the build, put `xdl-lsp` on `PATH`, or set `xdl.serverPath`.
 - **The server does not start, with `ENOENT` in the message.**
   The program that the message names does not exist.
-  When it comes from `xdl.serverPath`, correct the setting.
+  When `xdl.serverPath` names it, correct the setting.
 - **VS Code does not load the extension.**
   Open Help | Toggle Developer Tools, then its Console.
   When you open an XDL file, VS Code writes `[xdl-lsp] activating`, then `[xdl-lsp] launching server: …`.
