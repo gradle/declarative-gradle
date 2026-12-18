@@ -385,7 +385,7 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   The *tools* are these programs and the agent skills.
 - In prose, the skills of XDL are the *agent skills*.
   "XDL skills" stays only in the text of a request.
-- A *self-describing build* is a Gradle build whose build files are in XDL, and whose declarative plugins declare what these files can contain.
+- A *self-describing build* is a Gradle build whose build files are in XDL, and whose declarative plugins declare in schemas the blocks and properties that these files can contain.
   The editors and coding agents read the schemas of these plugins, and the provenance of each value, with the tools of the Gradle distribution.
   Use the term for why coding agents work on a build that they were never trained on.
   Do not write "self-documenting build", because the description is more than the doc comments.

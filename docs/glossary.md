@@ -195,7 +195,7 @@ Schema universe { #schema-universe }
     See [What it does](tools/xdl-gradle-sync.md#what-it-does).
 
 Self-describing build { #self-describing-build }
-:   A Gradle build whose build files are in XDL, and whose [declarative plugins](#declarative-plugin) declare in their schemas what these files can contain.
+:   A Gradle build whose build files are in XDL, and whose [declarative plugins](#declarative-plugin) declare in schemas the blocks and properties that these files can contain.
     The schemas define the structure of the build files and the type of each property, and their [doc comments](language/basics.md#comments) contain its meaning.
     Editors and coding agents both use the [tools](tools/distribution.md) of the Gradle distribution.
 
