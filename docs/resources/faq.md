@@ -193,7 +193,7 @@ For coding agents, the distribution includes [agent skills](../tools/agents/skil
 
 ### Why not TOML, YAML or JSON? { #toml-yaml-json }
 
-A build requires extension points between plugins, and [layers](../language/defaults.md#layers) of defaults with provenance.
+A build requires extension points that several plugins can extend, and [layers](../language/defaults.md#layers) of defaults with provenance.
 [TOML](https://toml.io/), [YAML](https://yaml.org/) and [JSON](https://www.json.org/), with [JSON Schema](https://json-schema.org/), have neither.
 
 Like a TOML, YAML or JSON file, a [configuration file](../language/basics.md#two-languages) contains only data, with no expressions, no functions and no imports.
@@ -204,13 +204,17 @@ XDL differs in three ways:
 - **Extension points.** A plugin can [extend the model of another plugin](../gradle/other-plugins.md#extend), with [traits and extensions](../language/extensions.md).
   An extension names its target, such as the trait `Documented` in `extension Linting for Documented`.
   The [schema](../language/basics.md#two-languages) that declares the target does not change.
-  JSON Schema requires a reference to the addition, in the extended schema or in a schema that combines both.
-  To use JSON Schema, the Gradle team would have to extend it with a way to describe extension points.
-  Gradle would also have to generate one combined schema for each build.
+  In JSON Schema 2020-12, the extended schema declares an extension point with `$dynamicAnchor`, and refers to it with `$dynamicRef`.
+  The schema of an addition declares the same `$dynamicAnchor`, and refers to the extended schema.
+  A validator then starts from the schema of the addition.
+  With the additions of two plugins, a validator accepts both only through a schema that combines them.
+  Gradle would have to generate one such schema for each build.
+  The JSON language server of Microsoft, the YAML language server of Red Hat and Taplo, for TOML, do not follow `$dynamicRef`.
+  They do not validate these additions.
 - **Layers of defaults.** In a build, defaults are set in the schema, the plugins, the settings file and the project.
   Gradle orders them in layers.
   The evaluator records the provenance of each value in the effective definition.
-  TOML, YAML, JSON and JSON Schema have no layers and no provenance, so the Gradle team would have to invent them too.
+  TOML, YAML, JSON and JSON Schema have no layers and no provenance, so the Gradle team would have to invent them.
 - **A syntax for the model.** A [defaults rule](../glossary.md#defaults-rule) names its target in its head, such as `Documented { … }`.
   A list composes with operations, such as `append`.
   A [symbol](../glossary.md#symbol), such as `:mavenCentral`, is a value of its own type, not a string.
