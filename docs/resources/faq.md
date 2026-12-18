@@ -233,7 +233,7 @@ A [raw string](../language/types.md#strings) has no escapes, as in `r"C:\tools"`
 
 ### Why not XML and XSD? { #xml-xsd }
 
-XML with XSD is a mature pair.
+[XML](https://www.w3.org/XML/) with [XSD](https://www.w3.org/XML/Schema) is a mature pair.
 Coding agents read and write it well.
 In XSD, two parts of the model of a build require extension points in the schema, or code in the [host program](../language/basics.md#two-languages).
 XML also requires escapes in a file that you write by hand.
@@ -248,7 +248,8 @@ XML also requires escapes in a file that you write by hand.
   For defaults from other files, a host program merges the XML files of a build with rules that it defines.
   For example, Maven merges the plugin configuration of a parent and a child `pom.xml` file by the rules that attributes such as `combine.children="append"` name.
   An editor that shows the effective definition requires the same rules.
-  In XDL, the evaluator composes the layers, and records the provenance of each value.
+  In XDL, Gradle defines the layers, and puts each source of defaults in one.
+  The evaluator assembles the sources with the rules of the language, and records the provenance of each value.
   Gradle, the language server and the playground run this evaluator, so your editor shows the values that Gradle uses.
 - **Escaping.** In an attribute value, and in text outside a `<![CDATA[…]]>` section, you escape `<` and `&`, so `?os=linux&arch=arm64` becomes `?os=linux&amp;arch=arm64`.
   In XDL, you write `"?os=linux&arch=arm64"` with no escape.
