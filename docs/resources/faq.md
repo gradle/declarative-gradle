@@ -12,7 +12,7 @@ See [Talk with the Gradle team](feedback.md#slack).
 
 ### What do I gain over my Kotlin DSL scripts? { #gain }
 
-- **Data, not code.** A build file contains only data, and Gradle validates each of its values against the schemas of the plugins.
+- **Data, not code.** A build file contains only data, and Gradle validates each of its values against the [schemas](../gradle/plugins.md#the-schema) of the plugins.
   You write the values that projects share in [defaults rules](../glossary.md#defaults-rule) and [presets](../glossary.md#preset), not in [convention plugins](../glossary.md#convention-plugin).
   See [Configure a Gradle build](../gradle/builds.md).
 - **The concepts of your domain.** You write an application and its dependencies, not Gradle configurations and tasks.
@@ -147,7 +147,7 @@ The steps are in [Migrate an existing build](../get-started/existing-build.md):
 
 No.
 The steps of the migration are in [Migrate an existing build](../get-started/existing-build.md).
-A coding agent with the agent skills of the distribution can help you write the settings file, the schemas and the project files.
+A coding agent with the [agent skills](../tools/agents/skills.md) of the distribution can help you write the settings file, the schemas and the project files.
 To start, give it the [request to migrate a build](../get-started/coding-agent.md#migrate).
 
 ### Can I declare a plugin, or configure other projects, in a project file? { #project-files }
