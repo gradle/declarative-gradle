@@ -283,3 +283,26 @@ They differ from XDL on what a build file can contain, on [layers](../language/d
   To use one of these languages, Gradle would have to generate one type that combines the additions of the plugins of each build.
   In XDL, an [extension](../language/extensions.md) names its targets, as in `extension Linting for Documented`.
   A body that is not closed accepts the extensions of several plugins.
+
+### Why not Starlark, HCL or Jsonnet? { #starlark-hcl-jsonnet }
+
+[Starlark](https://github.com/bazelbuild/starlark), [HCL](https://github.com/hashicorp/hcl) and [Jsonnet](https://jsonnet.org/) are configuration languages with expressions, and with no schema language of their own.
+They differ from XDL on what a build file can contain, on schemas, and on [layers](../language/defaults.md#layers) of defaults:
+
+- **Logic in build files.** Starlark is a dialect of Python, with functions and loops over finite sequences.
+  In its specification, recursion is an error.
+  Bazel forbids function definitions, `for` statements and `if` statements in its BUILD files.
+  Still, in a BUILD file, you call macros, which are code in `.bzl` files.
+  HCL has expressions, and functions that the host program provides, such as `file()` in Terraform, which reads a file.
+  Jsonnet has functions and recursion, and is Turing-complete.
+  In XDL, a [configuration file](../language/basics.md#two-languages) contains only data, and the [build logic](../glossary.md#build-logic) is in plugins.
+- **Schemas.** You declare the attributes of a Bazel rule in Starlark code, as in `attr.string(default = …, doc = …)`.
+  In HCL, the host program declares the schema in Go code.
+  Jsonnet has no type declarations.
+  To use one of them, the Gradle team would have to invent a schema language, with a way to describe extension points.
+  In XDL, a [schema](../language/basics.md#two-languages) declares the types of the build files, with their doc comments.
+  An [extension](../language/extensions.md) names its target, as in `extension Linting for Documented`.
+- **Layers of defaults.** In Starlark, the values of a file are frozen after it is loaded, so you compose them in another file with code, as in `tags + ["mine"]`.
+  HCL has no layers, so each host program defines both its layers and how they merge, as Terraform does with override files.
+  In Jsonnet, the value of a later file takes precedence, so the result depends on the order of the files.
+  In XDL, Gradle defines only the layers, and the language defines how they combine.
