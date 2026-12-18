@@ -236,6 +236,9 @@
 .md-header { box-shadow: none; border-bottom: 1px solid var(--xdl-border); }
 .md-header--shadow { box-shadow: var(--shadow-sm); }
 .md-header__topic:first-child { font-weight: 900; letter-spacing: -0.02em; }
+/* The repository widget of the header has no latest release, because the latest release of gradle/xdl is an editor
+   package, not a version of XDL. Material has no setting for it, and fetches the release anyway. */
+.md-source__fact--version { display: none; }
 /* Gradle + XDL lockup: both marks unchanged, same height, a hairline between them. */
 .xdl-lockup { display: flex; align-items: center; gap: 0.5rem; }
 .md-logo .xdl-lockup img { display: block; height: 1.3rem; width: auto; }
