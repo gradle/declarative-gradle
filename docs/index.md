@@ -201,7 +201,7 @@ $ ./gradlew -q :app:greet
 
 ## Built for coding agents
 
-<p class="xdl-lead">Your build is unique, with its own plugins and defaults, and your agent was never trained on it. That does not matter, because your build is self-describing. Your agent reads the schemas of its plugins, and where each value comes from. The Gradle distribution includes agent skills and tools for XDL.</p>
+<p class="xdl-lead">Your build is unique, with its own plugins and defaults, and your agent was never trained on it. That does not matter, because yours is a self-describing build. Your agent reads the schemas of its plugins, and where each value comes from. The Gradle distribution includes agent skills and tools for XDL.</p>
 
 </div>
 

@@ -5,7 +5,7 @@ description: "Requests with which your coding agent creates a build with XDL, ex
 # Start with a coding agent
 
 Your build is unique, with its own plugins and defaults, so your coding agent was never trained on it.
-Your agent still works on it, because the build is [self-describing](../glossary.md#self-describing-build).
+Your agent still works on it, because it is a [self-describing build](../glossary.md#self-describing-build).
 The schemas of its plugins contain the structure of its build files, the allowed values of their properties, and the [doc comments](../language/basics.md#comments) of these properties.
 Your agent reads these schemas, and where each value comes from, with the same [language server](../glossary.md#language-server) as your editor.
 

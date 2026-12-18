@@ -139,7 +139,7 @@ Run the sync again when the plugins of the build change.
 See [When to re-sync](../tools/xdl-gradle-sync.md#when-to-re-sync).
 
 Your coding agent reads the same schemas, and where each value comes from, with [`xdl-lsp-client`](../tools/xdl-lsp-client.md).
-With these schemas, the build is [self-describing](../glossary.md#self-describing-build), so your agent works with plugins that it was never trained on.
+With these schemas, the build is a [self-describing build](../glossary.md#self-describing-build), so your agent works with plugins that it was never trained on.
 
 ## What the distribution includes, and what you provide { #what-the-distribution-includes }
 
