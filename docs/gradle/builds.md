@@ -360,7 +360,7 @@ The whole descriptor, not only its presets, is in [Write declarative plugins](pl
 
 ```
 
-To use a preset in a project, write the name of the preset where you would write the root, the extension or the record of the preset.
+To use a preset in a project, write its name where you would write the block of its head.
 `friendlyGreeting` has a root as its head, so it can be the top-level block of a project file:
 
 ``` { .xdl .xdl-project title="greeter/build.gradle.xdl" }

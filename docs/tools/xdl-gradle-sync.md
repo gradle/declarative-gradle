@@ -162,7 +162,7 @@ It becomes stale only when that composition changes, so run `sync` again in thes
     The server loads it after a sync, or on its `xdl.refreshSchemas` command.
     A universe lists one by one, as members, only what Gradle resolves for the build: the bootstrap schema, and the schemas from binary jars.
 
-A diagnostic that you cannot explain, on a root that is not valid or an unknown property, can be the result of a missing or stale manifest.
+A diagnostic that you cannot explain, on a root that is not valid or an unknown property, can mean a missing or stale manifest.
 A new sync is step 2 of the [order of diagnosis](#troubleshooting) below.
 
 ## Inspecting state: show and gc { #inspecting-state }

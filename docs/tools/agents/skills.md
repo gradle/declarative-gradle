@@ -18,7 +18,7 @@ Take it from [Explore a sample build](../../get-started/coding-agent.md#explore)
 The agent installs the skills with [`xdl-gradle-sync skills`](../xdl-gradle-sync.md#install-skills).
 The command copies them into `.agents/skills`, and links them from `.claude/skills` for Claude Code.
 
-The skills and the tools are in the same distribution, so the skills are for the Gradle version of the wrapper, and its version of XDL.
+The skills are in the same distribution as the tools, so they are for the Gradle version of the wrapper, and its version of XDL.
 After the wrapper names another version, install the skills again, as in [Update the skills after a change of the wrapper](../../get-started/coding-agent.md#update-after-wrapper).
 When your agent loads a [Gradle skill](#skills), it compares the Gradle version in the skill with the wrapper.
 When they differ, the agent offers to install the skills again.
