@@ -106,7 +106,7 @@ VS Code shows the inlay hints when `editor.inlayHints.enabled` is `on`, its defa
   Use a Gradle version that includes XDL for the build, put `xdl-lsp` on `PATH`, or set `xdl.serverPath`.
 - **The server does not start, with `ENOENT` in the message.**
   The program that the message names does not exist.
-  When it comes from `xdl.serverPath`, correct the setting.
+  When `xdl.serverPath` names it, correct the setting.
 - **VS Code does not load the extension.**
   Open Help | Toggle Developer Tools, then its Console.
   When you open an XDL file, VS Code writes `[xdl-lsp] activating`, then `[xdl-lsp] launching server: …`.

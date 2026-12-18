@@ -162,7 +162,7 @@ It becomes stale only when that composition changes, so run `sync` again in thes
     The server loads it after a sync, or on its `xdl.refreshSchemas` command.
     A universe lists one by one, as members, only what Gradle resolves for the build: the bootstrap schema, and the schemas from binary jars.
 
-A diagnostic that you cannot explain, on a root that is not valid or an unknown property, can come from a missing or stale manifest.
+A diagnostic that you cannot explain, on a root that is not valid or an unknown property, can be the result of a missing or stale manifest.
 A new sync is step 2 of the [order of diagnosis](#troubleshooting) below.
 
 ## Inspecting state: show and gc { #inspecting-state }
@@ -323,7 +323,7 @@ The sync fails on an error in the settings file of the root build.
 ### Version skew
 
 The sync and the language server of one Gradle distribution always use the same format for the universe files.
-Skew is possible only when the server comes from somewhere else:
+Skew is possible only when the server is not the one of the Gradle distribution:
 
 - a server on `PATH`;
 - the server bundled in the IntelliJ XDL plugin;

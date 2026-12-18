@@ -38,7 +38,7 @@ Each part has its role:
 
 </div>
 
-Gradle has no roots of its own for project files, so every root of a project file comes from a plugin.
+Gradle has no roots of its own for project files, so every root of a project file is in the schema of a plugin.
 The code generator reads the descriptor to register the plugin and bind its reactions.
 A reaction reads the effective definition, and configures Gradle through its public API, for example with tasks.
 XDL is the language of the configuration, not the language of the plugin's code.
@@ -110,7 +110,7 @@ Roots and block names are in [Language basics](../language/basics.md#roots), and
 
 Beside the schema is the *plugin descriptor*.
 It is a configuration file, not a schema, of the `PluginDescriptor` root of the bootstrap schema.
-Its top-level block name is `plugin`, and the plugin id comes from its file name:
+Its top-level block name is `plugin`, and the plugin id is its file name without `.xdl`:
 
 ``` { .xdl .xdl-descriptor title="build-logic/src/main/xdl/com.example.greeting.xdl" }
 
@@ -183,7 +183,7 @@ For a plugin with reactions in Java, the setup is only these two files:
 
 The reaction of the `DeclarativePlugins` root applies `java-library`, `java-gradle-plugin` and the `xdl-gradle-plugin`, which ships in the distribution.
 With these plugins, Gradle generates the code, compiles the facades and registers the plugin.
-The plugin id, its registration, its schemas, its reaction bindings, its defaults and its presets come from `src/main/xdl/` only.
+The plugin id, its registration, its schemas, its reaction bindings, its defaults and its presets are in `src/main/xdl/` only.
 `java-gradle-plugin` and `xdl-gradle-plugin` add a `gradleApi()` dependency for your reactions, which includes the XDL APIs for reactions.
 
 To use libraries in your plugin, declare them in the root, in a `dependencies { }` block.
@@ -195,7 +195,7 @@ See [Structure of settings.gradle.xdl](builds.md#settings-structure).
 To write the reactions in Kotlin, use `declarativePluginsKotlin { }`.
 This project root is the same as `declarativePlugins { }`, with a Kotlin toolchain.
 In the settings file, you also declare the `embedded-kotlin` plugin, which puts the Kotlin toolchain of the Gradle version on the classpath of the build.
-The Kotlin compiler and its libraries come from a repository, so you declare a repository in the settings file too.
+Gradle downloads the Kotlin compiler and its libraries from a repository, so you declare a repository in the settings file too.
 Gradle resolves the `embedded-kotlin` plugin from the Gradle Plugin Portal, so with a mirror, you also declare `pluginManagement.repositories`.
 When you run `gradle init --type kotlin-gradle-plugin --dsl xdl`, Gradle writes these two files.
 See [Create new builds](../get-started/new-builds.md#plugin-project).

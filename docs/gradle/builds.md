@@ -39,7 +39,7 @@ Without its defaults, the settings file of the sample has the name of the build,
 
 ```
 
-The schemas of the build come from the settings file.
+You choose the schemas of the build in the settings file.
 The plugins that you declare in it contribute [roots](../language/basics.md#roots), and [traits and extensions](../language/extensions.md).
 Gradle validates each project file of the build against them, and the rest of the settings file too.
 An included build, such as `build-logic`, has a settings file and schemas of its own.
@@ -90,7 +90,7 @@ It is a file of the greeting sample, which is a complete build.
 
 ### `pluginManagement`
 
-In `pluginManagement`, you declare where the plugins of the settings come from.
+In `pluginManagement`, you declare where Gradle finds the plugins of the settings.
 
 - Each entry of `repositories` is a built-in symbol, `:gradlePluginPortal` or `:mavenCentral`, or a Maven URL as a string.
   A list can contain both kinds.
@@ -134,7 +134,7 @@ Gradle evaluates a settings file in two passes:
 
 For example, `greetingApp` and `Documented` are not in the bootstrap schema.
 The `defaults` of the sample can name them, because Gradle validates the `defaults` in the second pass.
-They come from the plugin that you declare a few lines before.
+They are in the schema of the plugin that you declare a few lines before.
 
 ### `dependencyResolutionManagement`
 
@@ -286,7 +286,7 @@ In `app/build.gradle.xdl`, you append to it, and do not seed it again:
 A bare literal, such as `["demo"]`, is a seed.
 The operation `append` composes with the seed of the settings file, but a seed in `app/build.gradle.xdl` wins over it.
 The effective value is `["demo", "release"]`, so the `greet` task prints `HEY, world! (for the 1.0 release) #demo #release`.
-With the `effective` command, `xdl-lsp-client` reports the list element by element, each with its operation and the contribution that it comes from.
+With the `effective` command, `xdl-lsp-client` reports the list element by element, each with its operation and its contribution.
 This is part of its output:
 
 ``` { .json .xdl-output title="Output" }

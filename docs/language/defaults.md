@@ -183,7 +183,7 @@ It orders them by their [layers](#layers) and their authority, or they [conflict
 
 ## Layers { #layers }
 
-Defaults come from several sources, which the host program orders in *layers*:
+The host program orders the sources of defaults in *layers*:
 
 - The schema defaults are the lowest layer.
 - A value that you write in the configuration is in the highest layer, `config`.
@@ -192,7 +192,7 @@ Defaults come from several sources, which the host program orders in *layers*:
 
 Two contributors of one layer, such as two Gradle plugins, can also have an order, which the host program defines.
 This order is their *authority*, and the contributor with the higher authority wins.
-The *priority* of a contribution comes from its layer, then from the authority of its contributor, then from the [specificity](#specificity) of its rule.
+The *priority* of a contribution depends on its layer, then on the authority of its contributor, then on the [specificity](#specificity) of its rule.
 
 The host program defines the layers, and puts the rules of each file in a layer.
 The evaluator composes the rules of another file only when a host program gives them to it.
@@ -356,8 +356,8 @@ When one key conflicts, the other keys of the map still compose.
 Two contributions *poison* their cell when they differ, and the evaluator cannot order them.
 The evaluator cannot order two contributions in these cases:
 
-- they come from two contributors of one layer, with no authority between the contributors;
-- they come from two rules of one contributor, with the same specificity.
+- they are from two contributors of one layer, with no authority between the contributors;
+- they are from two rules of one contributor, with the same specificity.
 
 For example, these pairs conflict: two seeds that differ, two `prepend` operations with no order between them, and two `restrict` locks that differ.
 Equal contributions never conflict.
@@ -368,7 +368,7 @@ Some pairs of operations commute, so they never conflict either:
 - two operations on different keys of a map.
 
 The evaluator warns about a poisoned cell where it assembles the sources.
-It reports an error at each definition with a property whose value comes from the cell.
+It reports an error at each definition with a property whose value depends on the cell.
 Here, two rules of `workspace.xdl` have different values for `tags`:
 
 ```xdl title="workspace.xdl"
@@ -569,7 +569,7 @@ For `relaxedHot { thermals Heating { fanSpeed 1 } }`, the warning is:
 --8<-- "language/defaults/bundles/still-applied/messages.txt"
 ```
 
-In the presets of one contributor, a value can come from three sources.
+In the presets of one contributor, a value can be set in three places.
 From the highest to the lowest, they are the preset itself, a preset invoked in its body, and its base.
 In a refining preset, you can replace a preset invoked in its base with another preset at the same position.
 `relaxedWarm {}` has `upTo 25` from `warm`, and still has `fanSpeed 3` from `hot` and `overshoot 2` from `relaxedHot`.

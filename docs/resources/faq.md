@@ -43,7 +43,7 @@ XDL differs in three ways:
   JSON Schema requires a reference to the addition, in the extended schema or in a schema that combines both.
   To use JSON Schema, the Gradle team would have to extend it with a way to describe extension points.
   Gradle would also have to generate one combined schema for each build.
-- **Layers of defaults.** In a build, defaults come from the schema, the plugins, the settings file and the project.
+- **Layers of defaults.** In a build, defaults are set in the schema, the plugins, the settings file and the project.
   Gradle orders them in layers.
   The evaluator records the provenance of each value in the effective definition.
   TOML, YAML and JSON Schema have no layers and no provenance, so the Gradle team would have to invent them too.

@@ -283,7 +283,7 @@ After an `xdl-gradle-sync sync`, look for lines like these:
       · plugin-sources ':build-logic schemas': 1 selector(s), 1 member(s)
 ```
 
-- The `manifest-watch:` lines come from the watch of the server.
+- The server writes the `manifest-watch:` lines as it watches the manifest.
   The server writes the `watching` line when the folder exists, so after the first sync.
 - When the editor requests a load, the server writes `multiverse: watched manifest changed — reloading universes`.
   After one sync, the server can write both lines.

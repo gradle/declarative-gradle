@@ -21,7 +21,7 @@ The examples of this page with two packages require a [host program](basics.md#t
 A schema file can declare a *package*, such as `org.gradle.jvm.dsl`, which contains its declarations.
 With an *import*, you use the declarations of another package in the file by their simple names.
 
-In this pair, a root and an extension are in two packages, as when they come from two modules:
+In this pair, a root and an extension are in two packages, as when they are in two modules:
 
 <div class="grid pair" markdown>
 

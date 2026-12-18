@@ -48,7 +48,7 @@ XDL keeps what worked in DCL:
 
 - Data-oriented configuration is the right direction for build files.
 - Tools are exact only with a schema.
-  Completion, validation and edits come from the schema, not from guesses.
+  The tools base completion, validation and edits on the schema, not on guesses.
 - Defaults and conventions belong in the model, not in build scripts.
 - With DCL, the Gradle team found what plugins require to extend and compose their models.
   The [schema language](../language/basics.md#two-languages) of XDL has [traits and extensions](../language/extensions.md) for these requirements.

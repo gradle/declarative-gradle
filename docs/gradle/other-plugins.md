@@ -14,7 +14,7 @@ The two sections of this page have different samples.
 
 [Download sample](../samples/other-plugins.zip){ .md-button .md-button--primary .xdl-download .xdl-sample download="other-plugins.zip" }
 
-The examples of this section come from one build.
+The examples of this section are from one build.
 Its `build-logic` contains two plugins, `com.example.greeting` and `com.example.docs`, and a library that both plugins share.
 Its greeting plugin is a smaller version of the plugin of [Write declarative plugins](plugins.md).
 

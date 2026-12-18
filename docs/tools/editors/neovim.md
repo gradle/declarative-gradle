@@ -39,7 +39,7 @@ With the plugin, Neovim detects the two file types, colors and folds them with t
    All the folds are open at first.
    Press `zM` to close them all, and `za` to open or close the fold under the cursor.
 4. Add a syntax error, such as a missing closing brace, and Neovim underlines it.
-   The underline comes from the language server.
+   The language server reports this error.
    See [Language server](#language-server).
 
 ## Language server { #language-server }

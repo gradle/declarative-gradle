@@ -178,7 +178,7 @@ When the evaluator composes defaults and presets, it warns about these cases:
 - a [`sort`](defaults.md#lists-maps) in a defaults rule, which names a key that no contribution contains;
 - a [`remove`](defaults.md#lists-maps) in a defaults rule, which matches nothing;
 - an [empty seed](defaults.md#lists-maps), `[]` or `[:]`, when content of other contributions remains;
-- a [poisoned cell](defaults.md#conflicts), where the evaluator assembles the sources, with an error at each definition with a property whose value comes from the cell;
+- a [poisoned cell](defaults.md#conflicts), where the evaluator assembles the sources, with an error at each definition with a property whose value depends on the cell;
 - a [cycle of preset references](defaults.md#preset-heads), in the file where you define the presets, with an error where you invoke a preset of the cycle;
 - a position that you name less specifically than [the preset applied there](defaults.md#bundles), such as `Heating` where `hot` is applied.
 

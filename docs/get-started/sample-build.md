@@ -106,7 +106,7 @@ This is the project file of the `:shared:util` library:
 [View on GitHub][acme-util]
 
 - `javaLibrary` is the [block name](../glossary.md#block-name) of the [project root](../glossary.md#root) `JavaLibrary`.
-  The root comes from the `local.jvm-ecosystem` plugin, whose reaction `JavaLibraryReaction` applies Gradle's `java-library` plugin.
+  The root is in the schema of the `local.jvm-ecosystem` plugin, whose reaction `JavaLibraryReaction` applies Gradle's `java-library` plugin.
 - `dependencies` contains the dependencies in `api` and `implementation`, as in other Gradle builds.
 - With `checkstyle {}`, you activate the Checkstyle [extension](../glossary.md#extension).
   With an empty block, Gradle uses `config/checkstyle.xml` and the Checkstyle version from the settings defaults.
@@ -166,7 +166,7 @@ These are excerpts of [this release of Acme Store][acme-commit], without their c
 
 </div>
 
-Each block of the project file comes from a declaration of the plugin's schemas:
+Each block of the project file has its declaration in the plugin's schemas:
 
 | In the sample | Kind | What it is |
 | --- | --- | --- |

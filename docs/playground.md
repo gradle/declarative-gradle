@@ -44,7 +44,7 @@ Hover a chip to read the full provenance, and the position of the source, such a
 Click a chip to select the text where the value is set.
 Click the name of a property to select its declaration in the schema.
 
-In the playground, all the defaults rules and presets come from the configuration pane.
+In the playground, all the defaults rules and presets are in the configuration pane.
 Their provenance names one [layer](language/defaults.md#layers), `playground`, as in the chip `@ playground default`.
 
 ## Share a snippet { #share }

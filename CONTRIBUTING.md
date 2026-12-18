@@ -322,7 +322,7 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   A value that you write in a file is in `config`, the highest layer.
 - *Authority* is the order between two contributors of one layer, such as two plugins.
   Do not use it for the order of the layers, and do not write "tiers of authority".
-- The *priority* of a contribution comes from its layer, then from the authority of its contributor, then from the specificity of its rule.
+- The *priority* of a contribution depends on its layer, then on the authority of its contributor, then on the specificity of its rule.
   Write "priority" for this order, not "rank".
 - A property is *required*, *defaulted* or *optional*.
   A defaulted property has a schema default, written `= value` in its declaration.
