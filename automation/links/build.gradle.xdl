@@ -23,10 +23,16 @@ links {
     "https://github.com/purcell/exec-path-from-shell",
     "https://gradle.com",
     "https://gradle.org",
+    "https://json-schema.org",
+    "https://json5.org",
+    "https://jsonc.org",
     "https://projects.eclipse.org/projects/tools.buildship",
     "https://services.gradle.org",
+    "https://toml.io",
+    "https://www.json.org",
     "https://www.liutikas.net",
     "https://www.youtube.com",
+    "https://yaml.org",
     "https://youtu.be",
   ]
   unchecked [

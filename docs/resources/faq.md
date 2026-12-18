@@ -191,13 +191,13 @@ With the language server, your editor completes and validates XDL files, and sho
 There are editor packages for IntelliJ IDEA, VS Code, Neovim and Emacs.
 For coding agents, the distribution includes [agent skills](../tools/agents/skills.md).
 
-### Why not TOML or YAML? { #toml-yaml }
+### Why not TOML, YAML or JSON? { #toml-yaml-json }
 
 A build requires extension points between plugins, and [layers](../language/defaults.md#layers) of defaults with provenance.
-TOML and YAML, with JSON Schema, have neither.
+[TOML](https://toml.io/), [YAML](https://yaml.org/) and [JSON](https://www.json.org/), with [JSON Schema](https://json-schema.org/), have neither.
 
-Like a TOML or YAML file, a [configuration file](../language/basics.md#two-languages) contains only data, with no expressions, no functions and no imports.
-A TOML or YAML file can have a schema, written in JSON Schema.
+Like a TOML, YAML or JSON file, a [configuration file](../language/basics.md#two-languages) contains only data, with no expressions, no functions and no imports.
+A TOML, YAML or JSON file can have a schema, written in JSON Schema.
 Editors use this schema to complete and validate the file.
 XDL differs in three ways:
 
@@ -210,14 +210,22 @@ XDL differs in three ways:
 - **Layers of defaults.** In a build, defaults are set in the schema, the plugins, the settings file and the project.
   Gradle orders them in layers.
   The evaluator records the provenance of each value in the effective definition.
-  TOML, YAML and JSON Schema have no layers and no provenance, so the Gradle team would have to invent them too.
+  TOML, YAML, JSON and JSON Schema have no layers and no provenance, so the Gradle team would have to invent them too.
 - **A syntax for the model.** A [defaults rule](../glossary.md#defaults-rule) names its target in its head, such as `Documented { … }`.
   A list composes with operations, such as `append`.
   A [symbol](../glossary.md#symbol), such as `:mavenCentral`, is a value of its own type, not a string.
-  In TOML or YAML, each of these would be a convention, which their parsers do not check.
+  In TOML, YAML or JSON, each of these would be a convention, which their parsers do not check.
 
 In XDL, one evaluator implements traits, extensions and layers.
 Gradle, the [language server](../glossary.md#language-server) and the [playground](../playground.md) run this evaluator, so they apply the same rules to a file.
+
+For a file that you write by hand, JSON has issues of its own.
+It has no comments, so you cannot explain a value in the `package.json` file of npm, for example.
+A key is always in quotes, a comma after the last item is an error, and a backslash requires an escape, as in `"C:\\tools"`.
+[JSON5](https://json5.org/) and [JSONC](https://jsonc.org/) have comments, but a JSON parser rejects their comments.
+In XDL, you write `//` comments and names without quotes.
+In a list, a newline is a separator.
+A [raw string](../language/types.md#strings) has no escapes, as in `r"C:\tools"`.
 
 ### Why not XML and XSD? { #xml-xsd }
 
