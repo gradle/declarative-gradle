@@ -64,11 +64,11 @@ See [Reactions](../gradle/plugins.md#reactions).
 
 ## Provenance { #provenance }
 
-The *provenance* of a value is where the value comes from.
+The *provenance* of a value is where the value is set.
 In an effective definition, it is the label in parentheses at the end of the line of the value.
 The label of a property has one of five forms:
 
-| Label | Where the value comes from |
+| Label | Where the value is set |
 | --- | --- |
 | `config` | A value that you write in the configuration. |
 | `default` | The schema default of the property. |
@@ -102,7 +102,7 @@ There, you invoke the preset `java17Lib` in `app.xdl`:
   The evaluator orders the composition by the layer of the file where you invoke the preset, and no label names that layer.
   See [Priority of a preset](defaults.md#preset-priority).
 - You can invoke a preset in the body of another preset.
-  A value that comes from the invoked preset has the name of that preset in its label.
+  A value set by the invoked preset has the name of that preset in its label.
 
 The example of [Records and extensions merge](defaults.md#deep-merge) requires a host program with a `plugin` layer and a `settings` layer, such as Gradle.
 A rule of the Gradle plugin `com.acme.jvm` has an `append` with `-server`, and a rule of `settings.gradle.xdl` has an `append` with `-Xmx4g`.
@@ -114,7 +114,7 @@ In the configuration, you append `-Xlog:gc`:
 
 - Each element of the `composed` list has its provenance at the end of its line.
   It is `(config)`, or `(<contributor>, <layer>)`, where `<contributor>` names the file of the contribution, or its plugin in a Gradle build.
-- For an element that comes from a preset, `preset '<name>'` follows the layer.
+- For an element set by a preset, `preset '<name>'` follows the layer.
 - A label names the head of its rule, and not the declaration that contains the property.
   For example, `toolchain` has the label `plugin default for root service`, though the extension `jvm` declares it.
 
@@ -137,7 +137,7 @@ The effective view is a `.xdl` file in the canonical format, with the provenance
 The playground shows it in its third pane.
 In the effective view, the editors and the playground show the same provenance in another form.
 For example, where the text tree has `default`, the playground shows the [chip](../playground.md#provenance) `@ schema default`.
-See [Where values come from](../tools/editors/features.md#where-values-come-from), and, for a Gradle build, [Getting provenance and the effective definition](../gradle/builds.md#provenance).
+See [Where values are set](../tools/editors/features.md#where-values-are-set), and, for a Gradle build, [Getting provenance and the effective definition](../gradle/builds.md#provenance).
 
 ## Diagnostics { #diagnostics }
 

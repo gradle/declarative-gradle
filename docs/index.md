@@ -88,9 +88,9 @@ dependencies {
 
     ### Read your build at a glance
 
-    Just data, in the terms of your domain. Your editor shows where every value comes from.
+    Just data, in the terms of your domain. Your editor shows where every value is set.
 
-    [Where values come from&nbsp;<span class="xdl-hero__arrow">→</span>](tools/editors/features.md#where-values-come-from)
+    [Where values are set&nbsp;<span class="xdl-hero__arrow">→</span>](tools/editors/features.md#where-values-are-set)
 
 -   <span class="xdl-why__pillar">Reliability</span>
 
@@ -126,7 +126,7 @@ dependencies {
 
 ## Data in build files. Logic in plugins. { .xdl-center }
 
-<p class="xdl-lead xdl-center">A plugin declares the schema. Your project file contains the values. Gradle merges in the defaults and records where each value comes from.</p>
+<p class="xdl-lead xdl-center">A plugin declares the schema. Your project file contains the values. Gradle merges in the defaults and records where each value is set.</p>
 
 <div class="xdl-trio" markdown>
 
@@ -201,7 +201,7 @@ $ ./gradlew -q :app:greet
 
 ## Built for coding agents
 
-<p class="xdl-lead">Your build is unique, with its own plugins and defaults, and your agent was never trained on it. That does not matter, because yours is a self-describing build. Your agent reads the schemas of its plugins, and where each value comes from. The Gradle distribution includes agent skills and tools for XDL.</p>
+<p class="xdl-lead">Your build is unique, with its own plugins and defaults, and your agent was never trained on it. That does not matter, because yours is a self-describing build. Your agent reads the schemas of its plugins, and where each value is set. The Gradle distribution includes agent skills and tools for XDL.</p>
 
 </div>
 

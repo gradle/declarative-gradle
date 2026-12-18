@@ -89,7 +89,7 @@ Effective definition { #effective-definition }
 Effective view { #effective-view }
 :   The effective definition of a file, written as a `.xdl` file in the canonical format, with the provenance of each value.
     An editor opens it with *Show Effective Definition*, and the playground shows it in its third pane.
-    See [Where values come from](tools/editors/features.md#where-values-come-from).
+    See [Where values are set](tools/editors/features.md#where-values-are-set).
 
 Extension { #extension }
 :   An optional block that a schema declares for the roots, records, extensions and traits that its `for` clause names.
@@ -145,7 +145,7 @@ Preset { #preset }
     See [Presets](language/defaults.md#presets).
 
 Provenance { #provenance }
-:   Where a value comes from: the configuration, a schema default, a defaults rule and its layer, or a preset and its layer.
+:   The place where a value is set: the configuration, a schema default, a defaults rule and its layer, or a preset and its layer.
     See [Provenance](language/evaluation.md#provenance).
 
 Reaction { #reaction }
@@ -200,7 +200,7 @@ Self-describing build { #self-describing-build }
     Editors and coding agents both use the [tools](tools/distribution.md) of the Gradle distribution.
 
     Editors use the [language server](#language-server) to get the schemas of the build, and complete and validate the build files with them.
-    With the doc comments, the [provenance](#provenance) and the [effective definition](#effective-definition), they show the meaning of a property and where its value comes from.
+    With the doc comments, the [provenance](#provenance) and the [effective definition](#effective-definition), they show the meaning of a property and where its value is set.
 
     Agents use the same schemas and tools to answer questions on a build that they were never trained on.
     They change the build files with the [edit planner](#edit-planner), which plans structured edits, and refuses an edit with a new error.

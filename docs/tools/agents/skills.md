@@ -7,7 +7,7 @@ description: "The agent skills of a Gradle distribution that includes XDL: what 
 Your build is unique, with its own plugins and defaults, so your coding agent was never trained on it.
 Your agent still works on it, because it is a [self-describing build](../../glossary.md#self-describing-build).
 The skills are about XDL, its Gradle integration and its tools.
-With the [tools](../distribution.md), your agent reads the schemas of the plugins of the build, and where each value comes from.
+With the [tools](../distribution.md), your agent reads the schemas of the plugins of the build, and where each value is set.
 
 A Gradle distribution that includes XDL contains skills for coding agents, in the `skills/` folder of its [tools](../distribution.md).
 With the skills, an agent can read and write XDL files, and use the XDL tools.
@@ -30,7 +30,7 @@ The distribution contains three skills, each a folder with a `SKILL.md` file:
 | Skill | What an agent does with it |
 | --- | --- |
 | `xdl-authoring` | Reads, writes and validates `.xdls` schemas and `.xdl` configurations, without Gradle. See [Language basics](../../language/basics.md). |
-| `xdl-gradle-authoring` | Reads and writes `settings.gradle.xdl` and `build.gradle.xdl` files. Tells where an effective value comes from, and which roots and extensions a build can use. See [Configure a Gradle build](../../gradle/builds.md). |
+| `xdl-gradle-authoring` | Reads and writes `settings.gradle.xdl` and `build.gradle.xdl` files. Tells where an effective value is set, and which roots and extensions a build can use. See [Configure a Gradle build](../../gradle/builds.md). |
 | `xdl-gradle-plugin-authoring` | Writes Gradle plugins that contribute XDL schemas, with their `.xdls` schema, [plugin descriptor](../../gradle/plugins.md#the-descriptor), [facades](../../gradle/plugins.md#generated-facades), [reactions](../../gradle/plugins.md#reactions) and build. See [Write declarative plugins](../../gradle/plugins.md). |
 
 Each Gradle version includes one version of the XDL language, and `xdl-authoring` is for the version that its distribution includes.

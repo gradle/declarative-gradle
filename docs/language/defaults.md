@@ -220,7 +220,7 @@ You write an op record in a rule or in a configuration.
 </div>
 
 In the effective definition, each element of the composed list has its provenance.
-The playground names the file of its configuration pane `config.xdl`, so the elements of the rule come from `config.xdl`:
+The playground names the file of its configuration pane `config.xdl`, so the elements of the rule are set in `config.xdl`:
 
 ``` { .text .xdl-effective title="Effective definition of tags.xdl (excerpt)" }
 --8<-- "language/defaults/tags/tags.xdl.effective.excerpt.txt"
@@ -340,7 +340,7 @@ The evaluator merges the values of the three sources:
 ```
 
 - The block of a record or an extension that you write in the configuration merges into the composed default, and does not replace it.
-  Here, `cpu` comes from the configuration, and `memory` from the plugin.
+  Here, `cpu` is set in the configuration, and `memory` in the plugin.
 - A list or a map inside a record or an extension composes with the [operations](#lists-maps), as `args` does.
 - When the body of a rule contains the block of an extension, the extension is active.
   See [Activation](extensions.md#activation).

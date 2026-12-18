@@ -347,7 +347,7 @@ For the lists `allowed`, `unchecked` and `untilLaunch`, and how `checkExternalLi
   Use "plane" only for these.
 - The built-in type `default` is the type of a defaults rule.
   Do not write "quotation type".
-- The *provenance* of a value is where the value comes from.
+- The *provenance* of a value is where the value is set.
   The tools use this word in their options and their JSON, so do not write "origin".
   On the `xdl-lsp-client` page, the provenance of a node is its *source*, the term of the edit planner of gradle/xdl.
 - Gradle, the evaluator and the editor *validate* a file or a value against the schemas.

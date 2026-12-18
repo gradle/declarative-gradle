@@ -366,7 +366,7 @@ The output stays the same:
 --8<-- "existing-build/variants/replaced/output.txt"
 ```
 
-For where each value of `lib` comes from, see [Getting provenance](../gradle/builds.md#provenance).
+For the provenance of each value of `lib`, see [Getting provenance](../gradle/builds.md#provenance).
 
 ## Where to go next { #where-next }
 

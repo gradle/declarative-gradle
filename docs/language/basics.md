@@ -148,7 +148,7 @@ The three states differ when you leave the property out of a definition.
 
 </div>
 
-The [effective definition](evaluation.md#effective-definition) of `server.xdl` contains the final value of each property, with its [provenance](evaluation.md#provenance), where the value comes from:
+The [effective definition](evaluation.md#effective-definition) of `server.xdl` contains the final value of each property, with its [provenance](evaluation.md#provenance), where the value is set:
 
 ``` { .text .xdl-effective title="Effective definition of server.xdl" }
 --8<-- "language/basics/server/server.xdl.effective.txt"
@@ -167,7 +167,7 @@ When you leave a property out, and no [defaults rule](defaults.md#rules) or [pre
 | `name: Type?` | Optional. | The property has no value, and no provenance. |
 
 - **Required.** The effective definition must contain a value for each required property.
-  This value can come from the configuration, a defaults rule or a preset.
+  This value can be set in the configuration, by a defaults rule or by a preset.
   The evaluator reports an error only when none of them contains a value for the property.
 - **Defaulted.** A value that you write wins over the schema default.
 - **Optional.** `?` does not mark a type as nullable, as it does in Kotlin.

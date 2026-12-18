@@ -345,7 +345,7 @@ Through the `presets [ … ]` map, the plugin ships presets, which are rules wit
 For the side of the build that uses the plugin, see [Configure a Gradle build](builds.md#defaults-and-their-layers).
 For where to invoke presets, see its [Presets](builds.md#presets) section.
 The heads of rules, the composition of lists and maps, and the order of values are in [Defaults and presets](../language/defaults.md).
-With the [tools for provenance](builds.md#provenance), build authors can find where each value comes from.
+With the [tools for provenance](builds.md#provenance), build authors can find where each value is set.
 
 ## Test the plugin { #test }
 

@@ -112,9 +112,9 @@ This is the project file of the `:shared:util` library:
   With an empty block, Gradle uses `config/checkstyle.xml` and the Checkstyle version from the settings defaults.
 
 The file contains no Java version, no group and no version.
-These values come from the settings defaults: Java 17, `com.acme.store` and `1.0.0`.
+These values are set by the settings defaults: Java 17, `com.acme.store` and `1.0.0`.
 Run *Show Effective Definition* in your editor, and the editor shows them in the [effective view](../glossary.md#effective-view) of the file, with their [provenance](../glossary.md#provenance).
-See [Where values come from](../tools/editors/features.md#where-values-come-from).
+See [Where values are set](../tools/editors/features.md#where-values-are-set).
 
 ## From plugin to project { #plugin-to-project }
 
@@ -270,7 +270,7 @@ In the project files of the Kotlin services in `server/`, the `test` suite start
 ## Where to go next { #where-next }
 
 - [Create new builds](new-builds.md): start a new build with `gradle init`.
-- [Where values come from](../tools/editors/features.md#where-values-come-from): the provenance of each value of a project file, in your editor.
+- [Where values are set](../tools/editors/features.md#where-values-are-set): the provenance of each value of a project file, in your editor.
 - [Configure a Gradle build](../gradle/builds.md): the settings file, the layers of defaults, presets, and provenance.
 - [Write declarative plugins](../gradle/plugins.md): what is inside `build-logic/`.
 - [Language basics](../language/basics.md): the two languages of XDL, without Gradle.

@@ -230,7 +230,7 @@ The language server has two commands, which an editor runs with `workspace/execu
 - With `xdl.showEffectiveDefinition`, *Show Effective Definition*, the server builds the [effective definition](../language/evaluation.md#effective-definition) of a document.
   Its argument is the URI.
 
-For what you see in the editor, see [Where values come from](editors/features.md#where-values-come-from).
+For what you see in the editor, see [Where values are set](editors/features.md#where-values-are-set).
 For each command, the server or the editor writes the output to a file under `.gradle/xdl/lsp/`.
 This folder is in the synced build that contains the document, or else in the workspace folder of the document.
 Then the server sends `window/showDocument`, and the editor opens the file.

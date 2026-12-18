@@ -245,7 +245,7 @@ Below are the layers that Gradle assigns to the rules, with examples from the gr
 Gradle orders defaults in *layers*.
 A higher layer wins over all the layers below it:
 
-| Priority | Layer | Where the values come from |
+| Priority | Layer | Where the values are set |
 | --- | --- | --- |
 | 1, the lowest | schema | The default that the `.xdls` schema declares, such as `greeting: String = "Hello"`. |
 | 2 | plugin | The rules that a plugin ships in its descriptor. Gradle uses them only when it applies the plugin. See [Write declarative plugins](plugins.md). |
@@ -429,7 +429,7 @@ A reaction bound to `GreetingApp` runs the same way for `friendlyGreeting {}` an
 ## Getting provenance and the effective definition { #provenance }
 
 When Gradle evaluates a project file, it composes the *effective definition* of the file.
-For each property of the root, the effective definition has the value, and a provenance record of where the value comes from.
+For each property of the root, the effective definition has the value, and a provenance record of where the value is set.
 
 - The base labels are `(config)`, for a value that you write in a file, and `(default)`, for the default that the schema declares.
 - For defaults rules and presets, the labels name the layers of the table above: `<layer> default for …` and `<layer> preset '<name>' for <scope>`.
@@ -437,7 +437,7 @@ For each property of the root, the effective definition has the value, and a pro
 The reactions of the plugins read this effective definition, and not the file.
 
 Your editor shows the effective definition and the reasons for each value, with *Show Effective Definition* and *Explain Value at Cursor*.
-See [Where values come from](../tools/editors/features.md#where-values-come-from).
+See [Where values are set](../tools/editors/features.md#where-values-are-set).
 After a [sync](../tools/xdl-gradle-sync.md), [`xdl-lsp-client`](../tools/xdl-lsp-client.md#exports) prints the same information as JSON, without running Gradle:
 
 ```shell title="Terminal"

@@ -105,7 +105,7 @@ The end of a node line can contain more parts, such as the values that fit, in b
   A `+` before a name marks an extension, whose ID is the name without the `+`.
 - The state is one of `SET_HERE`, `INHERITED`, `NOT_SET`, `MISSING`, `AVAILABLE`, `ACTIVE`, `REMOVED`, `INVALID` and `CONFLICT`.
   For example, `SET_HERE` means that the value is in the file, and `AVAILABLE` marks an extension that you can activate in the file.
-- The source is where the value comes from, its [provenance](../glossary.md#provenance), such as `config`, `schema default`, `settings default` or a preset.
+- The source is where the value is set, its [provenance](../glossary.md#provenance), such as `config`, `schema default`, `settings default` or a preset.
 - A line that starts with `~`, under a node, contains the summary of its doc comment.
 - When you can write more than one root in the file, a line that starts with `roots:` contains their block names.
 

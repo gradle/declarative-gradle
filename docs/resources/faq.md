@@ -22,8 +22,8 @@ See [Talk with the Gradle team](feedback.md#slack).
   When your coding agent changes a build file through the [language server](../glossary.md#language-server), the server refuses a change with a new error.
   See [Editor features](../tools/editors/features.md) and [Start with a coding agent](../get-started/coding-agent.md).
 - **Provenance.** In the [effective definition](../glossary.md#effective-definition), each value has its [provenance](../glossary.md#provenance).
-  Your editor shows where a value comes from.
-  See [Where values come from](../tools/editors/features.md#where-values-come-from).
+  Your editor shows where a value is set.
+  See [Where values are set](../tools/editors/features.md#where-values-are-set).
 - **Faster configuration.** Gradle compiles no script for an XDL file, so it configures the build faster on first use and after an [ABI change](../glossary.md#abi-change) to [build logic](../glossary.md#build-logic).
   See [Performance](../gradle/performance.md).
 

@@ -133,12 +133,12 @@ The [language server](../glossary.md#language-server) of your editor never runs 
 It reads the schemas of a build under `.gradle/xdl/`.
 [xdl-gradle-sync](../tools/xdl-gradle-sync.md#what-it-does) configures the build once, and writes them there.
 Then, as you type, the server validates the build files against the same schemas as Gradle, and offers completions.
-With *Explain Value at Cursor* and *Show Effective Definition*, the editor shows where each value comes from.
-See [Where values come from](../tools/editors/features.md#where-values-come-from).
+With *Explain Value at Cursor* and *Show Effective Definition*, the editor shows where each value is set.
+See [Where values are set](../tools/editors/features.md#where-values-are-set).
 Run the sync again when the plugins of the build change.
 See [When to re-sync](../tools/xdl-gradle-sync.md#when-to-re-sync).
 
-Your coding agent reads the same schemas, and where each value comes from, with [`xdl-lsp-client`](../tools/xdl-lsp-client.md).
+Your coding agent reads the same schemas, and where each value is set, with [`xdl-lsp-client`](../tools/xdl-lsp-client.md).
 With these schemas, the build is a [self-describing build](../glossary.md#self-describing-build), so your agent works with plugins that it was never trained on.
 
 ## What the distribution includes, and what you provide { #what-the-distribution-includes }
