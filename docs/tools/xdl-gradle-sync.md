@@ -207,7 +207,7 @@ When it shows a correct tree, the manifest is fine, so the cause is probably a m
 See [Troubleshooting](#troubleshooting).
 
 The [export commands of `xdl-lsp-client`](xdl-lsp-client.md#exports) read the same manifest, and print more information.
-They print the effective values and their provenance, what a file can use, and the `.gradle.xdl` files of the build.
+They print the effective values and their provenance, the declarations that a file can use, and the `.gradle.xdl` files of the build.
 
 ### gc: delete older generations
 

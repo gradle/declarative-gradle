@@ -22,7 +22,7 @@ The *schema language* is the language of `.xdls` files, which declare roots, [re
 The *configuration language* is the language of `.xdl` files, which contain values for the roots of these schemas.
 A configuration file contains only data, with no expressions and no functions.
 
-A configuration contains only what a schema declares, because the evaluator validates each of its values against the schemas.
+A configuration contains only the blocks and properties that a schema declares, because the evaluator validates each of its values against the schemas.
 In a configuration file, you cannot add a property or [activate](extensions.md#activation) an extension that no schema declares.
 You cannot change the type of a property either.
 

@@ -18,7 +18,7 @@ You write each part in one of two roles:
   These files contain only data, in the [configuration language](../language/basics.md#two-languages), and no code.
 - **Plugin authors** write the build logic, in [declarative plugins](plugins.md).
   A plugin ships a schema, a [plugin descriptor](../glossary.md#plugin-descriptor), and [reactions](../glossary.md#reaction) in JVM code.
-  The schema declares what the build files can contain.
+  The schema declares the blocks and properties that the build files can contain.
 
 A role is about the work, not about the person.
 A software developer is mostly a build author, and the author of a published plugin is a plugin author.
@@ -40,14 +40,14 @@ Any build with XDL has the same pieces as the starter build.
 <figure class="xdl-figure">
 <svg class="xdl-diagram" viewBox="0 0 680 500" role="img" aria-labelledby="xdl-build-title xdl-build-desc">
 <title id="xdl-build-title">The pieces of a Gradle build with XDL</title>
-<desc id="xdl-build-desc">A declarative plugin, local to the build or published, contains a schema, a plugin descriptor and reactions. The schema declares what build files can contain. The descriptor lists the reactions, and contains defaults and presets. The build files, settings.gradle.xdl and a build.gradle.xdl for each project, contain only data. Gradle reads the schemas, the reactions and the defaults from the plugins, and the data from the build files. It validates the build files, composes their effective definitions, then runs the reactions, which configure the projects with their tasks and dependencies.</desc>
+<desc id="xdl-build-desc">A declarative plugin, local to the build or published, contains a schema, a plugin descriptor and reactions. The schema declares the blocks and properties that build files can contain. The descriptor lists the reactions, and contains defaults and presets. The build files, settings.gradle.xdl and a build.gradle.xdl for each project, contain only data. Gradle reads the schemas, the reactions and the defaults from the plugins, and the data from the build files. It validates the build files, composes their effective definitions, then runs the reactions, which configure the projects with their tasks and dependencies.</desc>
 <defs><marker id="xdl-head-build" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M2 1L8 5L2 9"/></marker></defs>
 <rect class="group" x="40" y="36" width="280" height="244" rx="16"/>
 <text class="t" x="60" y="66">Declarative plugin</text>
 <text class="s" x="300" y="66" text-anchor="end">Local or published</text>
 <rect class="node plugin" x="60" y="84" width="240" height="52" rx="8"/>
 <text class="t" x="180" y="106" text-anchor="middle">Schema (.xdls)</text>
-<text class="s" x="180" y="125" text-anchor="middle">What build files can contain</text>
+<text class="s" x="180" y="125" text-anchor="middle">Blocks and properties of build files</text>
 <rect class="node plugin" x="60" y="148" width="240" height="52" rx="8"/>
 <text class="t" x="180" y="170" text-anchor="middle">Plugin descriptor</text>
 <text class="s" x="180" y="189" text-anchor="middle">Reactions, defaults, presets</text>

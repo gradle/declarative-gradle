@@ -215,7 +215,7 @@ In XDL, you declare a plugin once, in the settings file, and every project file 
 - **Extensions** are optional blocks, such as `checkstyle`, `compose` or `hilt`.
   You activate an extension in a project file when you write its block.
 
-The reactions of each plugin then configure the projects from what their project files declare.
+The reactions of each plugin then configure the projects with the values of their project files.
 
 ### Projects
 
