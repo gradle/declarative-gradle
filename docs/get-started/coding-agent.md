@@ -12,7 +12,8 @@ Your agent reads these schemas, and where each value is set, with the same [lang
 
 Your coding agent can set up XDL for you.
 Choose a path of this page: create a new build, explore a sample build, or migrate an existing build.
-In each path, the agent installs the [agent skills](../tools/agents/skills.md) from the Gradle distribution of the build.
+In the paths that create or migrate a build, the agent installs the [agent skills](../tools/agents/skills.md) from the Gradle distribution of the build.
+Acme Store already contains them.
 With the skills, the agent reads and writes XDL files, and uses the XDL tools.
 
 ## What you need { #what-you-need }
@@ -20,10 +21,10 @@ With the skills, the agent reads and writes XDL files, and uses the XDL tools.
 - A coding agent that runs shell commands and reads web pages, such as Claude Code, Codex or Antigravity.
 - Java 17 or later, to run Gradle.
 - The `curl` and `unzip` commands, to create a build.
-- Git, JDK 17 and JDK 21, and an Android SDK with platform 36, to explore Acme Store.
+- Git and an Android SDK with platform 36, to explore Acme Store.
   For the details, see [What you need](sample-build.md#what-you-need) on "Explore a sample build".
 
-The first request of each path ends with the same steps, whatever your agent.
+The first request of these paths ends with the same steps, whatever your agent.
 The agent prints the folder of the XDL tools, then installs the skills into the build by running `xdl-gradle-sync skills`.
 The command copies the skills into the `.agents/skills` folder of the build.
 It also links them from `.claude/skills` with relative symbolic links, because Claude Code reads its skills there.
@@ -68,24 +69,16 @@ With the skills loaded, try the requests of [Work with your agent](#requests) on
 
 Start here to see XDL in a larger build.
 Acme Store is a sample build that is configured fully in XDL, with shared libraries, backend services, an Android app and internal tools.
+It contains the agent skills of the Gradle version of its wrapper, in `.agents/skills` and `.claude/skills`.
 Clone the build, and start your agent in its folder:
 
 ```bash title="Terminal"
 --8<-- "acme/clone.sh"
 ```
 
-``` { .text .xdl-command .xdl-request title="Your agent" }
-Install the XDL skills of this Gradle build.
-1. From the root of the build, print the folder of the XDL tools:
---8<-- "tools-path.sh:1:1"
-2. Add the skills to this build by running this command, where <folder> is the printed folder and <project-dir> is the root of the build:
-<folder>/bin/xdl-gradle-sync skills <project-dir>
-3. Tell me how to reload the skills.
-```
-
-The wrapper of Acme Store names a Gradle version that includes XDL.
+Your agent loads the skills of the build when it starts.
 For what is in the build, see [Explore a sample build](sample-build.md#layout).
-With the skills loaded, ask your agent about the build, as in [Explore the build](#ask-explore).
+Ask your agent about the build, as in [Explore the build](#ask-explore).
 
 ## Migrate an existing build { #migrate }
 

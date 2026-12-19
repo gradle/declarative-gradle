@@ -1,5 +1,5 @@
 xdl-sample-build/
-├── build-logic/          # the three plugins of the build, as an included build
+├── build-logic/          # the declarative plugins of the build, as an included build
 ├── config/               # the shared Checkstyle rules
 ├── mobile/               # the Android app
 ├── server/               # the backend services

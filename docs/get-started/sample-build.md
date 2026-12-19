@@ -13,9 +13,9 @@ Then you read a project file, one of its plugins and its settings file.
 
 !!! note "Plugins of this sample"
 
-    The plugins of Acme Store, such as `local.jvm-ecosystem`, belong to this sample only.
+    The [declarative plugins](../glossary.md#declarative-plugin) of Acme Store, such as `local.jvm-ecosystem`, belong to this sample only.
     They are in its `build-logic/` folder, and are not published.
-    There are no published [declarative plugins](../glossary.md#declarative-plugin) for Java, Kotlin or Android projects yet ([Roadmap](../resources/roadmap.md#2027)).
+    There are no published declarative plugins for Java, Kotlin or Android projects yet ([Roadmap](../resources/roadmap.md#2027)).
     To use XDL in another build, start with [Create new builds](new-builds.md).
 
 ## What you need { #what-you-need }
@@ -23,7 +23,7 @@ Then you read a project file, one of its plugins and its settings file.
 | You need | Why |
 | --- | --- |
 | Git | To clone the build. You do not need it when you download the build. |
-| JDK 17 and JDK 21 | Gradle runs on JDK 17 or later. Gradle builds some projects for Java 17 and Java 21. Gradle finds the installed JDKs as [toolchains](https://docs.gradle.org/current/userguide/toolchains.html). |
+| Java 17 or later | To run Gradle. Gradle downloads the JDKs of the build that are not installed: JDK 21 for its [daemon](https://docs.gradle.org/current/userguide/gradle_daemon.html#sec:daemon_jvm_criteria), and JDK 17 and JDK 21 as [toolchains](https://docs.gradle.org/current/userguide/toolchains.html) for the projects. |
 | An Android SDK with platform 36 | For the Android app in `mobile/`. Set the `ANDROID_HOME` environment variable, or set `sdk.dir` in a `local.properties` file at the root of the build. |
 
 The Gradle wrapper of the build downloads a Gradle version that includes XDL.
@@ -195,8 +195,8 @@ There, you declare the plugins, include the projects, and write the defaults rul
 
 ### Plugins
 
-With `pluginManagement`, Gradle finds the plugins in the included build `build-logic`.
-With `plugins`, you declare the three plugins of the build: `local.jvm-ecosystem`, `local.kmp-ecosystem` and `local.android-ecosystem`.
+With `plugins`, you declare the three declarative plugins of the build: `local.jvm-ecosystem`, `local.kmp-ecosystem` and `local.android-ecosystem`.
+With `pluginManagement`, Gradle finds them in the included build `build-logic`.
 The `local.` prefix means that these plugins belong to this build.
 They are not published.
 
