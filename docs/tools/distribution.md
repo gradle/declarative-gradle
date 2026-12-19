@@ -27,6 +27,8 @@ The line is the absolute path of the folder, in the Gradle installation that the
 /home/you/.gradle/wrapper/dists/gradle-<version>-bin/<hash>/gradle-<version>/tools
 ```
 
+When the wrapper downloads the distribution, it prints the progress of the download on standard output, unless the command has `--quiet`.
+
 If the Gradle of the build has no XDL tools, the command prints nothing on standard output, and exits with 1.
 The tools in `tools/` have the same version as the XDL support in the Gradle that runs the build.
 
