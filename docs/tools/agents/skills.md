@@ -13,8 +13,17 @@ A Gradle distribution that includes XDL contains skills for coding agents, in th
 With the skills, an agent can read and write XDL files, and use the XDL tools.
 
 To set up a build with your agent, see [Start with a coding agent](../../get-started/coding-agent.md).
-In a build that already uses XDL, give your agent the request "Install the XDL skills of this Gradle build".
-Take it from [Explore a sample build](../../get-started/coding-agent.md#explore), on "Start with a coding agent".
+In a build whose wrapper is for a Gradle version that includes XDL, give your agent this request:
+
+``` { .text .xdl-command .xdl-request title="Your agent" }
+Install the XDL skills of this Gradle build.
+1. From the root of the build, print the folder of the XDL tools:
+--8<-- "tools-path.sh:1:1"
+2. Add the skills to this build by running this command, where <folder> is the printed folder and <project-dir> is the root of the build:
+<folder>/bin/xdl-gradle-sync skills <project-dir>
+3. Tell me how to reload the skills.
+```
+
 The agent installs the skills with [`xdl-gradle-sync skills`](../xdl-gradle-sync.md#install-skills).
 The command copies them into `.agents/skills`, and links them from `.claude/skills` for Claude Code.
 
