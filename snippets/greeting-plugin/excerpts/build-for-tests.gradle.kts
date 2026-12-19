@@ -26,5 +26,8 @@ val testBuilds = tasks.register<Sync>("testBuilds") {
     into(layout.buildDirectory.dir("test-builds"))
 }
 tasks.test {
-    dependsOn("publishAllPublicationsToTestRepository", testBuilds)
+    dependsOn("publishAllPublicationsToTestRepository")
+    inputs.files(testBuilds)
+        .withPropertyName("testBuilds")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
 }

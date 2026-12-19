@@ -377,6 +377,7 @@ In `build.gradle.kts`, you set up the tests:
 - In `publishing { }`, you declare the Maven repository `test`, in `build/repo`.
 - The `testBuilds` task copies the test builds of `src/test/builds/` into `build/test-builds/`.
 - Before the `test` task, Gradle runs `testBuilds`, and publishes the plugin to the repository `test`.
+- You declare `build/test-builds/` as an [input](https://docs.gradle.org/current/userguide/incremental_build.html#sec:task_inputs_outputs) of the `test` task, so Gradle runs the tests again after you change a test build.
 
 The test build is in `src/test/builds/greeting/`, with a settings file and a project file:
 
